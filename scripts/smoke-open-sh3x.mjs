@@ -166,7 +166,14 @@ assert(
   "plan 2D se met à jour au changement de thème"
 );
 assert(resolveEffectiveTheme(THEME_LIGHT) === THEME_LIGHT, "resolveEffectiveTheme light");
-const furnitureImport = readFileSync(join(root, "src", "LocalFurnitureLibraryImport.js"), "utf8");
+const furnitureImport = [
+  "LocalFurnitureLibraryImport.js",
+  "LocalFurnitureSh3fArchive.js",
+  "LocalFurnitureObjSynthesis.js",
+  "LocalFurnitureCatalogMerge.js",
+]
+  .map((name) => readFileSync(join(root, "src", name), "utf8"))
+  .join("\n");
 assert(furnitureImport.includes("slugifyLibraryName"), "slugifyLibraryName exporté");
 assert(furnitureImport.includes("synthesizeSh3fFromObjZip"), "synthèse SH3F depuis ZIP OBJ+MTL");
 assert(furnitureImport.includes("parseFurnitureImportSelection"), "import multi-fichiers / ensemble");

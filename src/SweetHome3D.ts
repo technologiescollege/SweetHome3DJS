@@ -15598,8 +15598,9 @@ export class HomeXMLExporter extends ObjectXMLExporter<Home> {
             }
         }
         this.writeEnvironment(writer, home.getEnvironment());
-        this.writeBackgroundImage(writer, assertNonNull(home.getBackgroundImage(), "home.getBackgroundImage()"));
-        this.writePrint(writer, assertNonNull(home.getPrint(), "home.getPrint()"));
+        /* Background / print are optional — assertNonNull crashed auto-save on empty homes. */
+        this.writeBackgroundImage(writer, home.getBackgroundImage());
+        this.writePrint(writer, home.getPrint());
         this.writeCompass(writer, home.getCompass());
         this.writeCamera(writer, home.getObserverCamera(), "observerCamera");
         this.writeCamera(writer, home.getTopCamera(), "topCamera");
@@ -33139,7 +33140,7 @@ export class RoomController implements Controller {
             const floorVisible: boolean | null = this.getFloorVisible();
             const floorPaint: RoomController.RoomPaint | null = this.getFloorPaint();
             const floorColor: number | null = floorPaint === RoomController.RoomPaint.COLORED ? this.getFloorColor() : null;
-            const floorTexture: HomeTexture | null = floorPaint === RoomController.RoomPaint.TEXTURED ? assertNonNull(assertNonNull(this.getFloorTextureController(), "floorTex").getTexture(), "this.getFloorTextureController().getText") : null;
+            const floorTexture: HomeTexture | null = floorPaint === RoomController.RoomPaint.TEXTURED ? this.getFloorTextureController()?.getTexture() ?? null : null;
             const floorShininess: number | null = this.getFloorShininess();
             const ceilingVisible: boolean | null = this.getCeilingVisible();
             const ceilingPaint: RoomController.RoomPaint | null = this.getCeilingPaint();
@@ -33179,9 +33180,10 @@ export class RoomController implements Controller {
                     modifiedWallSides[i] = new RoomController.ModifiedWallSide(/* get */selectedRoomsWallSides[i]);
                 };
             }
-            RoomController.doModifyRoomsAndWallSides(this.home, assertAllNonNull(modifiedRooms, "modifiedRooms"), name, areaVisible, floorVisible, floorPaint, (floorColor ?? 0), assertNonNull(floorTexture, "floorTexture"), floorShininess, ceilingVisible, ceilingPaint, (ceilingColor ?? 0), assertNonNull(ceilingTexture, "ceilingTexture"), ceilingShininess, ceilingFlat, assertAllNonNull(modifiedWallSides, "modifiedWallSides"), this.preferences.getNewWallBaseboardThickness(), this.preferences.getNewWallBaseboardHeight(), wallSidesPaint, (wallSidesColor ?? 0), assertNonNull(wallSidesTexture, "wallSidesTexture"), (wallSidesShininess ?? 0), (wallSidesBaseboardVisible ?? false), (wallSidesBaseboardThickness ?? 0), wallSidesBaseboardHeight, wallSidesBaseboardPaint, wallSidesBaseboardColor, wallSidesBaseboardTexture, null, null);
+            /* Textures/paints stay nullable: DEFAULT/COLORED leave texture null; unmodified paint stays null. */
+            RoomController.doModifyRoomsAndWallSides(this.home, assertAllNonNull(modifiedRooms, "modifiedRooms"), name, areaVisible, floorVisible, floorPaint, (floorColor ?? 0), floorTexture, floorShininess, ceilingVisible, ceilingPaint, (ceilingColor ?? 0), ceilingTexture, ceilingShininess, ceilingFlat, assertAllNonNull(modifiedWallSides, "modifiedWallSides"), this.preferences.getNewWallBaseboardThickness(), this.preferences.getNewWallBaseboardHeight(), wallSidesPaint, (wallSidesColor ?? 0), wallSidesTexture, (wallSidesShininess ?? 0), (wallSidesBaseboardVisible ?? false), (wallSidesBaseboardThickness ?? 0), wallSidesBaseboardHeight, wallSidesBaseboardPaint, wallSidesBaseboardColor, wallSidesBaseboardTexture, null, null);
             if (this.undoSupport != null) {
-                this.undoSupport.postEdit(new RoomController.RoomsAndWallSidesModificationUndoableEdit(this.home, this.preferences, /* toArray */oldSelection.slice(0), /* toArray */newSelection.slice(0), assertAllNonNull(modifiedRooms, "modifiedRooms"), (name ?? ""), (areaVisible ?? false), floorVisible, assertNonNull(floorPaint, "floorPaint"), (floorColor ?? 0), assertNonNull(floorTexture, "floorTexture"), (floorShininess ?? 0), ceilingVisible, assertNonNull(ceilingPaint, "ceilingPaint"), (ceilingColor ?? 0), assertNonNull(ceilingTexture, "ceilingTexture"), (ceilingShininess ?? 0), ceilingFlat, assertAllNonNull(modifiedWallSides, "modifiedWallSides"), this.preferences.getNewWallBaseboardThickness(), this.preferences.getNewWallBaseboardHeight(), wallSidesPaint, wallSidesColor, wallSidesTexture, wallSidesShininess, wallSidesBaseboardVisible, wallSidesBaseboardThickness, wallSidesBaseboardHeight, wallSidesBaseboardPaint, wallSidesBaseboardColor, wallSidesBaseboardTexture, /* toArray */deletedWalls.slice(0), /* toArray */addedWalls.slice(0)));
+                this.undoSupport.postEdit(new RoomController.RoomsAndWallSidesModificationUndoableEdit(this.home, this.preferences, /* toArray */oldSelection.slice(0), /* toArray */newSelection.slice(0), assertAllNonNull(modifiedRooms, "modifiedRooms"), (name ?? ""), (areaVisible ?? false), floorVisible, floorPaint, (floorColor ?? 0), floorTexture, (floorShininess ?? 0), ceilingVisible, ceilingPaint, (ceilingColor ?? 0), ceilingTexture, (ceilingShininess ?? 0), ceilingFlat, assertAllNonNull(modifiedWallSides, "modifiedWallSides"), this.preferences.getNewWallBaseboardThickness(), this.preferences.getNewWallBaseboardHeight(), wallSidesPaint, wallSidesColor, wallSidesTexture, wallSidesShininess, wallSidesBaseboardVisible, wallSidesBaseboardThickness, wallSidesBaseboardHeight, wallSidesBaseboardPaint, wallSidesBaseboardColor, wallSidesBaseboardTexture, /* toArray */deletedWalls.slice(0), /* toArray */addedWalls.slice(0)));
             }
             if (name != null) {
                 this.preferences.addAutoCompletionString("RoomName", name);
@@ -33751,7 +33753,7 @@ export namespace RoomController {
          */
         public redo() {
             super.redo();
-            RoomController.doModifyRoomsAndWallSides(this.home, this.modifiedRooms, this.name, this.areaVisible, this.floorVisible, this.floorPaint, (this.floorColor ?? 0), assertNonNull(this.floorTexture, "this.floorTexture"), this.floorShininess, this.ceilingVisible, this.ceilingPaint, this.ceilingColor, assertNonNull(this.ceilingTexture, "this.ceilingTexture"), this.ceilingShininess, this.ceilingFlat, assertNonNull(this.modifiedWallSides, "modifiedWallSides"), this.newWallBaseboardThickness, this.newWallBaseboardHeight, this.wallSidesPaint, this.wallSidesColor, this.wallSidesTexture, this.wallSidesShininess, this.wallSidesBaseboardVisible, this.wallSidesBaseboardThickness, this.wallSidesBaseboardHeight, this.wallSidesBaseboardPaint, this.wallSidesBaseboardColor, this.wallSidesBaseboardTexture, this.deletedWalls, this.addedWalls);
+            RoomController.doModifyRoomsAndWallSides(this.home, this.modifiedRooms, this.name, this.areaVisible, this.floorVisible, this.floorPaint, (this.floorColor ?? 0), this.floorTexture, this.floorShininess, this.ceilingVisible, this.ceilingPaint, this.ceilingColor, this.ceilingTexture, this.ceilingShininess, this.ceilingFlat, assertNonNull(this.modifiedWallSides, "modifiedWallSides"), this.newWallBaseboardThickness, this.newWallBaseboardHeight, this.wallSidesPaint, this.wallSidesColor, this.wallSidesTexture, this.wallSidesShininess, this.wallSidesBaseboardVisible, this.wallSidesBaseboardThickness, this.wallSidesBaseboardHeight, this.wallSidesBaseboardPaint, this.wallSidesBaseboardColor, this.wallSidesBaseboardTexture, this.deletedWalls, this.addedWalls);
             this.home.setSelectedItems(/* asList */this.newSelection.slice(0));
         }
     }
@@ -37614,8 +37616,9 @@ export class FurnitureController implements Controller {
         }
         const newFurnitureLevels: Level[] | null = levelUpdated ? null : furnitureLevels;
         const newBasePlanLocked: boolean = basePlanLocked;
+        // Selected level is null on single-level homes — doAddFurniture accepts Level | null.
         const furnitureLevel: Level | null = group != null ? group.getLevel() : this.home.getSelectedLevel();
-        FurnitureController.doAddFurniture(this.home, newFurniture, newFurnitureGroups as HomeFurnitureGroup[] | null, newFurnitureIndex, assertNonNull(furnitureLevel, "furnitureLevel"), newFurnitureLevels, newBasePlanLocked, false);
+        FurnitureController.doAddFurniture(this.home, newFurniture, newFurnitureGroups as HomeFurnitureGroup[] | null, newFurnitureIndex, furnitureLevel, newFurnitureLevels, newBasePlanLocked, false);
         if (this.undoSupport != null) {
             this.undoSupport.postEdit(new FurnitureController.FurnitureAdditionUndoableEdit(this.home, this.preferences, /* toArray */oldSelection.slice(0), oldBasePlanLocked, allLevelsSelection, newFurniture, newFurnitureIndex, newFurnitureGroups as HomeFurnitureGroup[] | null, newFurnitureLevels, furnitureLevel, newBasePlanLocked));
         }
@@ -68209,7 +68212,8 @@ export namespace PlanController {
                         this.endWallCreation();
                     }
                     if (this.lastWall != null) {
-                        this.__parent.joinNewWallEndToWall(assertNonNull(this.lastWall, "lastWall"), assertNonNull(this.wallStartAtEnd, "wallStartAtEnd"), assertNonNull(this.wallEndAtEnd, "wallEndAtEnd"));
+                        // Join targets are optional (free-standing wall ends).
+                        this.__parent.joinNewWallEndToWall(this.lastWall, this.wallStartAtEnd, this.wallEndAtEnd);
                     }
                 }
                 this.validateDrawnWalls();
@@ -69118,8 +69122,9 @@ export namespace PlanController {
                     xEnd = point.getX();
                     yEnd = point.getY();
                 } else {
-                    const editedPointIndex: number | null = this.newRoom != null ? this.newRoom.getPointCount() - 1 : -1;
-                    const pointWithAngleMagnetism: PlanController.RoomPointWithAngleMagnetism = new PlanController.RoomPointWithAngleMagnetism(this.__parent, assertNonNull(this.newRoom, "this.newRoom"), editedPointIndex, this.xPreviousPoint, this.yPreviousPoint, x, y);
+                    /* newRoom is still null on the first moveMouse after press — same as enter(). */
+                    const editedPointIndex: number = this.newRoom != null ? this.newRoom.getPointCount() - 1 : -1;
+                    const pointWithAngleMagnetism: PlanController.RoomPointWithAngleMagnetism = new PlanController.RoomPointWithAngleMagnetism(this.__parent, this.newRoom, editedPointIndex, this.xPreviousPoint, this.yPreviousPoint, x, y);
                     xEnd = pointWithAngleMagnetism.getX();
                     yEnd = pointWithAngleMagnetism.getY();
                 }

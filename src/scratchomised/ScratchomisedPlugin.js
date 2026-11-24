@@ -15,6 +15,8 @@
 import { ensureScratchomisedHost, getScratchomisedHost } from "./ScratchomisedHost.js";
 import { listSerializedFurniture } from "./furnitureSerializer.js";
 import { statusText } from "./i18n.js";
+import { restoreSh3dDefaults } from "./restoreDefaults.js";
+import { ensureOfficialFurnitureLibraries } from "../OfficialFurnitureLibraries.js";
 
 export const SCRATCHOMISED_PLUGIN_ID = "scratchomised";
 export const SCRATCHOMISED_PLUGIN_VERSION = "1.0.0";
@@ -111,6 +113,44 @@ function getProperty(objectId, property) {
 }
 
 /**
+ * 3D-view visitor camera position in home coordinates (cm).
+ * @returns {{ x: number, y: number } | null}
+ */
+function getObserverPosition() {
+  const h = host();
+  if (!h || typeof h.getObserverWorldPosition !== "function") {
+    return null;
+  }
+  return h.getObserverWorldPosition();
+}
+
+/**
+ * Rooms with floor polygons (cm) for electroBlockly dropdowns.
+ * @returns {{ id: string, name: string, label: string, points: number[][] }[]}
+ */
+function getRooms() {
+  const h = host();
+  if (!h || typeof h.getRooms !== "function") {
+    return [];
+  }
+  return h.getRooms();
+}
+
+/**
+ * Whether the visitor camera is inside a named room polygon.
+ * @param {string} roomToken
+ * @param {number} [margin]
+ * @returns {boolean}
+ */
+function isObserverInRoom(roomToken, margin) {
+  const h = host();
+  if (!h || typeof h.isObserverInRoom !== "function") {
+    return false;
+  }
+  return !!h.isObserverInRoom(roomToken, margin);
+}
+
+/**
  * Subscribe to host events (`furniture`, `connection`, or `*` for all).
  * @param {'furniture'|'connection'|string} event
  * @param {(detail: object) => void} callback
@@ -193,6 +233,30 @@ function getFurnitureMenuItems(filter) {
 }
 
 /**
+ * Reload built-in furniture/textures catalogs and reset walls to default texture.
+ * @returns {{ catalogs: object, walls: object }|null}
+ */
+function restoreDefaults() {
+  const h = host();
+  if (!h || !h.home) {
+    return null;
+  }
+  return restoreSh3dDefaults(h.home, cachedPreferences);
+}
+
+/**
+ * Download official contributor SH3F libraries (SourceForge) into IndexedDB + catalog.
+ * @param {{ onProgress?: function }} [options]
+ * @returns {Promise<object|null>}
+ */
+async function ensureOfficialLibraries(options = {}) {
+  if (!cachedPreferences) {
+    return null;
+  }
+  return ensureOfficialFurnitureLibraries(cachedPreferences, options);
+}
+
+/**
  * Install / refresh the global plugin handle.
  *
  * @param {import('../SweetHome3D').Home} [home]
@@ -221,8 +285,13 @@ export function installScratchomisedPlugin(home, options) {
     getFurnitureById,
     setProperty,
     getProperty,
+    getObserverPosition,
+    getRooms,
+    isObserverInRoom,
     on,
     getFurnitureMenuItems,
+    restoreDefaults,
+    ensureOfficialLibraries,
   };
 
   const root = typeof window !== "undefined" ? window : globalThis;
@@ -239,6 +308,9 @@ export {
   getFurnitureById,
   setProperty,
   getProperty,
+  getObserverPosition,
+  getRooms,
+  isObserverInRoom,
   listSerializedFurniture,
   start,
   stop,
@@ -246,4 +318,6 @@ export {
   isConnected,
   on,
   getFurnitureMenuItems,
+  restoreDefaults,
+  ensureOfficialLibraries,
 };

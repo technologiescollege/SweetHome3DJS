@@ -7,6 +7,25 @@
 
 import { HomeLight } from "../SweetHome3D";
 
+/**
+ * Virtual power (0…1) for decorative lamps that have no HomeLight.setPower.
+ * Used by the eBlockly power proxy (yellow mesh tint).
+ * @type {WeakMap<object, number>}
+ */
+export const decorativePowerByPiece = new WeakMap();
+
+/**
+ * Remember a painted power level for a non-HomeLight piece.
+ * @param {*} piece
+ * @param {number} power01
+ */
+export function setDecorativePower(piece, power01) {
+  if (!piece || typeof power01 !== "number" || !Number.isFinite(power01)) {
+    return;
+  }
+  decorativePowerByPiece.set(piece, Math.max(0, Math.min(1, power01)));
+}
+
 /** Properties always included on each serialized piece (besides id / name). */
 const ESSENTIAL_PROPERTIES = [
   "x", "y", "z", "angle", "width", "depth", "height",
@@ -26,10 +45,12 @@ export function detectFurnitureKinds(piece) {
   const catalogId = piece.getCatalogId ? String(piece.getCatalogId() || "") : "";
   const name = piece.getName ? String(piece.getName() || "") : "";
   const hay = (catalogId + " " + name).toLowerCase();
-  const isLight = piece instanceof HomeLight
-    || typeof piece.getPower === "function"
-    || /light|lamp|lampe/.test(hay);
-  const isSwitch = /switch|interrupteur/.test(hay);
+  /* Name-only "Lampe" is often a plain HomePieceOfFurniture (no setPower). */
+  const isLight =
+    piece instanceof HomeLight ||
+    typeof piece.getPower === "function" ||
+    /lampe|lamp|light|luminaire|spot/.test(hay);
+  const isSwitch = /switch|interrupteur|bouton.?poussoir/.test(hay);
   if (isLight) {
     kinds.push("light");
   }
@@ -105,7 +126,14 @@ export function serializeFurniturePiece(piece) {
     visible: () => piece.isVisible(),
     color: () => piece.getColor(),
     shininess: () => piece.getShininess(),
-    power: () => (typeof piece.getPower === "function" ? piece.getPower() : null),
+    power: () => {
+      if (typeof piece.getPower === "function") {
+        return piece.getPower();
+      }
+      return decorativePowerByPiece.has(piece)
+        ? decorativePowerByPiece.get(piece)
+        : null;
+    },
     lightColor: () => (typeof piece.getPower === "function" && piece.getColor
       ? piece.getColor()
       : null),

@@ -7,15 +7,15 @@
 
 /**
  * Returns the application base path ending with `/`
- * (e.g. `/` or `/SweetHome3DJS/`).
+ * (e.g. `/`, `/SweetHome3DJS/`, or `/plugins/sweethome3djs/`).
+ * Prefers the live page URL so a production build with Vite `base: '/SweetHome3DJS/'`
+ * still resolves `lib/` correctly when hosted under electroBlockly.
  * @returns {string}
  */
 export function getAppBasePath() {
   let basePath = "/";
   try {
-    if (typeof import.meta !== "undefined" && import.meta.env && import.meta.env.BASE_URL) {
-      basePath = String(import.meta.env.BASE_URL);
-    } else if (typeof window !== "undefined" && window.location) {
+    if (typeof window !== "undefined" && window.location) {
       let path = window.location.pathname || "/";
       if (/\.html?$/i.test(path)) {
         path = path.substring(0, path.lastIndexOf("/") + 1);
@@ -23,6 +23,12 @@ export function getAppBasePath() {
         path = path.substring(0, path.lastIndexOf("/") + 1) || "/";
       }
       basePath = path;
+    } else if (
+      typeof import.meta !== "undefined" &&
+      import.meta.env &&
+      import.meta.env.BASE_URL
+    ) {
+      basePath = String(import.meta.env.BASE_URL);
     }
   } catch (_) {
     basePath = "/";

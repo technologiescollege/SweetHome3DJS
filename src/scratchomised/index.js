@@ -58,4 +58,6 @@ export {
   furnitureIdentity,
 } from "./furnitureSerializer.js";
 
+export { installEblocklyMessageBridge } from "./eblockly-bridge.js";
+
 export { t as scratchomisedT, statusText as scratchomisedStatusText } from "./i18n.js";

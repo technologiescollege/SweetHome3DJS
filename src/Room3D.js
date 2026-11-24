@@ -100,8 +100,16 @@ export class Room3D extends Object3DBranch {
    * @private
    */
   updateRoomGeometry() {
-    this.updateRoomPartGeometry(Room3D.FLOOR_PART, this.getUserData().getFloorTexture());
-    this.updateRoomPartGeometry(Room3D.CEILING_PART, this.getUserData().getCeilingTexture());
+    try {
+      this.updateRoomPartGeometry(Room3D.FLOOR_PART, this.getUserData().getFloorTexture());
+    } catch (err) {
+      console.warn("[SH3D] room floor geometry failed", err);
+    }
+    try {
+      this.updateRoomPartGeometry(Room3D.CEILING_PART, this.getUserData().getCeilingTexture());
+    } catch (err) {
+      console.warn("[SH3D] room ceiling geometry failed", err);
+    }
     let room = this.getUserData();
     this.setPickable(this.getHome().getEnvironment().getWallsAlpha() == 0
       || room.getLevel() == null
@@ -113,9 +121,18 @@ export class Room3D extends Object3DBranch {
     let currentGeometriesCount = roomShape.getGeometries().length;
     let room = this.getUserData();
     if (room.getLevel() == null || room.getLevel().isViewableAndVisible()) {
-      let geometries = this.createRoomGeometries(roomPart, texture);
+      let geometries = [];
+      try {
+        geometries = this.createRoomGeometries(roomPart, texture) || [];
+      } catch (err) {
+        /* Incomplete / degenerate room polygons crash triangulate (simpleFace). */
+        console.warn("[SH3D] createRoomGeometries skipped", err);
+        geometries = [];
+      }
       for (var i = 0; i < geometries.length; i++) {
-        roomShape.addGeometry(geometries[i]);
+        if (geometries[i]) {
+          roomShape.addGeometry(geometries[i]);
+        }
       }
     }
     for (var i = currentGeometriesCount - 1; i >= 0; i--) {
@@ -123,9 +140,13 @@ export class Room3D extends Object3DBranch {
     }
 
     let roomSelectionShape = this.getChild(2);
-    roomSelectionShape.addGeometry(this.createRoomSelectionGeometry());
-    if (roomSelectionShape.getGeometries().length > 1) {
-      roomSelectionShape.removeGeometry(0);
+    try {
+      roomSelectionShape.addGeometry(this.createRoomSelectionGeometry());
+      if (roomSelectionShape.getGeometries().length > 1) {
+        roomSelectionShape.removeGeometry(0);
+      }
+    } catch (err) {
+      console.warn("[SH3D] room selection geometry skipped", err);
     }
   }
 
@@ -298,8 +319,9 @@ export class Room3D extends Object3DBranch {
                 if (!roomPartSquare.isEmpty()) {
                   var geometryPartPointsWithoutHoles = this.getAreaPoints(roomPartSquare, 1, roomPart === Room3D.CEILING_PART);
                   if (!(geometryPartPointsWithoutHoles.length == 0)) {
+                    /* Use j (room part index), not i (point loop) — i is out of range. */
                     geometries.push(this.computeRoomPartGeometry(geometryPartPointsWithoutHoles,
-                      null, roomLevel, roomPointElevations[i][0], floorBottomElevation,
+                      null, roomLevel, roomPointElevations[j][0], floorBottomElevation,
                       roomPart === Room3D.FLOOR_PART, false, texture));
                   }
                 }
@@ -399,50 +421,109 @@ export class Room3D extends Object3DBranch {
     floorBottomPart,
     texture
   ) {
-    let stripCounts = new Array(geometryPoints.length);
-    let vertexCount = 0;
-    for (var i = 0; i < geometryPoints.length; i++) {
-      var areaPoints = geometryPoints[i];
-      stripCounts[i] = areaPoints.length;
-      vertexCount += stripCounts[i];
+    if (!Array.isArray(geometryPoints) || geometryPoints.length === 0) {
+      return null;
     }
-    let coords = new Array(vertexCount);
-    var i = 0;
+
+    /** @type {Array<Array<number[]>>} */
+    const cleanStrips = [];
+    /** @type {Array<number[]|null>} */
+    const cleanElevations = [];
     for (var j = 0; j < geometryPoints.length; j++) {
       var areaPoints = geometryPoints[j];
-      let roomPartPointElevations = roomPointElevations != null
-        ? roomPointElevations[j]
-        : null;
+      if (!Array.isArray(areaPoints) || areaPoints.length < 3) {
+        continue;
+      }
+      const srcElev =
+        roomPointElevations != null ? roomPointElevations[j] : null;
+      /** @type {number[][]} */
+      const pts = [];
+      /** @type {number[]} */
+      const elevs = [];
       for (var k = 0; k < areaPoints.length; k++) {
+        const p = areaPoints[k];
+        if (
+          !p ||
+          !Number.isFinite(p[0]) ||
+          !Number.isFinite(p[1])
+        ) {
+          continue;
+        }
+        if (pts.length > 0) {
+          const prev = pts[pts.length - 1];
+          if (prev[0] === p[0] && prev[1] === p[1]) {
+            continue;
+          }
+        }
         let y = floorBottomPart
           ? floorBottomElevation
-          : (roomPartPointElevations != null
-            ? roomPartPointElevations[k]
+          : (srcElev != null && Number.isFinite(srcElev[k])
+            ? srcElev[k]
             : roomPartElevation);
-        coords[i++] = vec3.fromValues(areaPoints[k][0], y, areaPoints[k][1]);
+        if (!Number.isFinite(y)) {
+          y = 0;
+        }
+        pts.push([p[0], p[1]]);
+        elevs.push(y);
+      }
+      if (pts.length > 1) {
+        const a = pts[0];
+        const b = pts[pts.length - 1];
+        if (a[0] === b[0] && a[1] === b[1]) {
+          pts.pop();
+          elevs.pop();
+        }
+      }
+      if (pts.length >= 3) {
+        cleanStrips.push(pts);
+        cleanElevations.push(elevs);
+      }
+    }
+    if (cleanStrips.length === 0) {
+      return null;
+    }
+
+    const stripCounts = cleanStrips.map((s) => s.length);
+    /** @type {import('gl-matrix').vec3[]} */
+    const coords = [];
+    /** @type {import('gl-matrix').vec2[]} */
+    const textureCoords = texture != null ? [] : null;
+    for (var s = 0; s < cleanStrips.length; s++) {
+      const pts = cleanStrips[s];
+      const elevs = cleanElevations[s];
+      for (var k = 0; k < pts.length; k++) {
+        coords.push(vec3.fromValues(pts[k][0], elevs[k], pts[k][1]));
+        if (textureCoords) {
+          textureCoords.push(
+            vec2.fromValues(
+              pts[k][0],
+              floorPart ? -pts[k][1] : pts[k][1],
+            ),
+          );
+        }
       }
     }
 
     let geometryInfo = new GeometryInfo3D(GeometryInfo3D.POLYGON_ARRAY);
     geometryInfo.setCoordinates(coords);
     geometryInfo.setStripCounts(stripCounts);
-
-    if (texture != null) {
-      let textureCoords = new Array(vertexCount);
-      i = 0;
-      for (var j = 0; j < geometryPoints.length; j++) {
-        var areaPoints = geometryPoints[j];
-        for (var k = 0; k < areaPoints.length; k++) {
-          textureCoords[i++] = vec2.fromValues(areaPoints[k][0],
-            floorPart
-              ? -areaPoints[k][1]
-              : areaPoints[k][1]);
-        }
-      }
+    if (textureCoords) {
       geometryInfo.setTextureCoordinates(textureCoords);
     }
     geometryInfo.setGeneratedNormals(true);
-    return geometryInfo.getIndexedGeometryArray();
+    try {
+      return geometryInfo.getIndexedGeometryArray();
+    } catch (err) {
+      /* Degenerate after wall-auto room creation — skip floor patch quietly. */
+      if (!Room3D._roomTriangulateWarned) {
+        Room3D._roomTriangulateWarned = true;
+        console.warn(
+          "[SH3D] room triangulate failed (further errors suppressed)",
+          err,
+        );
+      }
+      return null;
+    }
   }
 
   /**
@@ -558,7 +639,12 @@ export class Room3D extends Object3DBranch {
 
     geometryInfo.setCreaseAngle(Math.PI / 8);
     geometryInfo.setGeneratedNormals(true);
-    return geometryInfo.getIndexedGeometryArray();
+    try {
+      return geometryInfo.getIndexedGeometryArray();
+    } catch (err) {
+      console.warn("[SH3D] room border triangulate failed", err);
+      return null;
+    }
   }
 
   removeStaircasesFromArea(visibleStaircases, area) {
@@ -899,3 +985,5 @@ export class Room3D extends Object3DBranch {
 
 Room3D.FLOOR_PART = 0;
 Room3D.CEILING_PART = 1;
+/** @type {boolean} */
+Room3D._roomTriangulateWarned = false;

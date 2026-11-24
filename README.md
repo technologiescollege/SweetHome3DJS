@@ -23,9 +23,11 @@ Working today:
 - Preferences + auto-recovery + resource cache in IndexedDB
 - Furniture catalogs via JSON + UI import (`.sh3f` / OBJ+MTL)
 - Theme Light / Dark / Automatic
-- Scratchomised bridge (local Node relay)
-- Checks: missing ESM imports + smoke `.sh3x`
-- Deploy to **GitHub Pages** via Actions (`dev` → build → `gh-pages`)
+- Pont Scratchomised (relais Node en local) — et le même éditeur peut s’ouvrir **dans electroBlockly** (`plugins/sweethome3djs/`) pour lier plan et blocs
+- Checks: imports ESM manquants + smoke `.sh3x`
+- Mise en ligne **GitHub Pages** via Actions (`dev` → build → `gh-pages`)
+
+Journal : [CHANGELOG.md](CHANGELOG.md).
 
 ## Branches
 
@@ -108,7 +110,7 @@ Bridge compatible with [Scratchomised](https://github.com/LyceeLivet/Scratchomis
 1. `npm run dev` (bridge + app)
 2. Toolbar icons **house+play** / **house+stop**, or menu **Scratchomised → Démarrer / Arrêter**
 3. TurboWarp: load `public/scratchomised/Scratchomised.js` (**Run without sandbox**), connect to `127.0.0.1:55125`
-4. **electroBlockly** (future host): read furniture via the plugin API
+4. **electroBlockly**: same-origin iframe + category **SweetHome3D** (blocs Scratchomised-like)
 
 ```js
 const api = window.SweetHome3DJS.plugins.scratchomised;
@@ -118,6 +120,8 @@ api.getFurnitureMenuItems({ kind: "light" });
 api.setProperty(idOrExportEntry, "color", "0xFFFF00");
 api.on("furniture", (ev) => { /* sync Blockly menus */ });
 ```
+
+Parent page (`electroBlockly`) can also use postMessage (`eb-sh3d-list-furniture`, `eb-sh3d-set-property`, …) — the full protocol is documented at the top of `src/scratchomised/eblockly-bridge.js`. The Blockly blocks themselves live in electroBlockly (`src/plugins/sweethome3d/`).
 
 Standalone bridge: `npm run scratchomised`. Not available on static hosting alone (Node relay required).
 

@@ -1,0 +1,2777 @@
+{
+  "eslint.config.js": {
+    "mtime": 1793138689.6366858,
+    "ast_hash": "339fa040c03799c6c0e71a987a13e13c",
+    "semantic_hash": ""
+  },
+  "package.json": {
+    "mtime": 1793140504.543112,
+    "ast_hash": "2c49ab3668f469c91e8ac9bd7c1d38fe",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog.json": {
+    "mtime": 1792926567.722155,
+    "ast_hash": "7426b16d633de5a945a48a39a7bfd359",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_bg.json": {
+    "mtime": 1792926567.723662,
+    "ast_hash": "fc4ff1a1d13d9af7955bb2533db36236",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_cs.json": {
+    "mtime": 1792926567.723662,
+    "ast_hash": "c696bd81ec60d1f2956deff958172146",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_cs_CZ.json": {
+    "mtime": 1792926567.723662,
+    "ast_hash": "c696bd81ec60d1f2956deff958172146",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_de.json": {
+    "mtime": 1792926567.7246687,
+    "ast_hash": "705fd1255e090828d56b72fb142d4506",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_de_DE.json": {
+    "mtime": 1792926567.7246687,
+    "ast_hash": "705fd1255e090828d56b72fb142d4506",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_el.json": {
+    "mtime": 1792926567.7256682,
+    "ast_hash": "f5762024f7415f9f50c07dde09bbc6b9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_el_GR.json": {
+    "mtime": 1792926567.7256682,
+    "ast_hash": "f5762024f7415f9f50c07dde09bbc6b9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_en_US.json": {
+    "mtime": 1792926567.7266674,
+    "ast_hash": "85766e1814d361cd5939520439a899df",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_es.json": {
+    "mtime": 1792926567.727667,
+    "ast_hash": "98064686d32274acb6a867f8a00c9db1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_es_ES.json": {
+    "mtime": 1792926567.727667,
+    "ast_hash": "98064686d32274acb6a867f8a00c9db1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_fr.json": {
+    "mtime": 1792926567.727667,
+    "ast_hash": "d5e1586e302d617e252c5d96c3da5520",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_fr_FR.json": {
+    "mtime": 1792926567.727667,
+    "ast_hash": "d5e1586e302d617e252c5d96c3da5520",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_hu.json": {
+    "mtime": 1792926567.7286658,
+    "ast_hash": "7ba0446ecf454b47b06f7343aea61e16",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_hu_HU.json": {
+    "mtime": 1792926567.7286658,
+    "ast_hash": "7ba0446ecf454b47b06f7343aea61e16",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_it.json": {
+    "mtime": 1792926567.7296681,
+    "ast_hash": "e27107d53ac2c5b86387b766373e7d7d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_it_IT.json": {
+    "mtime": 1792926567.7296681,
+    "ast_hash": "e27107d53ac2c5b86387b766373e7d7d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_ja.json": {
+    "mtime": 1792926567.7296681,
+    "ast_hash": "164586e63b66bedd2c7763689a43fa66",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_ja_JP.json": {
+    "mtime": 1792926567.7296681,
+    "ast_hash": "164586e63b66bedd2c7763689a43fa66",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_nl.json": {
+    "mtime": 1792926567.730682,
+    "ast_hash": "dc29ecfc7ebbd7e1b7dc437f20b4a0be",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_nl_NL.json": {
+    "mtime": 1792926567.730682,
+    "ast_hash": "dc29ecfc7ebbd7e1b7dc437f20b4a0be",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_pl.json": {
+    "mtime": 1792926567.7316673,
+    "ast_hash": "59d6101b7877688723a85c42c912f788",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_pl_PL.json": {
+    "mtime": 1792926567.7316673,
+    "ast_hash": "59d6101b7877688723a85c42c912f788",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_pt.json": {
+    "mtime": 1792926567.7316673,
+    "ast_hash": "686273f72a655c4222e1e99f5a6d74da",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_pt_BR.json": {
+    "mtime": 1792926567.7326672,
+    "ast_hash": "336cec0a86fd65aeeadb1454ede1ec37",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_pt_PT.json": {
+    "mtime": 1792926567.7316673,
+    "ast_hash": "686273f72a655c4222e1e99f5a6d74da",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_ru.json": {
+    "mtime": 1792926567.7336655,
+    "ast_hash": "86fb90960d45cda12cef04bf56a149b0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_ru_RU.json": {
+    "mtime": 1792926567.7336655,
+    "ast_hash": "86fb90960d45cda12cef04bf56a149b0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_sv.json": {
+    "mtime": 1792926567.7336655,
+    "ast_hash": "d121d70414480915d80f799cc2cdd6b8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_sv_SE.json": {
+    "mtime": 1792926567.7336655,
+    "ast_hash": "d121d70414480915d80f799cc2cdd6b8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_vi.json": {
+    "mtime": 1792926567.7346654,
+    "ast_hash": "0e52349c28920374048f05e7fbf34509",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_vi_VN.json": {
+    "mtime": 1792926567.7346654,
+    "ast_hash": "0e52349c28920374048f05e7fbf34509",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_zh_CN.json": {
+    "mtime": 1792926567.7356653,
+    "ast_hash": "675b5e93bcf3436f126ebe26cdeae844",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultFurnitureCatalog_zh_TW.json": {
+    "mtime": 1792926567.7356653,
+    "ast_hash": "0b7ec6f9a7a53c130e35aad1fe05f07d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog.json": {
+    "mtime": 1792926567.7366717,
+    "ast_hash": "a2a24e5cc9b18265da84e45050973d4d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_bg.json": {
+    "mtime": 1792926567.7376668,
+    "ast_hash": "ae9c9b4b7ded5bb78701a04e133a4996",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_cs.json": {
+    "mtime": 1792926567.7376668,
+    "ast_hash": "749d62b725cb847d0d475a06615abfcc",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_cs_CZ.json": {
+    "mtime": 1792926567.7376668,
+    "ast_hash": "749d62b725cb847d0d475a06615abfcc",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_de.json": {
+    "mtime": 1792926567.7386675,
+    "ast_hash": "da152f26a8835d7512777372672e7087",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_de_DE.json": {
+    "mtime": 1792926567.7386675,
+    "ast_hash": "da152f26a8835d7512777372672e7087",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_el.json": {
+    "mtime": 1792926567.7386675,
+    "ast_hash": "34f3ca2d0c25b883da539cb4b507f242",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_el_GR.json": {
+    "mtime": 1792926567.7386675,
+    "ast_hash": "34f3ca2d0c25b883da539cb4b507f242",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_es.json": {
+    "mtime": 1792926567.7396653,
+    "ast_hash": "2ce98c07f224158478935033a93fa83a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_es_ES.json": {
+    "mtime": 1792926567.7396653,
+    "ast_hash": "2ce98c07f224158478935033a93fa83a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_fr.json": {
+    "mtime": 1792926567.7406824,
+    "ast_hash": "2fd8c4a16a1ee3c32d4c7e516818c761",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_fr_FR.json": {
+    "mtime": 1792926567.7406824,
+    "ast_hash": "2fd8c4a16a1ee3c32d4c7e516818c761",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_hu.json": {
+    "mtime": 1792926567.7416723,
+    "ast_hash": "9cb22e6e702d5c41706b41320c8b72f2",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_hu_HU.json": {
+    "mtime": 1792926567.7416723,
+    "ast_hash": "9cb22e6e702d5c41706b41320c8b72f2",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_it.json": {
+    "mtime": 1792926567.7416723,
+    "ast_hash": "1669096d94b797802af048582a9d2ad0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_it_IT.json": {
+    "mtime": 1792926567.7416723,
+    "ast_hash": "1669096d94b797802af048582a9d2ad0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_ja.json": {
+    "mtime": 1792926567.7426722,
+    "ast_hash": "5747eecc4db49e1faddd306b9a2b8d2c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_ja_JP.json": {
+    "mtime": 1792926567.7426722,
+    "ast_hash": "5747eecc4db49e1faddd306b9a2b8d2c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_nl.json": {
+    "mtime": 1792926567.7436717,
+    "ast_hash": "5f97b19df554ed3c9a8124588443674c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_nl_NL.json": {
+    "mtime": 1792926567.7436717,
+    "ast_hash": "5f97b19df554ed3c9a8124588443674c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_pl.json": {
+    "mtime": 1792926567.7436717,
+    "ast_hash": "b2af370c27771c6c03f46d1c50abff18",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_pl_PL.json": {
+    "mtime": 1792926567.7436717,
+    "ast_hash": "b2af370c27771c6c03f46d1c50abff18",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_pt.json": {
+    "mtime": 1792926567.7446682,
+    "ast_hash": "4ef858ca17dd1231f25453561fffcadd",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_pt_BR.json": {
+    "mtime": 1792926567.7446682,
+    "ast_hash": "32ae22eb00c7ae91917b4602b1c43749",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_pt_PT.json": {
+    "mtime": 1792926567.7446682,
+    "ast_hash": "4ef858ca17dd1231f25453561fffcadd",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_ru.json": {
+    "mtime": 1792926567.7456677,
+    "ast_hash": "5b3e0d18fd45060a6074acb8d04c3c2a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_ru_RU.json": {
+    "mtime": 1792926567.7456677,
+    "ast_hash": "5b3e0d18fd45060a6074acb8d04c3c2a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_sv.json": {
+    "mtime": 1792926567.7456677,
+    "ast_hash": "12fc294a4e84d8eec188eb33a3c9796a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_sv_SE.json": {
+    "mtime": 1792926567.7456677,
+    "ast_hash": "12fc294a4e84d8eec188eb33a3c9796a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_vi.json": {
+    "mtime": 1792926567.7466686,
+    "ast_hash": "107fdb6be2b2c95dc7f0967dab4ac5b0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_vi_VN.json": {
+    "mtime": 1792926567.7466686,
+    "ast_hash": "107fdb6be2b2c95dc7f0967dab4ac5b0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_zh_CN.json": {
+    "mtime": 1792926567.7466686,
+    "ast_hash": "f77916c5abdec693e5ec4c03f7c2c15b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/DefaultTexturesCatalog_zh_TW.json": {
+    "mtime": 1792926567.747668,
+    "ast_hash": "2805f6e92c34c613619479dee8d7bc54",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees.json": {
+    "mtime": 1792929456.9150562,
+    "ast_hash": "850458b665502b2b163c117e5b9a2a60",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_bg.json": {
+    "mtime": 1792929456.917063,
+    "ast_hash": "5a14b2e2e70b6fa36da192b4920c7761",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_cs.json": {
+    "mtime": 1792929456.918064,
+    "ast_hash": "e79f04ab871f774004face20fed35926",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_cs_CZ.json": {
+    "mtime": 1792929456.918064,
+    "ast_hash": "e79f04ab871f774004face20fed35926",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_de.json": {
+    "mtime": 1792929456.919062,
+    "ast_hash": "080f86e26232c380640922e59abf5813",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_de_DE.json": {
+    "mtime": 1792929456.919062,
+    "ast_hash": "080f86e26232c380640922e59abf5813",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_el.json": {
+    "mtime": 1792929456.9210646,
+    "ast_hash": "781e6d3dbfe0cb0f6c5b4c66c48de6f8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_el_GR.json": {
+    "mtime": 1792929456.9210646,
+    "ast_hash": "781e6d3dbfe0cb0f6c5b4c66c48de6f8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_es.json": {
+    "mtime": 1792929456.9230635,
+    "ast_hash": "74bfcabc7494e06ee3c8a953f522fcc3",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_es_ES.json": {
+    "mtime": 1792929456.9230635,
+    "ast_hash": "74bfcabc7494e06ee3c8a953f522fcc3",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_fi.json": {
+    "mtime": 1792929456.9245706,
+    "ast_hash": "0185a1a5ad8099c36c9e53289f845bc3",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_fr.json": {
+    "mtime": 1792929456.9255793,
+    "ast_hash": "dfbe1db75183adb38a3ecc716d74d815",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_fr_FR.json": {
+    "mtime": 1792929456.9255793,
+    "ast_hash": "dfbe1db75183adb38a3ecc716d74d815",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_hu.json": {
+    "mtime": 1792929456.9265919,
+    "ast_hash": "71a0151924ea50eb04dadf71c46a7245",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_hu_HU.json": {
+    "mtime": 1792929456.9265919,
+    "ast_hash": "71a0151924ea50eb04dadf71c46a7245",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_it.json": {
+    "mtime": 1792929456.9275906,
+    "ast_hash": "8945af02843c67bfd7f909b31f4677e8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_it_IT.json": {
+    "mtime": 1792929456.9275906,
+    "ast_hash": "8945af02843c67bfd7f909b31f4677e8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_ja.json": {
+    "mtime": 1792929456.9285884,
+    "ast_hash": "884be9adacec4be6071a59d7816410a6",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_ja_JP.json": {
+    "mtime": 1792929456.9285884,
+    "ast_hash": "884be9adacec4be6071a59d7816410a6",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_nl.json": {
+    "mtime": 1792929456.929591,
+    "ast_hash": "f2c08f81cadb6eae2db76928dedacbb8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_nl_NL.json": {
+    "mtime": 1792929456.929591,
+    "ast_hash": "f2c08f81cadb6eae2db76928dedacbb8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_pl.json": {
+    "mtime": 1792929456.929591,
+    "ast_hash": "d2f59d4a6c3edf07d7e87991849e2431",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_pl_PL.json": {
+    "mtime": 1792929456.929591,
+    "ast_hash": "d2f59d4a6c3edf07d7e87991849e2431",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_pt.json": {
+    "mtime": 1792929456.9305885,
+    "ast_hash": "038566d2291e906e7b1199b9ad155687",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_pt_BR.json": {
+    "mtime": 1792929456.9315853,
+    "ast_hash": "58f553e1a947c141c6ab942a14ec1ed1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_pt_PT.json": {
+    "mtime": 1792929456.9305885,
+    "ast_hash": "038566d2291e906e7b1199b9ad155687",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_ru.json": {
+    "mtime": 1792929456.932588,
+    "ast_hash": "7b7fda5c859acae8cb71dd4fbefbf6d4",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_ru_RU.json": {
+    "mtime": 1792929456.932588,
+    "ast_hash": "7b7fda5c859acae8cb71dd4fbefbf6d4",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_sv.json": {
+    "mtime": 1792929456.932588,
+    "ast_hash": "1afa0aa08d6da5fb6e2db1856e6efc30",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_sv_SE.json": {
+    "mtime": 1792929456.932588,
+    "ast_hash": "1afa0aa08d6da5fb6e2db1856e6efc30",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_tr.json": {
+    "mtime": 1792929456.9340954,
+    "ast_hash": "e5f0803ebb6ed3561b18dfa1338f2631",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_vi.json": {
+    "mtime": 1792929456.9340954,
+    "ast_hash": "fb4c64cc1085296e0cb0771cd3195e90",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_vi_VN.json": {
+    "mtime": 1792929456.9340954,
+    "ast_hash": "fb4c64cc1085296e0cb0771cd3195e90",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_zh_CN.json": {
+    "mtime": 1792929456.9351034,
+    "ast_hash": "c4f0b9de7a91a689978620f7b309a5fc",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Trees_zh_TW.json": {
+    "mtime": 1792929456.936118,
+    "ast_hash": "bbc480334e8cf87863c73b67d599790d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization.json": {
+    "mtime": 1792964320.9847481,
+    "ast_hash": "d36674b6a1ea9e65ae61df8fcd485780",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_bg.json": {
+    "mtime": 1792926567.837846,
+    "ast_hash": "d14a5ebaaced357be6e356dcaa17ce1f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_cs.json": {
+    "mtime": 1792926567.8398685,
+    "ast_hash": "39936513604633e609236ac1f9b30fe8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_cs_CZ.json": {
+    "mtime": 1792926567.8398685,
+    "ast_hash": "39936513604633e609236ac1f9b30fe8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_de.json": {
+    "mtime": 1792964343.2559268,
+    "ast_hash": "063e40c8ddcd6cb955fa5c2f7d90e4af",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_de_DE.json": {
+    "mtime": 1792964343.2559268,
+    "ast_hash": "063e40c8ddcd6cb955fa5c2f7d90e4af",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_el.json": {
+    "mtime": 1792926567.8428624,
+    "ast_hash": "11e7f6330a6663f42355327a36101208",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_el_GR.json": {
+    "mtime": 1792926567.8428624,
+    "ast_hash": "11e7f6330a6663f42355327a36101208",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_en_AU.json": {
+    "mtime": 1792926567.8438463,
+    "ast_hash": "a1a4e5530d3aa1bad56853e29b8aab77",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_en_CA.json": {
+    "mtime": 1792926567.8438463,
+    "ast_hash": "a1a4e5530d3aa1bad56853e29b8aab77",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_en_US.json": {
+    "mtime": 1792926567.8448465,
+    "ast_hash": "c898f3b10a3d11093028c2e9c03bb0d3",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_es.json": {
+    "mtime": 1792964343.2938578,
+    "ast_hash": "6e3ed4f7d92285ccd1a025021579b51d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_es_ES.json": {
+    "mtime": 1792964343.2938578,
+    "ast_hash": "6e3ed4f7d92285ccd1a025021579b51d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_fr.json": {
+    "mtime": 1792964325.4662032,
+    "ast_hash": "b6584a4de12e39528cee660e66482348",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_fr_FR.json": {
+    "mtime": 1792964325.4662032,
+    "ast_hash": "b6584a4de12e39528cee660e66482348",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_hu.json": {
+    "mtime": 1792926567.8498616,
+    "ast_hash": "03ca4d19073869a4d94f79abf50a2b7c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_hu_HU.json": {
+    "mtime": 1792926567.8498616,
+    "ast_hash": "03ca4d19073869a4d94f79abf50a2b7c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_it.json": {
+    "mtime": 1792964343.3403873,
+    "ast_hash": "a3d15b1bb928164c3f36a5a83e47ce60",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_it_IT.json": {
+    "mtime": 1792964343.3403873,
+    "ast_hash": "a3d15b1bb928164c3f36a5a83e47ce60",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_ja.json": {
+    "mtime": 1792926567.8528693,
+    "ast_hash": "cafe1b1025c5b72919ead67fb24b606b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_ja_JP.json": {
+    "mtime": 1792926567.8528693,
+    "ast_hash": "cafe1b1025c5b72919ead67fb24b606b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_nl.json": {
+    "mtime": 1792926567.8548462,
+    "ast_hash": "fe698c5a316f548d1a2454a5e82be4a4",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_nl_NL.json": {
+    "mtime": 1792926567.8548462,
+    "ast_hash": "fe698c5a316f548d1a2454a5e82be4a4",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_pl.json": {
+    "mtime": 1792926567.856847,
+    "ast_hash": "2ba86ced493767853e28bec4297f9d51",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_pl_PL.json": {
+    "mtime": 1792926567.856847,
+    "ast_hash": "2ba86ced493767853e28bec4297f9d51",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_pt.json": {
+    "mtime": 1792926567.856847,
+    "ast_hash": "d48979f69b537bcef2573affd750da8b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_pt_BR.json": {
+    "mtime": 1792926567.857847,
+    "ast_hash": "22fbe5f25e1f20a5bb14961094c8d927",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_pt_PT.json": {
+    "mtime": 1792926567.856847,
+    "ast_hash": "d48979f69b537bcef2573affd750da8b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_ru.json": {
+    "mtime": 1792926567.858848,
+    "ast_hash": "699e658a88e647ca57fca87837e13c2b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_ru_RU.json": {
+    "mtime": 1792926567.858848,
+    "ast_hash": "699e658a88e647ca57fca87837e13c2b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_sv.json": {
+    "mtime": 1792926567.858848,
+    "ast_hash": "5d9b0551d4bd1aa5848925165d303aef",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_sv_SE.json": {
+    "mtime": 1792926567.858848,
+    "ast_hash": "5d9b0551d4bd1aa5848925165d303aef",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_vi.json": {
+    "mtime": 1792926567.8598523,
+    "ast_hash": "f068ecc5e62521896cbce625afd0657f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_vi_VN.json": {
+    "mtime": 1792926567.8598523,
+    "ast_hash": "f068ecc5e62521896cbce625afd0657f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_zh_CN.json": {
+    "mtime": 1792926567.861868,
+    "ast_hash": "e4be5103f73f1d47034c22bd15aed151",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/localization_zh_TW.json": {
+    "mtime": 1792926567.8628483,
+    "ast_hash": "b17f0725ffed12b893aff44e3c7983de",
+    "semantic_hash": ""
+  },
+  "public/lib/stroke.min.js": {
+    "mtime": 1792926567.9920952,
+    "ast_hash": "b0b5f2149338b4e020ad8ed367adf9db",
+    "semantic_hash": ""
+  },
+  "public/scratchomised/Scratchomised.js": {
+    "mtime": 1774687110.0,
+    "ast_hash": "b43951d99c9058ea73c0a45d97b9a838",
+    "semantic_hash": ""
+  },
+  "scripts/audit-missing-imports.mjs": {
+    "mtime": 1792941848.2259014,
+    "ast_hash": "f644c7d9c9aa4d778eb6c605419aac3d",
+    "semantic_hash": ""
+  },
+  "scripts/diff-official.mjs": {
+    "mtime": 1792939822.8467226,
+    "ast_hash": "7709f9a414d337639648e15f07284192",
+    "semantic_hash": ""
+  },
+  "scripts/import-sh3f.mjs": {
+    "mtime": 1793097786.8598495,
+    "ast_hash": "d4a83e3e0ae876fb87c3ea2d61d40f4b",
+    "semantic_hash": ""
+  },
+  "scripts/patch-xml-sax-parser.mjs": {
+    "mtime": 1792933624.7878196,
+    "ast_hash": "bc7db1af6641995c8d87e3827710ca52",
+    "semantic_hash": ""
+  },
+  "scripts/scratchomised-bridge.mjs": {
+    "mtime": 1792962127.2296667,
+    "ast_hash": "5c0688e6dafbd292c4b87454971b88f6",
+    "semantic_hash": ""
+  },
+  "scripts/smoke-open-sh3x.mjs": {
+    "mtime": 1794705701.53277,
+    "ast_hash": "6534ab54d10ac62c343336b9eeee336a",
+    "semantic_hash": ""
+  },
+  "src/ColorButton.js": {
+    "mtime": 1792926567.9940946,
+    "ast_hash": "a5248b042e033b41e3f0b9872164c38c",
+    "semantic_hash": ""
+  },
+  "src/ContentDigestManager.js": {
+    "mtime": 1793097753.564765,
+    "ast_hash": "8469920dc15c3d62fb9aa2a59cc6f85c",
+    "semantic_hash": ""
+  },
+  "src/CoreTools.js": {
+    "mtime": 1793101133.6135721,
+    "ast_hash": "aae648fd5bdef0c235ebde2c35c689e8",
+    "semantic_hash": ""
+  },
+  "src/DAELoader.js": {
+    "mtime": 1793138748.5835981,
+    "ast_hash": "f1d30dd004a0ec86e39252045cdd0332",
+    "semantic_hash": ""
+  },
+  "src/DefaultFurnitureCatalog.js": {
+    "mtime": 1793138756.5699236,
+    "ast_hash": "1283aed843f0da4394754281f85b298e",
+    "semantic_hash": ""
+  },
+  "src/DefaultTexturesCatalog.js": {
+    "mtime": 1792926567.9970963,
+    "ast_hash": "ccaf768c82cf92a773e519a2d0936774",
+    "semantic_hash": ""
+  },
+  "src/DimensionLine3D.js": {
+    "mtime": 1793138757.5865605,
+    "ast_hash": "6770678071a7f48b2151111d63283033",
+    "semantic_hash": ""
+  },
+  "src/DirectHomeRecorder.js": {
+    "mtime": 1792926567.9980943,
+    "ast_hash": "8e8c447f5ee2c96e96cc149e8feebc12",
+    "semantic_hash": ""
+  },
+  "src/FurnitureCatalogListPanel.js": {
+    "mtime": 1794185617.7602477,
+    "ast_hash": "fb3d942564c596725f31b8153a06e3a7",
+    "semantic_hash": ""
+  },
+  "src/FurnitureTablePanel.js": {
+    "mtime": 1792926567.9990952,
+    "ast_hash": "fcda017cbbe7ceff2d28b456d0278434",
+    "semantic_hash": ""
+  },
+  "src/Ground3D.js": {
+    "mtime": 1792940373.6543674,
+    "ast_hash": "bf56e2d2798b6689dc98416e8b8f39d8",
+    "semantic_hash": ""
+  },
+  "src/HTMLCanvas3D.js": {
+    "mtime": 1793926168.7355585,
+    "ast_hash": "78fbf5c26da68896a25a2f34d5bbd0cc",
+    "semantic_hash": ""
+  },
+  "src/HomeComponent3D.js": {
+    "mtime": 1794265894.5540483,
+    "ast_hash": "f051af38a6951c0dc4df1336bd3a8aed",
+    "semantic_hash": ""
+  },
+  "src/HomePane.js": {
+    "mtime": 1793136151.4909945,
+    "ast_hash": "dd54d673a8d22a4ce38610b84c0548de",
+    "semantic_hash": ""
+  },
+  "src/HomePaneFork.js": {
+    "mtime": 1793136130.1893976,
+    "ast_hash": "87e7843f98196d3ca9ad4f1267149ee5",
+    "semantic_hash": ""
+  },
+  "src/HomePieceOfFurniture3D.js": {
+    "mtime": 1793926168.7365599,
+    "ast_hash": "b65d45b89d782eebf29152a1bddbccd1",
+    "semantic_hash": ""
+  },
+  "src/HomeRecorder/HomeRecorder.js": {
+    "mtime": 1793136269.7312007,
+    "ast_hash": "877f0fc3883ee03839b766bd65758371",
+    "semantic_hash": ""
+  },
+  "src/HomeRecorder/WriteHomeWorker.js": {
+    "mtime": 1793925176.8297281,
+    "ast_hash": "43dff15ff5a9ab1306420f9462b66af9",
+    "semantic_hash": ""
+  },
+  "src/HomeRecorder/createWriteHomeWorker.js": {
+    "mtime": 1793136268.4493992,
+    "ast_hash": "e2ea791bf6e91f28e09f306b513503a9",
+    "semantic_hash": ""
+  },
+  "src/HomeRecorder/index.ts": {
+    "mtime": 1792926568.0060954,
+    "ast_hash": "8f624a2107241c7ed6859d6e771ce638",
+    "semantic_hash": ""
+  },
+  "src/HomeRecorder/workerWindowPolyfill.js": {
+    "mtime": 1793925176.8954382,
+    "ast_hash": "d08270d09a300f6070ca0964653db42b",
+    "semantic_hash": ""
+  },
+  "src/IncrementalHomeRecorder.js": {
+    "mtime": 1792926568.0060954,
+    "ast_hash": "700c4c2edfd196ddcf294935d33da4cc",
+    "semantic_hash": ""
+  },
+  "src/JSViewFactory.js": {
+    "mtime": 1794700528.4003358,
+    "ast_hash": "c9e60cfb35405415e230b0b743492d18",
+    "semantic_hash": ""
+  },
+  "src/JSZipShim.js": {
+    "mtime": 1793097995.3233335,
+    "ast_hash": "a29cc399e135abef88cbabefd31ec3f6",
+    "semantic_hash": ""
+  },
+  "src/Label3D.js": {
+    "mtime": 1792926568.008094,
+    "ast_hash": "36aa6b6574d10615401a12134a30133a",
+    "semantic_hash": ""
+  },
+  "src/LengthUnit.js": {
+    "mtime": 1792926568.0090952,
+    "ast_hash": "892c1b6b46382e969acbc7011b885fb1",
+    "semantic_hash": ""
+  },
+  "src/LocalAppBase.js": {
+    "mtime": 1794178168.5851467,
+    "ast_hash": "fc27df899ff617b40c425dc4f286dadd",
+    "semantic_hash": ""
+  },
+  "src/LocalFileAccess.js": {
+    "mtime": 1792943218.4307747,
+    "ast_hash": "e07375e513e6654b36f3a00ef4da5bfa",
+    "semantic_hash": ""
+  },
+  "src/LocalFileHelpers.js": {
+    "mtime": 1792943221.1381547,
+    "ast_hash": "672ed508fb5d178433884f5b9c62ff8b",
+    "semantic_hash": ""
+  },
+  "src/LocalFileHomeController.js": {
+    "mtime": 1793135109.3001082,
+    "ast_hash": "7d8649caf348993e936f8646e6ef7ec2",
+    "semantic_hash": ""
+  },
+  "src/LocalFurnitureIconRenderer.js": {
+    "mtime": 1792967347.1974754,
+    "ast_hash": "6896d24a4fdf6c98d4f5ed52b46f50c0",
+    "semantic_hash": ""
+  },
+  "src/LocalFurnitureLibraryImport.js": {
+    "mtime": 1794705642.0465503,
+    "ast_hash": "9e27c02ab459d964b35069c20e8d9a75",
+    "semantic_hash": ""
+  },
+  "src/LocalFurnitureLibraryStore.js": {
+    "mtime": 1795394418.8204837,
+    "ast_hash": "133409cb9806c5b022e4053c2771ca41",
+    "semantic_hash": ""
+  },
+  "src/LocalResourceCache.js": {
+    "mtime": 1792943233.8599567,
+    "ast_hash": "f9d508fa35ba6287d3da99d717363117",
+    "semantic_hash": ""
+  },
+  "src/Max3DSLoader.js": {
+    "mtime": 1793097753.726445,
+    "ast_hash": "85c3d8fe74c02e57712d9d42eaedc8a8",
+    "semantic_hash": ""
+  },
+  "src/ModelLoader.js": {
+    "mtime": 1793097763.2609918,
+    "ast_hash": "d85c0bdaf4db758411d047411d358a39",
+    "semantic_hash": ""
+  },
+  "src/ModelManager.js": {
+    "mtime": 1792941814.8211453,
+    "ast_hash": "65c262faa5e2dfef6d4bcd69e4aaa77b",
+    "semantic_hash": ""
+  },
+  "src/ModelMaterialsComponent.js": {
+    "mtime": 1792940374.5355048,
+    "ast_hash": "68a20670c6109b3e6e46021c28859e76",
+    "semantic_hash": ""
+  },
+  "src/ModelPreviewComponent.js": {
+    "mtime": 1792941828.940083,
+    "ast_hash": "0f33dcad273d259de74edddb0bd420eb",
+    "semantic_hash": ""
+  },
+  "src/OBJLoader.js": {
+    "mtime": 1793097767.1471343,
+    "ast_hash": "e3f6551759cf96957fa88e97045d1e1b",
+    "semantic_hash": ""
+  },
+  "src/Object3DBranch.js": {
+    "mtime": 1792926568.0141006,
+    "ast_hash": "d1dbdaab312590cccb8814cf92114be4",
+    "semantic_hash": ""
+  },
+  "src/OfficialFurnitureLibraries.js": {
+    "mtime": 1794185582.0981023,
+    "ast_hash": "2400166a56e5c4f6d635be5b58180e0f",
+    "semantic_hash": ""
+  },
+  "src/PlanComponent.js": {
+    "mtime": 1794623241.3578403,
+    "ast_hash": "949dc653f6d86dc969d135807ee45726",
+    "semantic_hash": ""
+  },
+  "src/PlanRulers.js": {
+    "mtime": 1794623241.2439196,
+    "ast_hash": "823f870a8458ae3b3939d81c6d08ade2",
+    "semantic_hash": ""
+  },
+  "src/Polyline3D.js": {
+    "mtime": 1792926568.0170996,
+    "ast_hash": "bae37c8c1e21e2c514f1351a0f3113ab",
+    "semantic_hash": ""
+  },
+  "src/PreferencesThemeUI.js": {
+    "mtime": 1793138071.408586,
+    "ast_hash": "9754153c8ec9faa24c3f374c32a83f69",
+    "semantic_hash": ""
+  },
+  "src/ResourceAction.js": {
+    "mtime": 1792926568.0180995,
+    "ast_hash": "a7666f8e66d1b70cdcd2c7d3a8cdbe57",
+    "semantic_hash": ""
+  },
+  "src/Room3D.js": {
+    "mtime": 1794265894.6066823,
+    "ast_hash": "039e0c35dda2dc9e9cc1438d6b34bab8",
+    "semantic_hash": ""
+  },
+  "src/ShapeTools.js": {
+    "mtime": 1792926568.0191183,
+    "ast_hash": "d6f8d1a88de760025f9096d7ff543408",
+    "semantic_hash": ""
+  },
+  "src/SweetHome3D.ts": {
+    "mtime": 1794623239.0163002,
+    "ast_hash": "f14716a4a93be5cadd0c6aa9e3032955",
+    "semantic_hash": ""
+  },
+  "src/SweetHome3DJSApplication.js": {
+    "mtime": 1793136297.034698,
+    "ast_hash": "f2ebe928549faabac71b043b03ee2151",
+    "semantic_hash": ""
+  },
+  "src/TextureChoiceComponent.js": {
+    "mtime": 1792926568.0427253,
+    "ast_hash": "95bbd33b43b88fbfd3441d2954d10ac7",
+    "semantic_hash": ""
+  },
+  "src/TextureManager.js": {
+    "mtime": 1793101436.2526023,
+    "ast_hash": "705894f6d2081382b3f6449dfc56ab58",
+    "semantic_hash": ""
+  },
+  "src/ThemeManager.js": {
+    "mtime": 1793136289.7826357,
+    "ast_hash": "b79628e9d548b7dbcf2f924bd7380460",
+    "semantic_hash": ""
+  },
+  "src/Triangulator.js": {
+    "mtime": 1794265895.1043024,
+    "ast_hash": "2e693a83fdb38b6734a1069c7c711abc",
+    "semantic_hash": ""
+  },
+  "src/URLContent.js": {
+    "mtime": 1793136138.671119,
+    "ast_hash": "8b09985fe8e44cc8d6acf1c8e5567014",
+    "semantic_hash": ""
+  },
+  "src/UserPreferences/DefaultPatternTexture.js": {
+    "mtime": 1792926568.0467002,
+    "ast_hash": "41b6113780ef7580a253aa39c36dd11f",
+    "semantic_hash": ""
+  },
+  "src/UserPreferences/DefaultUserPreferences.js": {
+    "mtime": 1792926568.0477004,
+    "ast_hash": "d286be28c16fa5a08c45f2b1c241cf28",
+    "semantic_hash": ""
+  },
+  "src/UserPreferences/RecordedUserPreferences.js": {
+    "mtime": 1794185652.6723177,
+    "ast_hash": "947354e66f2beac204516edc3ca8bbb3",
+    "semantic_hash": ""
+  },
+  "src/UserPreferences/UserPreferences.js": {
+    "mtime": 1793138754.1335306,
+    "ast_hash": "eb310dc2770d53bf17f1d8fea26c2d19",
+    "semantic_hash": ""
+  },
+  "src/UserPreferences/index.ts": {
+    "mtime": 1792926568.0495882,
+    "ast_hash": "a9920e0302c7782c23bc3f8a0f57c6fc",
+    "semantic_hash": ""
+  },
+  "src/Wall3D.js": {
+    "mtime": 1793925175.9715297,
+    "ast_hash": "6936c8ed89a8a89234c99db43fe81c9d",
+    "semantic_hash": ""
+  },
+  "src/core.js": {
+    "mtime": 1793099532.0805,
+    "ast_hash": "47100e8aa700a0f4c073848814da19b2",
+    "semantic_hash": ""
+  },
+  "src/graphics2d.js": {
+    "mtime": 1793138755.9132686,
+    "ast_hash": "00b017f321b15eb794e9e9d77358fa98",
+    "semantic_hash": ""
+  },
+  "src/localizeDialogTemplates.js": {
+    "mtime": 1792944522.8615403,
+    "ast_hash": "f1092f1dc53cf3087b875ff683ec8a19",
+    "semantic_hash": ""
+  },
+  "src/main.ts": {
+    "mtime": 1793135124.7137992,
+    "ast_hash": "bd67fdd02aaaa5000dac65ae3277ec83",
+    "semantic_hash": ""
+  },
+  "src/scene3d.js": {
+    "mtime": 1794265895.039557,
+    "ast_hash": "4bd4ec1c037d33fece72d362c8a3d7b0",
+    "semantic_hash": ""
+  },
+  "src/scratchomised/ScratchomisedHomePane.js": {
+    "mtime": 1794265894.2861364,
+    "ast_hash": "5cdd97703950ec35bdb95fa6ddb196ba",
+    "semantic_hash": ""
+  },
+  "src/scratchomised/ScratchomisedHost.js": {
+    "mtime": 1794703026.8947845,
+    "ast_hash": "a9c5a9a3ecbd81cb11c0c900a2864c43",
+    "semantic_hash": ""
+  },
+  "src/scratchomised/ScratchomisedPlugin.js": {
+    "mtime": 1794623240.2145324,
+    "ast_hash": "4bdbc14918f8379c56178ca043590786",
+    "semantic_hash": ""
+  },
+  "src/scratchomised/eblockly-bridge.js": {
+    "mtime": 1794703081.6412594,
+    "ast_hash": "990e5e198d563dd7018e67b3b40eccb7",
+    "semantic_hash": ""
+  },
+  "src/scratchomised/furnitureSerializer.js": {
+    "mtime": 1794265894.9803915,
+    "ast_hash": "be58093b0f050cabc7232e391ee727db",
+    "semantic_hash": ""
+  },
+  "src/scratchomised/i18n.js": {
+    "mtime": 1793925176.574643,
+    "ast_hash": "73430961d42249e53f7c6c0fca312ac9",
+    "semantic_hash": ""
+  },
+  "src/scratchomised/index.js": {
+    "mtime": 1794703082.9346359,
+    "ast_hash": "2447a7315b5c6ad5a98ca598c1fcd6aa",
+    "semantic_hash": ""
+  },
+  "src/scratchomised/restoreDefaults.js": {
+    "mtime": 1794180346.0150943,
+    "ast_hash": "a9184012becc172f09ba57b81c2e1159",
+    "semantic_hash": ""
+  },
+  "src/toolkit.js": {
+    "mtime": 1792965161.2488256,
+    "ast_hash": "39af176700e0d3cc5737ed7f6bb175b4",
+    "semantic_hash": ""
+  },
+  "src/types/flyskypie-xml-sax-parser.d.ts": {
+    "mtime": 1793099905.0741625,
+    "ast_hash": "60e6fd4db3b0dccb7690662332b58147",
+    "semantic_hash": ""
+  },
+  "src/types/vite.d.ts": {
+    "mtime": 1792926568.0671024,
+    "ast_hash": "73b9de977537173c7fa8018afd0e2a13",
+    "semantic_hash": ""
+  },
+  "src/viewHome.js": {
+    "mtime": 1792940375.5263565,
+    "ast_hash": "d17dd207ca1d1801de59c1a4f7694715",
+    "semantic_hash": ""
+  },
+  "src/viewModel.js": {
+    "mtime": 1792940375.9855304,
+    "ast_hash": "f96a727abf35670b91ec5ccb815fd1ae",
+    "semantic_hash": ""
+  },
+  "src/vite-env.d.ts": {
+    "mtime": 1793126490.4115217,
+    "ast_hash": "8dffe316d0514787bf799a85a1f5597e",
+    "semantic_hash": ""
+  },
+  "tsconfig.json": {
+    "mtime": 1792928393.1158621,
+    "ast_hash": "73bc845205009cc03a238eb768ad1137",
+    "semantic_hash": ""
+  },
+  "vite-plugin-scratchomised.ts": {
+    "mtime": 1793127208.7216322,
+    "ast_hash": "3bd04a03bb4d114e5376d95351b482ef",
+    "semantic_hash": ""
+  },
+  "vite.config.ts": {
+    "mtime": 1793097910.428067,
+    "ast_hash": "f99b77874825627cb4f99f547b2f78b0",
+    "semantic_hash": ""
+  },
+  ".github/workflows/deploy.yml": {
+    "mtime": 1793139490.0406978,
+    "ast_hash": "f4cf7e315979a390d2cedcc4e01095db",
+    "semantic_hash": ""
+  },
+  "CHANGELOG.md": {
+    "mtime": 1794705802.6217895,
+    "ast_hash": "9f8ba7152dbfee0629ac3782b6f49485",
+    "semantic_hash": ""
+  },
+  "README.md": {
+    "mtime": 1794703089.3261206,
+    "ast_hash": "0eb291d9529138a4a3172660ae720f2d",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1793101031.8757439,
+    "ast_hash": "e708c868bc7c2f46160817ceadbbf399",
+    "semantic_hash": ""
+  },
+  "public/scratchomised/README.md": {
+    "mtime": 1792962128.461105,
+    "ast_hash": "51557777747bdfe4d51966c5349aa083",
+    "semantic_hash": ""
+  },
+  "scripts/import-sh3f.md": {
+    "mtime": 1792945561.4844408,
+    "ast_hash": "11f9120fd55c9880e1e22822aef2e417",
+    "semantic_hash": ""
+  },
+  "scripts/sync-official.md": {
+    "mtime": 1793138077.409831,
+    "ast_hash": "36b8d30e7517498ccbc6d5ae9a4c5b46",
+    "semantic_hash": ""
+  },
+  "public/lib/close.png": {
+    "mtime": 1792926567.7201388,
+    "ast_hash": "502d5fef86aaccc185585cc626ec8c88",
+    "semantic_hash": ""
+  },
+  "public/lib/menu.png": {
+    "mtime": 1792926567.7201388,
+    "ast_hash": "ec8d22e9b7c1bb80ed2b007fb87abc42",
+    "semantic_hash": ""
+  },
+  "public/lib/navigationPanel.png": {
+    "mtime": 1792926567.721139,
+    "ast_hash": "25b488c695f42a4f0b5808a08f31d779",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/aboutIcon.png": {
+    "mtime": 1792926567.7486665,
+    "ast_hash": "49c085bea561f20268e7ede985386b13",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/align-back-side.svg": {
+    "mtime": 1792926567.7486665,
+    "ast_hash": "a5a2d4bc1e23eb6188bc10ce466e9829",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/align-front-side.svg": {
+    "mtime": 1792926567.749667,
+    "ast_hash": "f5d9f0af37ddb70f6ca8ae4b806810e1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/align-horizontal-left.svg": {
+    "mtime": 1792926567.749667,
+    "ast_hash": "9c99a05715f7e38798ab957f52984a65",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/align-horizontal-right.svg": {
+    "mtime": 1792926567.7506657,
+    "ast_hash": "1220f97fb2f2b4fafb85b0d6b0c50c42",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/align-left-side.svg": {
+    "mtime": 1792926567.7506657,
+    "ast_hash": "81a59a8b04a7214285af5a8472f1cf84",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/align-right-side.svg": {
+    "mtime": 1792926567.7516654,
+    "ast_hash": "3f25c3df7b6aa837020e0a4b0c718067",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/align-side-by-side.svg": {
+    "mtime": 1792926567.7526696,
+    "ast_hash": "d2ce7fc3bad6f6d8d905cfa74246fa8b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/align-vertical-bottom.svg": {
+    "mtime": 1792926567.7526696,
+    "ast_hash": "a8ee69f89b86325a1c7e7a3c5ba3e39c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/align-vertical-top.svg": {
+    "mtime": 1792926567.7536657,
+    "ast_hash": "14799bb7f341f16b375c6e06b0352fd6",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/application-exit.svg": {
+    "mtime": 1792926567.7536657,
+    "ast_hash": "adafc47db85b61a8100f47db711a6b81",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/application-preferences.svg": {
+    "mtime": 1792926567.7546656,
+    "ast_hash": "99c2cea502c3dfffffa373fcf325dd48",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/camera-photo.svg": {
+    "mtime": 1792926567.7546656,
+    "ast_hash": "c71a5631db2cd0436a534e4060818eae",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/camera-photos-at-points-of-view.svg": {
+    "mtime": 1792926567.755741,
+    "ast_hash": "919213554eae68b42a8398472643bbde",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/camera-video.svg": {
+    "mtime": 1792926567.755741,
+    "ast_hash": "88a74f4b7b34c35a6c194ce4f3f8714d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/delete-camera-path.svg": {
+    "mtime": 1792926567.7567453,
+    "ast_hash": "9a1322057879079a63c08c48c68cf824",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/delete-last-record.svg": {
+    "mtime": 1792926567.7567453,
+    "ast_hash": "131eb12ee53e3a68777a05af0db3f79c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/display-column.svg": {
+    "mtime": 1792926567.7577436,
+    "ast_hash": "cf6db3a3ca80276a2f9f64822193eb7e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/distribute-horizontally.svg": {
+    "mtime": 1792926567.7577436,
+    "ast_hash": "1d91282692b9c503d773455c54d232bb",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/distribute-vertically.svg": {
+    "mtime": 1792926567.7587411,
+    "ast_hash": "ee5654b0b4ccacc86adf93429330c82c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/document-close.svg": {
+    "mtime": 1792926567.7587411,
+    "ast_hash": "63e1cfe8388254ba3ff5882762f9cca5",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/document-new-from-demo.svg": {
+    "mtime": 1792926567.759741,
+    "ast_hash": "b6340a90fdcb95ed816b262acc008747",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/document-new.svg": {
+    "mtime": 1792926567.759741,
+    "ast_hash": "d91c84ededf25a97322ae105bbdbf7e0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/document-open-recent.svg": {
+    "mtime": 1792926567.7607417,
+    "ast_hash": "4df457b2abe3f2f1dc7c3b3070aa9133",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/document-open.svg": {
+    "mtime": 1792926567.7617428,
+    "ast_hash": "8b6796fa5b58cf027ce6f089b4d4eea9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/document-page-setup.svg": {
+    "mtime": 1792926567.7617428,
+    "ast_hash": "7dd56ecff9c7080e8f102e81025d1b93",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/document-print-pdf.svg": {
+    "mtime": 1792926567.762746,
+    "ast_hash": "40279ec062ee43cef63bed47d3d0dfc6",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/document-print-preview.svg": {
+    "mtime": 1792926567.762746,
+    "ast_hash": "d4aeedaea9ae475283d987321842c796",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/document-print.svg": {
+    "mtime": 1792926567.763743,
+    "ast_hash": "a60b022e84ee2e19843712cd3cc54f86",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/document-save-and-compress.svg": {
+    "mtime": 1792926567.7647414,
+    "ast_hash": "4d7b47ee650c753ccb1397a4e1d3e6a2",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/document-save-as.svg": {
+    "mtime": 1792926567.7647414,
+    "ast_hash": "a351e2803125db64692f4814839670c9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/document-save.svg": {
+    "mtime": 1792926567.7657413,
+    "ast_hash": "4bf25583110c7045fc3417d44090f622",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/edit-clear.svg": {
+    "mtime": 1792926567.766741,
+    "ast_hash": "b47122858abf6a6216d0e50672dfc599",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/edit-copy.svg": {
+    "mtime": 1792926567.766741,
+    "ast_hash": "25f041a4ad5550f3ba1caf465727f552",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/edit-cut.svg": {
+    "mtime": 1792926567.7677407,
+    "ast_hash": "0831f5ed6eeda2393db8251c0fa6af8f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/edit-find.svg": {
+    "mtime": 1792926567.7677407,
+    "ast_hash": "276cff6a79bf79b9e8c7b0d1e691c89d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/edit-paste-style.svg": {
+    "mtime": 1792926567.7687411,
+    "ast_hash": "319b3402e58d701a4e6f50da97bc042f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/edit-paste-to-group.svg": {
+    "mtime": 1792926567.7687411,
+    "ast_hash": "758319d4215820c44381cc2b409d455d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/edit-paste.svg": {
+    "mtime": 1792926567.7697408,
+    "ast_hash": "9176a479ab0a44ffffb340c63b28b357",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/edit-redo.svg": {
+    "mtime": 1792926567.7697408,
+    "ast_hash": "47eb6d7ae3ad714c96c90ec971a92f2e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/edit-select-all-at-all-levels.svg": {
+    "mtime": 1792926567.7707407,
+    "ast_hash": "98659e9c83f86003c72a06fd0f5a3a8b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/edit-select-all.svg": {
+    "mtime": 1792926567.7707407,
+    "ast_hash": "a331b798d866c11e009146a16a5a5a2c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/edit-undo.svg": {
+    "mtime": 1792926567.771741,
+    "ast_hash": "a7617274c28a34d272527421155d86d1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/format-text-bold.svg": {
+    "mtime": 1792926567.7727425,
+    "ast_hash": "d16835be71a2bc99bc616963dde33eac",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/format-text-decrease-size.svg": {
+    "mtime": 1792926567.7727425,
+    "ast_hash": "67be819bff897f3d2a446910cb17e49b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/format-text-increase-size.svg": {
+    "mtime": 1792926567.773744,
+    "ast_hash": "de72a1c1f413424c8690e9e6fdb57b8b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/format-text-italic.svg": {
+    "mtime": 1792926567.773744,
+    "ast_hash": "5c7989acb06fcdc02086462ff406de36",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/furniture-add-to-group.svg": {
+    "mtime": 1792926567.774742,
+    "ast_hash": "570eee78daad5adb64a6cd126766e38b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/furniture-add.svg": {
+    "mtime": 1792926567.774742,
+    "ast_hash": "4b0fafa9cc339f4d1a0bcd68e4e233d1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/furniture-export-csv.svg": {
+    "mtime": 1792926567.775742,
+    "ast_hash": "823a9d05bdffb3c765da90b4bdfe8992",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/furniture-import-library.svg": {
+    "mtime": 1792926567.7767425,
+    "ast_hash": "9a380da56d5900e5cecb9942c543051e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/furniture-import-texture.svg": {
+    "mtime": 1792926567.7767425,
+    "ast_hash": "8be4afb9746a9061e1f956203ad8845d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/furniture-import-textures-library.svg": {
+    "mtime": 1792926567.7777627,
+    "ast_hash": "a9ad05613251f186a0f274d14faea06c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/furniture-import.svg": {
+    "mtime": 1792926567.7777627,
+    "ast_hash": "748e03fe3eba70676a3bd666d4537839",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/furniture-modify.svg": {
+    "mtime": 1792926567.778742,
+    "ast_hash": "e0b1d9355654ae2d2496333ccf2fafe1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/furniture-reset-elevation.svg": {
+    "mtime": 1792926567.778742,
+    "ast_hash": "f79f6d76aa54378ec5201fe7048d2e1b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/go-down-small.svg": {
+    "mtime": 1792926567.7797434,
+    "ast_hash": "e86dcf133063bbf91e9aad22209fcff3",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/go-down.svg": {
+    "mtime": 1792926567.7797434,
+    "ast_hash": "6402141b26d49a6ca4ee2715a08c7abb",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/go-next.svg": {
+    "mtime": 1792926567.7807448,
+    "ast_hash": "6c4e6f165278d5241f8e49473fcd8bbe",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/go-previous.svg": {
+    "mtime": 1792926567.7817428,
+    "ast_hash": "587dda9e4fdb6cf9b1dcc69376115c48",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/go-up-small.svg": {
+    "mtime": 1792926567.7817428,
+    "ast_hash": "083ec97166e7470c0f8e4a29e021bab5",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/go-up.svg": {
+    "mtime": 1792926567.7827408,
+    "ast_hash": "b0b89e6b3c3128305b44434988ee8568",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/group.svg": {
+    "mtime": 1792926567.783741,
+    "ast_hash": "cff9ee56ed8f5820d79c7624df56f079",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/help-about.svg": {
+    "mtime": 1792926567.783741,
+    "ast_hash": "aedd9631da5e74be29ce2b9efca61ce2",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/help-browser.svg": {
+    "mtime": 1792926567.7847424,
+    "ast_hash": "ce10d4b435d8f8beebd692cb67df16bb",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/language-import.svg": {
+    "mtime": 1792926567.78575,
+    "ast_hash": "4ebb77c64dc04f3d05a808eb6bf9831a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/media-playback-pause.svg": {
+    "mtime": 1792926567.78575,
+    "ast_hash": "af0bbb21991e2aec50572f2840d01f9c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/media-playback-start.svg": {
+    "mtime": 1792926567.7867413,
+    "ast_hash": "0a5fa63c532ef514bb77e06a7e99efb5",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/media-record.svg": {
+    "mtime": 1792926567.7867413,
+    "ast_hash": "ac325706fd9c3631b2e88f51727388d0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/media-seek-backward.svg": {
+    "mtime": 1792926567.7867413,
+    "ast_hash": "ae4f51b45cfac5cbf335718316b7f1de",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/media-seek-forward.svg": {
+    "mtime": 1792926567.7867413,
+    "ast_hash": "c4653736dfca96dd146510a32b5d58f7",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/media-skip-backward.svg": {
+    "mtime": 1792926567.7877407,
+    "ast_hash": "796064e0aea505fb10f1a0f5543006c2",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/media-skip-forward.svg": {
+    "mtime": 1792926567.788743,
+    "ast_hash": "514339e1a737b83886a69054360fbb29",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-add-level-same-elevation.svg": {
+    "mtime": 1792926567.788743,
+    "ast_hash": "4d3d68ff2c2e273a2b9b6782c4229ad1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-add-level.svg": {
+    "mtime": 1792926567.7897418,
+    "ast_hash": "ef031e043a1d518f36e97368bec74a01",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-create-dimension-lines.svg": {
+    "mtime": 1792926567.7907412,
+    "ast_hash": "26d2c38e9c61416ebe980ed8c9d7f938",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-create-labels.svg": {
+    "mtime": 1792926567.7907412,
+    "ast_hash": "0f7c1ea015f24c3d83892813fd7d951c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-create-polylines.svg": {
+    "mtime": 1792926567.7907412,
+    "ast_hash": "abda8b8700afcc9b7d729a20a1c992b0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-create-rooms.svg": {
+    "mtime": 1792926567.7907412,
+    "ast_hash": "2bb2c45b8845568fb4e04bdbb08b33ce",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-create-walls.svg": {
+    "mtime": 1792926567.7917428,
+    "ast_hash": "fc274d15087843a050ffb4564a5950f1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-delete-background-image.svg": {
+    "mtime": 1792926567.7917428,
+    "ast_hash": "bc0e7196999c8484f71e4d62e0b5b9f7",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-delete-level.svg": {
+    "mtime": 1792926567.7927413,
+    "ast_hash": "2d3d2cc49fb22f59c873d53373375919",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-export-svg.svg": {
+    "mtime": 1792926567.7927413,
+    "ast_hash": "80f566a48cbeeb41ad4e793b1ec773b0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-flip-horizontally.svg": {
+    "mtime": 1792926567.7937417,
+    "ast_hash": "449968e7a73a84797549b8fb70569470",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-flip-vertically.svg": {
+    "mtime": 1792926567.7947414,
+    "ast_hash": "4f219ac3132a875902eb853c495862ff",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-hide-background-image.svg": {
+    "mtime": 1792926567.7947414,
+    "ast_hash": "3797b624ffe5b7c7c6a0929d57a55104",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-import-background-image.svg": {
+    "mtime": 1792926567.7957418,
+    "ast_hash": "be8a88d869543254e6d8f3f373e0842c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-join-walls.svg": {
+    "mtime": 1792926567.7957418,
+    "ast_hash": "fcacc95ff1eec674c281585832e7a6d9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-locked.svg": {
+    "mtime": 1792926567.7967415,
+    "ast_hash": "0e7962457ded09a5ff00bb049e2edaf8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-make-all-levels-viewable.svg": {
+    "mtime": 1792926567.7967415,
+    "ast_hash": "c265bd2514e01718368525d8a56a0630",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-make-level-only-viewable-one.svg": {
+    "mtime": 1792926567.7977417,
+    "ast_hash": "25ae710872ab7350a3e54ebc01a48a85",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-make-level-unviewable.svg": {
+    "mtime": 1792926567.7977417,
+    "ast_hash": "151e17fbcebb6822e4a545f120917143",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-make-level-viewable.svg": {
+    "mtime": 1792926567.7987416,
+    "ast_hash": "3c66206a661898e67e409b5cd93bdf2d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-modify-background-image.svg": {
+    "mtime": 1792926567.7987416,
+    "ast_hash": "9c0d625a5623d79c7fb8bf0133280b98",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-modify-compass.svg": {
+    "mtime": 1792926567.7997417,
+    "ast_hash": "8b2cd77f92d62b2a9a0b0ada9df48bd0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-modify-dimension-lines.svg": {
+    "mtime": 1792926567.7997417,
+    "ast_hash": "b1151a8fdd7b1fe018580fee181ba06a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-modify-label.svg": {
+    "mtime": 1792926567.8007426,
+    "ast_hash": "2e41e6ed368f19eb7eed56076eaa1297",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-modify-level.svg": {
+    "mtime": 1792926567.8007426,
+    "ast_hash": "c6d36e97c468da8c7d18ab8316dada7f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-modify-polylines.svg": {
+    "mtime": 1792926567.8017418,
+    "ast_hash": "8cad973d102d3eeb8a48ef738dace4f5",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-modify-rooms.svg": {
+    "mtime": 1792926567.8017418,
+    "ast_hash": "6e0ba0036fd11ce6cf05091b1d4f2b80",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-modify-walls.svg": {
+    "mtime": 1792926567.8027413,
+    "ast_hash": "3309e8494f237bb866b6fbfc9afbfc4a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-pan.svg": {
+    "mtime": 1792926567.8037412,
+    "ast_hash": "96d5aef49bb6116770ce13cd1ea08d98",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-reverse-walls-direction.svg": {
+    "mtime": 1792926567.8037412,
+    "ast_hash": "758aac48824d71b264168ec4ca3f6de3",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-select.svg": {
+    "mtime": 1792926567.8037412,
+    "ast_hash": "35569342d244e29d2d2aba93b2d7343a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-show-background-image.svg": {
+    "mtime": 1792926567.8047485,
+    "ast_hash": "f1e2573812d9ea4dcf35b5a02655c560",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-split-wall.svg": {
+    "mtime": 1792926567.8047485,
+    "ast_hash": "2fcdb84e96c0e06330d8824518196cae",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-unlocked.svg": {
+    "mtime": 1792926567.8057444,
+    "ast_hash": "e9d9bf0d97ae7b772ba95b11001957ec",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-zoom-in.svg": {
+    "mtime": 1792926567.8067567,
+    "ast_hash": "4c4c32ee4eb2e83eb53008f26ecdfbc4",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/plan-zoom-out.svg": {
+    "mtime": 1792926567.8067567,
+    "ast_hash": "fb416e80625ef94e08f0ec503e8d2e2d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/preferences-magnetism-disabled.svg": {
+    "mtime": 1792926567.807742,
+    "ast_hash": "170d3322fd2fef7743ce5d906bf1df44",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/preferences-magnetism-enabled.svg": {
+    "mtime": 1792926567.807742,
+    "ast_hash": "59ced3c907575f725aa304cd86d42813",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/reset-orientation.svg": {
+    "mtime": 1792926567.8087423,
+    "ast_hash": "5ab8ffbc39f3835be028c3565a0f4ed3",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/scratchomised-start.svg": {
+    "mtime": 1792964725.8550217,
+    "ast_hash": "af2f7f2ad2fbde5a85fb481e0c2eff41",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/scratchomised-stop.svg": {
+    "mtime": 1792964728.5064466,
+    "ast_hash": "dd3b8fca512bc1d61fb4e009dc6474b3",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/sort-by.svg": {
+    "mtime": 1792926567.8097458,
+    "ast_hash": "615825d35d1fbb84210dd7e16170118e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/ungroup.svg": {
+    "mtime": 1792926567.8097458,
+    "ast_hash": "46188148f76b913d3e402ad39ed65012",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/view3d-attach.svg": {
+    "mtime": 1792926567.8107455,
+    "ast_hash": "42b9974041fadc76c7ca8524b2066762",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/view3d-delete-points-of-view.svg": {
+    "mtime": 1792926567.8107455,
+    "ast_hash": "0d1dbe071420f4cf0ef30db70a687b23",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/view3d-detach.svg": {
+    "mtime": 1792926567.8117461,
+    "ast_hash": "059ca6f55dab287776ac01e34f9ff305",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/view3d-display-all-levels.svg": {
+    "mtime": 1792926567.8127463,
+    "ast_hash": "13e730e5402be17bce8feb4984cef51e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/view3d-display-selected-level.svg": {
+    "mtime": 1792926567.8127463,
+    "ast_hash": "75ebe9b41ad22cfcfa097c8548e90643",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/view3d-export-obj.svg": {
+    "mtime": 1792926567.8137481,
+    "ast_hash": "e55b4f4f845b0658dae492d1ec933213",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/view3d-go-to-point-of-view.svg": {
+    "mtime": 1792926567.8147488,
+    "ast_hash": "54710a73f9a01499eff1f296aa03cc7f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/view3d-modify-observer.svg": {
+    "mtime": 1792926567.8147488,
+    "ast_hash": "e89d94ba0e9b5c6343a322e1006702fd",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/view3d-modify.svg": {
+    "mtime": 1792926567.8157482,
+    "ast_hash": "9cee8b3a2852df79792ae5525d6e4d8c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/view3d-store-point-of-view.svg": {
+    "mtime": 1792926567.8157482,
+    "ast_hash": "ac58a0e0aaa2dec3e862abf5b929e786",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/view3d-view-from-observer.svg": {
+    "mtime": 1792926567.8157482,
+    "ast_hash": "2d35a4a86f323cceebc8742cef11cb82",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/actions/view3d-view-from-top.svg": {
+    "mtime": 1792926567.816748,
+    "ast_hash": "f02ac808b31a8b9bc4832d68b05c2580",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/ascending.png": {
+    "mtime": 1792926567.816748,
+    "ast_hash": "c79df9d744513630583aebab0b4e4590",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/backgroundImageWizard.png": {
+    "mtime": 1792926567.8177476,
+    "ast_hash": "4214b037ada26c2e83a0c0d291868151",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/backgroundImageWizard@2x.png": {
+    "mtime": 1792926567.8187618,
+    "ast_hash": "63944ff9d4581d5d639059388af2b1e5",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/elevation16x16-macosx.png": {
+    "mtime": 1792926567.8197465,
+    "ast_hash": "f69d2fbc1b28665bd874f178845cd8bf",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/elevation16x16.png": {
+    "mtime": 1792926567.8197465,
+    "ast_hash": "6a68719afe94e337018a67a1b919d1f6",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/elevation32x32.png": {
+    "mtime": 1792926567.8207474,
+    "ast_hash": "276dd86405ead0a1f6c75a75c7cea8b2",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/height16x16-macosx.png": {
+    "mtime": 1792926567.8207474,
+    "ast_hash": "e86040ebc7dbeb54d9afb7aee58eb97f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/height16x16.png": {
+    "mtime": 1792926567.8207474,
+    "ast_hash": "2385feb1fc88f6e9cdf4d88f5ae97746",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/height32x32.png": {
+    "mtime": 1792926567.821746,
+    "ast_hash": "441376eb42fc1fedf65e2db369bdf1c4",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/move16x16-macosx.png": {
+    "mtime": 1792926567.821746,
+    "ast_hash": "70f573711caef52ca114e8ebaff1a827",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/move16x16.png": {
+    "mtime": 1792926567.821746,
+    "ast_hash": "105139464e3eabe726922e0f0bffe901",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/move32x32.png": {
+    "mtime": 1792926567.8227458,
+    "ast_hash": "8ef9c6edce041ff3024314487c79bdf0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/panning16x16-macosx.png": {
+    "mtime": 1792926567.8227458,
+    "ast_hash": "03b9f7651019376355034433032d9fae",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/panning16x16.png": {
+    "mtime": 1792926567.8227458,
+    "ast_hash": "03b9f7651019376355034433032d9fae",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/panning32x32.png": {
+    "mtime": 1792926567.8227458,
+    "ast_hash": "13bfd191ccb73fe0d23b5df97b4e5b39",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/pipette16x16-macosx.png": {
+    "mtime": 1792926567.8237455,
+    "ast_hash": "d984a0ce83098c06ec24cc4d8f2f73a7",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/pipette16x16.png": {
+    "mtime": 1792926567.8237455,
+    "ast_hash": "15e7c996a8cbddc13e35d1c06e76df54",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/pipette32x32.png": {
+    "mtime": 1792926567.8237455,
+    "ast_hash": "f333bab741f0f13ff0380748167ad3f6",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/power16x16-macosx.png": {
+    "mtime": 1792926567.8237455,
+    "ast_hash": "0b4178f9ba61d4f35323b7756e6cfbfa",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/power16x16.png": {
+    "mtime": 1792926567.824848,
+    "ast_hash": "d36d3a21bc8657d4f9cc9d435e3466d9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/power32x32.png": {
+    "mtime": 1792926567.824848,
+    "ast_hash": "b16c4c4c81e87f3be3adf54158109815",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/resize16x16-macosx.png": {
+    "mtime": 1792926567.824848,
+    "ast_hash": "8149bcf1afc90f0e41f3006ace751d17",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/resize16x16.png": {
+    "mtime": 1792926567.8258462,
+    "ast_hash": "a2ace86da8fbd895254f46427f2e3d7b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/resize32x32.png": {
+    "mtime": 1792926567.8258462,
+    "ast_hash": "c60a1f40f1dba8b0302b917ef0eccd41",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/rotation16x16-macosx.png": {
+    "mtime": 1792926567.8258462,
+    "ast_hash": "9ca5639db5d626da9682a9bbedc48aab",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/rotation16x16.png": {
+    "mtime": 1792926567.826846,
+    "ast_hash": "bcf3e0ab238d014715dd5d40b2a94929",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/cursors/rotation32x32.png": {
+    "mtime": 1792926567.826846,
+    "ast_hash": "a15bd0b0027ccf1c310d8faae726f0dd",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/day.png": {
+    "mtime": 1792926567.826846,
+    "ast_hash": "f7ca6b919c46f239cd4bf0e2ed6704a1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/descending.png": {
+    "mtime": 1792926567.8278472,
+    "ast_hash": "c0db6d367487861dbb283c9545d2e4a3",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/error.png": {
+    "mtime": 1792926567.8278472,
+    "ast_hash": "b9d98abf8aad3fff91b1676c8b84886a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/furnitureInformation.png": {
+    "mtime": 1792926567.8278472,
+    "ast_hash": "645731916c72baf20b0dd3e25a6d3b2c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/furnitureOrientation.png": {
+    "mtime": 1792926567.828846,
+    "ast_hash": "e65b127205a3f59f7ab63d5eed0817fa",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/furnitureOrientation@2x.png": {
+    "mtime": 1792926567.8298619,
+    "ast_hash": "eb2d101a9be87d1d31c4bc14f7d5f32b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/groupIcon.png": {
+    "mtime": 1792926567.8298619,
+    "ast_hash": "5d83b5a27167ba0bd33273fbed8920e4",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/importedFurnitureWizard.png": {
+    "mtime": 1792926567.8308575,
+    "ast_hash": "ea5b3e573ef8dda10585454d110cd2e9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/importedFurnitureWizard@2x.png": {
+    "mtime": 1792926567.8318627,
+    "ast_hash": "b3a6227f80fdfa7950fbec69686d84bf",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/importedTextureWizard.png": {
+    "mtime": 1792926567.8328478,
+    "ast_hash": "cb02041ccb0a46e7d230d0d7fda1f2c9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/importedTextureWizard@2x.png": {
+    "mtime": 1792926567.8338628,
+    "ast_hash": "31be9fef76f370f98cedb14c6f2bc8ba",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/aquarium.png": {
+    "mtime": 1792926567.8638463,
+    "ast_hash": "530c52fbd0b593b2aa2de53aef6efe05",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/armchair.png": {
+    "mtime": 1792926567.8658466,
+    "ast_hash": "7ac74ce10d4478502b2714132fb7638d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/armchair2.png": {
+    "mtime": 1792926567.8668454,
+    "ast_hash": "3332938db0cf4c9cee76a6289dd647ad",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/bath.png": {
+    "mtime": 1792926567.8678453,
+    "ast_hash": "e99a2696a523d559156249e771174be4",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/bed.png": {
+    "mtime": 1792926567.869847,
+    "ast_hash": "57564639fa7e818f64da23b2622a1b57",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/bed140x190.png": {
+    "mtime": 1792926567.8708453,
+    "ast_hash": "813863d9268f250ea0838554a6b39f2b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/bed90x190.png": {
+    "mtime": 1792926567.8718617,
+    "ast_hash": "2c5ca76e4f0434281e77781f3e7e6632",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/bedsideTable.png": {
+    "mtime": 1792926567.8738463,
+    "ast_hash": "d16bb55386cb43a518f12a97f0fbd5ea",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/blind.png": {
+    "mtime": 1792926567.8748455,
+    "ast_hash": "f5053461981ceebeebc9ff39f9b779a9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/blueLightSource.png": {
+    "mtime": 1792926567.8758454,
+    "ast_hash": "b7773369452e7dacb21b99628e9f9643",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/bookcase.png": {
+    "mtime": 1792926567.8758454,
+    "ast_hash": "fc047a868ac68077298a915975257ef1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/box.png": {
+    "mtime": 1792926567.8768456,
+    "ast_hash": "91c82f98d4f7531fd601d97742a330cb",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/bunkBed90x190.png": {
+    "mtime": 1792926567.8778455,
+    "ast_hash": "ad7982bf1d921479a532fdcf61457446",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/chair.png": {
+    "mtime": 1792926567.8788452,
+    "ast_hash": "a19e66025f68a0df52f6627a049dae95",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/chair2.png": {
+    "mtime": 1792926567.8788452,
+    "ast_hash": "c76bf9db98b1a9da29f74f807a085da7",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/chest.png": {
+    "mtime": 1792926567.8798456,
+    "ast_hash": "3b1c07986d4c67e1c44ab5df7138e4fd",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/clothesWasher.png": {
+    "mtime": 1792926567.8808455,
+    "ast_hash": "5eef6ecaa17c1a969562b97b15e5c7a0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/coffeeTable.png": {
+    "mtime": 1792926567.8818457,
+    "ast_hash": "5fd68d5faa89ea8ed2c1877127d47238",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/cooker.png": {
+    "mtime": 1792926567.8838458,
+    "ast_hash": "2b30fce38b08802c9739dcce6980404c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/cornerBunkBed90x190.png": {
+    "mtime": 1792926567.8848474,
+    "ast_hash": "6c0bd96945fe3a78cce01f68b4439526",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/cornerSofa.png": {
+    "mtime": 1792926567.8858461,
+    "ast_hash": "38bdb749ba5d1f79ff448e6100dd8921",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/crib.png": {
+    "mtime": 1792926567.8868456,
+    "ast_hash": "a173aa3aea220739a45840af61c3df59",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/curtains.png": {
+    "mtime": 1792926567.8878455,
+    "ast_hash": "8f06b833ad61e0a9359b490c58ce6173",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/curveStaircase.png": {
+    "mtime": 1792926567.888847,
+    "ast_hash": "36cb94b6d8cc56d70839135c84979a05",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/cylinder.png": {
+    "mtime": 1792926567.8898456,
+    "ast_hash": "96e001a638e8cd9a9fe7ecfc0fcb60d4",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/desk.png": {
+    "mtime": 1792926567.890846,
+    "ast_hash": "1f9e4b01e23757de7e327aa88bffd7a1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/dishwasher.png": {
+    "mtime": 1792926567.8918457,
+    "ast_hash": "58c487d60af701b0090ee3c5933fc844",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/door.png": {
+    "mtime": 1792926567.8928454,
+    "ast_hash": "b08c0b344e176bf2827f60be41199849",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/doorFrame.png": {
+    "mtime": 1792926567.8938456,
+    "ast_hash": "0358708119c4b25b8fe7a11bc74e5360",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/doubleFrenchWindow126x200.png": {
+    "mtime": 1792926567.8948455,
+    "ast_hash": "1507b81d20c26f347536ad871844ea21",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/doubleHungWindow80x122.png": {
+    "mtime": 1792926567.8958454,
+    "ast_hash": "ee84392153944579805cbfe272b2dd2a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/doubleOutwardOpeningWindow.png": {
+    "mtime": 1792926567.8968453,
+    "ast_hash": "59cc8e47fc2c4b386bbc82c4e3515bb8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/doubleWindow126x123.png": {
+    "mtime": 1792926567.8978455,
+    "ast_hash": "1c70c940041ba7d56f1ec6d94b03c1a4",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/doubleWindow126x163.png": {
+    "mtime": 1792926567.8988454,
+    "ast_hash": "df6af773b74885c13a329d4140f06f41",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/dresser.png": {
+    "mtime": 1792926567.8998456,
+    "ast_hash": "ab34198081034b4cfc60b6ef0fbadfaf",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/electricRadiator.png": {
+    "mtime": 1792926567.8998456,
+    "ast_hash": "6e2247d57f76084c5a34ef38b105a467",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/filledBookcase.png": {
+    "mtime": 1792926567.900848,
+    "ast_hash": "7fc5b0874c99671cbf936da553b851a7",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/fireglowLightSource.png": {
+    "mtime": 1792926567.9028475,
+    "ast_hash": "1eb2757f448492418df6df9e1e824285",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/fireplace.png": {
+    "mtime": 1792926567.903847,
+    "ast_hash": "914a773704f30c117893f4feb96a6a5e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/fittedBath.png": {
+    "mtime": 1792926567.9048471,
+    "ast_hash": "1cd78c7448208f7c512a5eaf4aa52dd8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/fixedTriangleWindow85x85.png": {
+    "mtime": 1792926567.9058466,
+    "ast_hash": "83aabe26667d87163c340761d82bb6a1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/fixedWindow85x123.png": {
+    "mtime": 1792926567.906847,
+    "ast_hash": "d7fc91b28212b1cfb9939c0d82a3a132",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/flatTV.png": {
+    "mtime": 1792926567.907847,
+    "ast_hash": "017ab3a9c2e96ddf3b3362828b17ff20",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/floorUplight.png": {
+    "mtime": 1792926567.908846,
+    "ast_hash": "5e468b7f516f32cedad91898225b4ff8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/flowers.png": {
+    "mtime": 1792926567.9098494,
+    "ast_hash": "100367679a32045fd026ebb020560198",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/frame.png": {
+    "mtime": 1792926567.910862,
+    "ast_hash": "bcd8aa4daf551115d6d314f9451b1aab",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/frenchWindow85x200.png": {
+    "mtime": 1792926567.91185,
+    "ast_hash": "573bf2dd9a53fb38f2ecb997d8655f00",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/fridge.png": {
+    "mtime": 1792926567.9138522,
+    "ast_hash": "076563cceafbf0cc3df0df669d22cafe",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/fridgeFreezer.png": {
+    "mtime": 1792926567.9148493,
+    "ast_hash": "b95c95e927040cbbdd36e1e95e135d44",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/frontDoor.png": {
+    "mtime": 1792926567.915849,
+    "ast_hash": "66c9ec6f76f28963cb22635dafd57435",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/garageDoor.png": {
+    "mtime": 1792926567.9168513,
+    "ast_hash": "30f6701e38c0bb56bbec5ff108db2dea",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/glassDoorCabinet.png": {
+    "mtime": 1792926567.9178507,
+    "ast_hash": "8eaa640ce3061adee571688d5aeb17a2",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/greenLightSource.png": {
+    "mtime": 1792926567.9198494,
+    "ast_hash": "d9586452331afb7e606e342405e1a089",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/halfRoundWindow.png": {
+    "mtime": 1792926567.9198494,
+    "ast_hash": "eaffade876c985710df48bfb522ed9a5",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/halogenLightSource.png": {
+    "mtime": 1792926567.920849,
+    "ast_hash": "1c86517a64c67e5ccc0fc0a43bc32a94",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/hood.png": {
+    "mtime": 1792926567.9219265,
+    "ast_hash": "9c7d9a71f193215a81191b58eaff19ca",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/hotWaterRadiator.png": {
+    "mtime": 1792926567.9229262,
+    "ast_hash": "d5cfc1ca10c3e0198644560a3171d971",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/incandescentLightSource.png": {
+    "mtime": 1792926567.9239416,
+    "ast_hash": "e04231eb0d34d3ddbb09958d5f60561c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/kitchenCabinet.png": {
+    "mtime": 1792926567.9250934,
+    "ast_hash": "e2a29cbe596dfcce488671eb3ebf49a6",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/kitchenUpperCabinet.png": {
+    "mtime": 1792926567.9260933,
+    "ast_hash": "97ea2610cccfdb8b60143ecec2be9b2d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/lamp.png": {
+    "mtime": 1792926567.9270933,
+    "ast_hash": "3575fc1c6b3a4f420792624f5dceca61",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/laptop.png": {
+    "mtime": 1792926567.9280932,
+    "ast_hash": "432562d89d0970c83f0ae706ac2f24f5",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/lightSource.png": {
+    "mtime": 1792926567.9290931,
+    "ast_hash": "87e76ac12c732a094760898c051239e6",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/lightSourcePlanIcon.png": {
+    "mtime": 1792926567.930093,
+    "ast_hash": "1e1275fdf17bb415a6c7556492ead567",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/loftBed140x190.png": {
+    "mtime": 1792926567.9310932,
+    "ast_hash": "39d9a32a17985493a21dee52b331de8f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/magentaLightSource.png": {
+    "mtime": 1792926567.9320955,
+    "ast_hash": "ceb8ad68fd4c25c317795a92f0c7fcab",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/mannequin.png": {
+    "mtime": 1792926567.9320955,
+    "ast_hash": "af50fe962102e1b8112fb600a06225bc",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/openDoor.png": {
+    "mtime": 1792926567.933095,
+    "ast_hash": "7cab893d0a41163c88c6fec572c10d02",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/oven.png": {
+    "mtime": 1792926567.9340935,
+    "ast_hash": "f0eca27dd1fd5c93ff8ed7248c882eaa",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/pendantLamp.png": {
+    "mtime": 1792926567.9350936,
+    "ast_hash": "58571545b9d7f8cb0f55b855a85a5111",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/piano.png": {
+    "mtime": 1792926567.9350936,
+    "ast_hash": "3cef35d12a4c0cc4fa1efabdf53d41d0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/plant.png": {
+    "mtime": 1792926567.936093,
+    "ast_hash": "990b05172618038cee0b6d68b3a5b316",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/railing.png": {
+    "mtime": 1792926567.9370933,
+    "ast_hash": "1d6d03e0637c711412321c6486543ecd",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/redLightSource.png": {
+    "mtime": 1792926567.938101,
+    "ast_hash": "dc9cce7a6425934a1a643c09c7c29851",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/roundDoorFrame.png": {
+    "mtime": 1792926567.9390948,
+    "ast_hash": "8aaf0c2c5e12a782840ae7a9699ec447",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/roundTable.png": {
+    "mtime": 1792926567.940094,
+    "ast_hash": "6689d2a969bdf128f1289b788491f698",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/roundWindow.png": {
+    "mtime": 1792926567.9410932,
+    "ast_hash": "e25a55dbc88eab2f765a475725745a4e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/roundedDoor.png": {
+    "mtime": 1792926567.9420931,
+    "ast_hash": "73a6c092099526f0706f752557ba3828",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/serviceHatch.png": {
+    "mtime": 1792926567.9430952,
+    "ast_hash": "b259e8d3ccc45d4f5c5e9a67f958ad36",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/shower.png": {
+    "mtime": 1792926567.9440935,
+    "ast_hash": "342e6fb6d9afa5dbca4821d2df6bb1f5",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/sink.png": {
+    "mtime": 1792926567.9450934,
+    "ast_hash": "a860d10a999806de4969bc49f87956c4",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/sliderWindow126x200.png": {
+    "mtime": 1792926567.9470935,
+    "ast_hash": "e6dbb84f751f79ef5858b7780385be6b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/slidingDoors.png": {
+    "mtime": 1792926567.9480958,
+    "ast_hash": "e7367f9e36460a2dc0dae48871b8f0b6",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/sofa.png": {
+    "mtime": 1792926567.9490955,
+    "ast_hash": "f2367b9bbdebbfe4dbab3e1ccfeb5af9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/sofa2.png": {
+    "mtime": 1792926567.9500952,
+    "ast_hash": "d5c459465aae37dbf2985fa9be705b74",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/spiralStaircase.png": {
+    "mtime": 1792926567.9510963,
+    "ast_hash": "bb966b283ce2c48fb48e9d7b55d35bcf",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/spotlight.png": {
+    "mtime": 1792926567.9520957,
+    "ast_hash": "9b523f55fc2f2d28690c2473fb811afe",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/squareTable.png": {
+    "mtime": 1792926567.9530942,
+    "ast_hash": "8e0f81596f7a77a807484d59ce9a552e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/staircase.png": {
+    "mtime": 1792926567.9540937,
+    "ast_hash": "7e23f27e2c75bc0f1ff49e2335d81820",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/stool.png": {
+    "mtime": 1792926567.9550934,
+    "ast_hash": "787232a178b3e75fc7b03ee8aca1435a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/table.png": {
+    "mtime": 1792926567.9560938,
+    "ast_hash": "2761ae8a41b157d898f1b2c2aa7a1624",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/toiletUnit.png": {
+    "mtime": 1792926567.9590933,
+    "ast_hash": "84f2c5b2484c023877ac3e435a044e26",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/triangle.png": {
+    "mtime": 1792926567.9600933,
+    "ast_hash": "95e17cd97749d52b30150b28ede7973a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/tvUnit.png": {
+    "mtime": 1792926567.9600933,
+    "ast_hash": "26fcfc578a5c73ce1c1403ab5818797e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/wallUplight.png": {
+    "mtime": 1792926567.9610934,
+    "ast_hash": "39e3398a959ac42b37d25884008240f4",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/wardrobe.png": {
+    "mtime": 1792926567.962093,
+    "ast_hash": "7bf0ec969405bb6561b52d7b30fc36c4",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/washbasin.png": {
+    "mtime": 1792926567.96411,
+    "ast_hash": "80579a3e0fdf09ccef29be9f56f21a9d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/washbasinWithCabinet.png": {
+    "mtime": 1792926567.9650958,
+    "ast_hash": "d91ecbda80e758b5ea2fce6e1a5408a8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/window85x123.png": {
+    "mtime": 1792926567.9660952,
+    "ast_hash": "ae9cfecc3197f00c2c3e7a50fe25d42a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/window85x163.png": {
+    "mtime": 1792926567.9660952,
+    "ast_hash": "4ee7cb568ecbcf11eb40df484bb1371b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/models/workLamp.png": {
+    "mtime": 1792926567.967095,
+    "ast_hash": "100ff74797bf1ee7bea0416b8f2b6438",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/night.png": {
+    "mtime": 1792926567.9680948,
+    "ast_hash": "a50df76253cdb9fee5f322866fdeb5dc",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/patterns/background.png": {
+    "mtime": 1792926567.969095,
+    "ast_hash": "265bc8ddc667f2b3ab993800154cd75c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/patterns/crossHatch.png": {
+    "mtime": 1792926567.969095,
+    "ast_hash": "92486f1733172fb8e08e1a23d30e7949",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/patterns/foreground.png": {
+    "mtime": 1792926567.969095,
+    "ast_hash": "e7456bfebc04a018b5fcbffab9a572e6",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/patterns/hatchDown.png": {
+    "mtime": 1792926567.969095,
+    "ast_hash": "16d26ef3cccfbb1cde9197ca6ab582ce",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/patterns/hatchUp.png": {
+    "mtime": 1792926567.9700942,
+    "ast_hash": "8c75d20fbcffe22e055bd8692cb7975d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/patterns/reversedCrossHatch.png": {
+    "mtime": 1792926567.9700942,
+    "ast_hash": "dd65bc568225afee183625746a303c96",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/patterns/reversedHatchDown.png": {
+    "mtime": 1792926567.9700942,
+    "ast_hash": "0f6c3a67b8f68248cb8ed13c90099e9e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/patterns/reversedHatchUp.png": {
+    "mtime": 1792926567.9700942,
+    "ast_hash": "5e6aa264f3730b3195001344e175db5b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/repairedIcon.png": {
+    "mtime": 1792926567.971095,
+    "ast_hash": "287be47bfb945da228fd5ebdffc9c7d5",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/repairedImage.png": {
+    "mtime": 1792926567.971095,
+    "ast_hash": "a880fc1ba203433d6788ee7f5167f59f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/sameElevation.png": {
+    "mtime": 1792926567.9720953,
+    "ast_hash": "5f79df5d1bf13f67f4df14c2f6873e16",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/tab-add-level.png": {
+    "mtime": 1792926567.9720953,
+    "ast_hash": "a69c8a8f00a159c7a327e9066212562d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/beigeTile.jpg": {
+    "mtime": 1792926567.9730952,
+    "ast_hash": "7128822eb3323a7d8395e2d7e2c84181",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/blackAndWhiteTiles.jpg": {
+    "mtime": 1792926567.9740944,
+    "ast_hash": "2008757083d31abce0c1a38625ee3aab",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/blueSky.jpg": {
+    "mtime": 1792926567.9751072,
+    "ast_hash": "edeb5e95368c6f5517be6ed1d1746c45",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/blueTiles.jpg": {
+    "mtime": 1792926567.9751072,
+    "ast_hash": "7b380b990ce0a59169b1dedcdff52f7f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/boxTree.jpg": {
+    "mtime": 1792926567.9760952,
+    "ast_hash": "7ddf5482bb8b30c4de94bfa0533b2c12",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/cloudy.jpg": {
+    "mtime": 1792926567.9770937,
+    "ast_hash": "530cb5cddf9c7b609a5aaa045508dc0f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/darkBlueTile.jpg": {
+    "mtime": 1792926567.9780958,
+    "ast_hash": "d5049ba33ffa5d301e1dfe2e652283fb",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/grass.jpg": {
+    "mtime": 1792926567.9790936,
+    "ast_hash": "315696006dc983333c623ff05c9eaee7",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/greyTile.jpg": {
+    "mtime": 1792926567.9790936,
+    "ast_hash": "fc0ee76e17eda4d5dd761c8c904f0ef3",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/lightBlueTile.jpg": {
+    "mtime": 1792926567.980096,
+    "ast_hash": "452eb39be9db8a38f363de900bbf99c8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/marbleWall.jpg": {
+    "mtime": 1792926567.9810967,
+    "ast_hash": "b909353cccc9945fac52d2d477ee6b3c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/oldWoodenFloor.jpg": {
+    "mtime": 1792926567.9820945,
+    "ast_hash": "cdab6268972987bab515804f62b5e9ee",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/pavingStone.jpg": {
+    "mtime": 1792926567.9820945,
+    "ast_hash": "d21bdaf42b13c40e201b6257cfb0565a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/pebbles.jpg": {
+    "mtime": 1792926567.9830947,
+    "ast_hash": "f6e1ce1a541170d12e4c4e386f88e03c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/redTiles.jpg": {
+    "mtime": 1792926567.984095,
+    "ast_hash": "35c03ecd2dc5945c33e89fc8f15e993e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/roughcast.jpg": {
+    "mtime": 1792926567.984095,
+    "ast_hash": "76ea4470202aaf3d34bd69e9b1588306",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/smallBricks.jpg": {
+    "mtime": 1792926567.985094,
+    "ast_hash": "fc59d02e8e6972ef7ac75fbfe93cb724",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/smallRedBricks.jpg": {
+    "mtime": 1792926567.985094,
+    "ast_hash": "1c153014be54dce89ad07aceba4d2334",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/smallWhiteBricks.jpg": {
+    "mtime": 1792926567.9860954,
+    "ast_hash": "186a76662c7c2aebfa50374efa99493c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/stone2Wall.jpg": {
+    "mtime": 1792926567.9860954,
+    "ast_hash": "19768aff2011c6342c03c671a6293289",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/stone3Wall.jpg": {
+    "mtime": 1792926567.9870944,
+    "ast_hash": "5e1c9decb81f62e7d1d1b8c325e2f90a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/stoneTiles.jpg": {
+    "mtime": 1792926567.9870944,
+    "ast_hash": "5b4f1f01fd0947dc7fc4c0a67a560dc9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/stoneWall.jpg": {
+    "mtime": 1792926567.9880948,
+    "ast_hash": "f844c557ab1b82a7988b564c1c924974",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/veryCloudy.jpg": {
+    "mtime": 1792926567.9890947,
+    "ast_hash": "45225264f932e1cc44a7610965061052",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/wallBeigeTile.jpg": {
+    "mtime": 1792926567.9890947,
+    "ast_hash": "d68f71b47d76331d0fbb2b109ef1cd77",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/textures/woodenFloor.jpg": {
+    "mtime": 1792926567.990093,
+    "ast_hash": "c8db9947fa1dd2ff680128d8a1d0210c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/wait.png": {
+    "mtime": 1792926567.990093,
+    "ast_hash": "07e366c035d596466342ad4a0a43ead7",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/wallOrientation.png": {
+    "mtime": 1792926567.990093,
+    "ast_hash": "ddf8e9996d07526b751a856bc3139d40",
+    "semantic_hash": ""
+  },
+  "public/lib/search.gif": {
+    "mtime": 1792926567.9910936,
+    "ast_hash": "0144979678e20f9352ff8da6cd63f363",
+    "semantic_hash": ""
+  },
+  "sweethome3djs-screenshot.jpg": {
+    "mtime": 1792926568.0701025,
+    "ast_hash": "8adb7507121ad37ac9c215773ab89410",
+    "semantic_hash": ""
+  },
+  "src/LocalFurnitureCatalogMerge.js": {
+    "mtime": 1794705642.0455482,
+    "ast_hash": "c8b53cb1f03f414a4b20589ae1afe824",
+    "semantic_hash": ""
+  },
+  "src/LocalFurnitureObjSynthesis.js": {
+    "mtime": 1794705642.0435512,
+    "ast_hash": "9c8601de91a5f8cf6798b95e3005f582",
+    "semantic_hash": ""
+  },
+  "src/LocalFurnitureSh3fArchive.js": {
+    "mtime": 1795394774.9468796,
+    "ast_hash": "d4aa8142d7f52fcc4c639581ebe81829",
+    "semantic_hash": ""
+  }
+}

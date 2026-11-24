@@ -424,6 +424,17 @@ export class Triangulator {
     return this.numPoints++;
   }
 
+  /** @private */
+  isFiniteVertex(index) {
+    const v = this.vertices && this.vertices[index];
+    return !!(
+      v &&
+      Number.isFinite(v[0]) &&
+      Number.isFinite(v[1]) &&
+      Number.isFinite(v[2])
+    );
+  }
+
   // From Simple class
   simpleFace(ind1) {
     let ind0 = this.fetchPrevData(ind1);
@@ -441,6 +452,13 @@ export class Triangulator {
     let ind3 = this.fetchNextData(ind2);
     let i3 = this.fetchData(ind3);
     if (ind0 === ind3) {
+      if (
+        !this.isFiniteVertex(i0) ||
+        !this.isFiniteVertex(i2) ||
+        !this.isFiniteVertex(i3)
+      ) {
+        return false;
+      }
       this.storeTriangle(ind1, ind2, ind3);
       return true;
     }
@@ -450,6 +468,14 @@ export class Triangulator {
     if (ind0 === ind4) {
       this.initPoints(5);
       let i1 = this.fetchData(ind1);
+      if (
+        !this.isFiniteVertex(i1) ||
+        !this.isFiniteVertex(i2) ||
+        !this.isFiniteVertex(i3) ||
+        !this.isFiniteVertex(i4)
+      ) {
+        return false;
+      }
 
       let pq = vec3.subtract(vec3.create(), this.vertices[i1], this.vertices[i2]);
       let pr = vec3.subtract(vec3.create(), this.vertices[i3], this.vertices[i2]);

@@ -133,7 +133,7 @@ export class Wall3D extends Object3DBranch {
         null, wallTexture, waitDoorOrWindowModelsLoadingEnd);
       if (baseboard != null) {
         let baseboardTexture = baseboard.getTexture();
-        if (baseboardTexture === null && baseboard.getColor() === null) {
+        if (baseboardTexture == null && baseboard.getColor() == null) {
           baseboardTexture = wallTexture;
         }
         this.createWallGeometries(wallGeometries[1], wallGeometries[1], wallGeometries[1], wallSide,
@@ -727,9 +727,10 @@ export class Wall3D extends Object3DBranch {
     let geometryInfo = new GeometryInfo3D(GeometryInfo3D.QUAD_ARRAY);
     geometryInfo.setCoordinates(coords.slice(0));
 
-    if (texture !== null) {
+    // Loose check: getters may return undefined (not Java null).
+    if (texture != null) {
       let halfThicknessSq;
-      if (baseboard !== null) {
+      if (baseboard != null) {
         halfThicknessSq = wall.getThickness() / 2 + baseboard.getThickness();
         halfThicknessSq *= halfThicknessSq;
       } else {
@@ -738,7 +739,7 @@ export class Wall3D extends Object3DBranch {
       let textureCoords = new Array(coords.length);
       let firstTextureCoords = vec2.fromValues(0, minElevation);
       let j = 0;
-      let epsilon = arcCircleCenter === null
+      let epsilon = arcCircleCenter == null
         ? wall.getThickness() / 10000.0
         : halfThicknessSq / 4;
       for (var index = 0; index < points.length; index++) {
@@ -750,7 +751,7 @@ export class Wall3D extends Object3DBranch {
             && Math.abs(distanceSqToWallMiddle[nextIndex] - halfThicknessSq) < epsilon) {
             let firstHorizontalTextureCoords;
             let secondHorizontalTextureCoords;
-            if (arcCircleCenter === null) {
+            if (arcCircleCenter == null) {
               firstHorizontalTextureCoords = java.awt.geom.Point2D.distance(textureReferencePoint[0], textureReferencePoint[1],
                 points[index][0], points[index][1]);
               secondHorizontalTextureCoords = java.awt.geom.Point2D.distance(textureReferencePoint[0], textureReferencePoint[1],
@@ -1153,7 +1154,7 @@ export class Wall3D extends Object3DBranch {
           let geometryInfo = new GeometryInfo3D(GeometryInfo3D.POLYGON_ARRAY);
           geometryInfo.setStripCounts(stripCounts);
           geometryInfo.setCoordinates(coords);
-          if (texture !== null) {
+          if (texture != null) {
             geometryInfo.setTextureCoordinates(textureCoords);
           }
           geometryInfo.setGeneratedNormals(true);
@@ -1162,7 +1163,7 @@ export class Wall3D extends Object3DBranch {
           if (borderCoords.length > 0) {
             geometryInfo = new GeometryInfo3D(GeometryInfo3D.QUAD_ARRAY);
             geometryInfo.setCoordinates(borderCoords.slice(0));
-            if (texture !== null) {
+            if (texture != null) {
               geometryInfo.setTextureCoordinates(borderTextureCoords.slice(0));
             }
             geometryInfo.setCreaseAngle(Math.PI / 2);

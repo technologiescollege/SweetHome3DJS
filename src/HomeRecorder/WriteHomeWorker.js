@@ -1,6 +1,7 @@
 // importScripts('http://localhost:5173/lib/jszip.min.js');
 // importScripts('http://localhost:5173/lib/URLContent.js',
 //     'http://localhost:5173/lib/HomeRecorder.js');
+import './workerWindowPolyfill.js';
 import { HomeRecorder } from './HomeRecorder';
 
 

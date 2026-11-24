@@ -1,44 +1,99 @@
 /**
  * Stockage IndexedDB des bibliothèques de meubles importées localement (.sh3f).
+ *
+ * Partage la base `SweetHome3DJS` avec HomeRecorder / Cache : le store
+ * `FurnitureLibs` peut manquer si la DB a été créée avant cet ajout.
+ * Une migration sérialisée crée le store avant toute transaction.
  */
 
 const DB_NAME = "SweetHome3DJS";
 const STORE = "FurnitureLibs";
-const DB_VERSION_BUMP = 1; // open existing DB; create store on upgrade if missing
+
+/** @type {Promise<void>|null} */
+let migrateInFlight = null;
 
 /**
  * @return {Promise<IDBDatabase>}
  */
-function openDb() {
+function openRaw(version) {
   return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME);
-    request.onerror = () => reject(request.error || new Error("IndexedDB open failed"));
+    const request =
+      version == null
+        ? indexedDB.open(DB_NAME)
+        : indexedDB.open(DB_NAME, version);
+    request.onerror = () =>
+      reject(request.error || new Error("IndexedDB open failed"));
+    request.onblocked = () =>
+      reject(
+        new Error(
+          "IndexedDB upgrade blocked — fermez les autres onglets SweetHome3DJS",
+        ),
+      );
     request.onupgradeneeded = (ev) => {
-      const db = ev.target.result;
+      const db = /** @type {IDBOpenDBRequest} */ (ev.target).result;
       if (!db.objectStoreNames.contains(STORE)) {
         db.createObjectStore(STORE, { keyPath: "name" });
       }
     };
     request.onsuccess = (ev) => {
-      const db = ev.target.result;
-      if (db.objectStoreNames.contains(STORE)) {
-        resolve(db);
-        return;
-      }
-      // Store manquant (DB déjà à une version sans FurnitureLibs) : upgrade
-      const nextVersion = db.version + DB_VERSION_BUMP;
-      db.close();
-      const upgrade = indexedDB.open(DB_NAME, nextVersion);
-      upgrade.onupgradeneeded = (e2) => {
-        const db2 = e2.target.result;
-        if (!db2.objectStoreNames.contains(STORE)) {
-          db2.createObjectStore(STORE, { keyPath: "name" });
-        }
-      };
-      upgrade.onerror = () => reject(upgrade.error || new Error("IndexedDB upgrade failed"));
-      upgrade.onsuccess = (e2) => resolve(e2.target.result);
+      resolve(/** @type {IDBOpenDBRequest} */ (ev.target).result);
     };
   });
+}
+
+/**
+ * Create FurnitureLibs if missing (single-flight across callers).
+ * @return {Promise<void>}
+ */
+function ensureFurnitureStoreMigrated() {
+  if (typeof indexedDB === "undefined") {
+    return Promise.reject(new Error("indexedDB unavailable"));
+  }
+  if (migrateInFlight) {
+    return migrateInFlight;
+  }
+  migrateInFlight = (async () => {
+    const db = await openRaw();
+    if (db.objectStoreNames.contains(STORE)) {
+      db.close();
+      return;
+    }
+    const nextVersion = db.version + 1;
+    db.close();
+    const upgraded = await openRaw(nextVersion);
+    const ok = upgraded.objectStoreNames.contains(STORE);
+    upgraded.close();
+    if (!ok) {
+      migrateInFlight = null;
+      throw new Error(`IndexedDB store "${STORE}" still missing after upgrade`);
+    }
+  })().catch((err) => {
+    migrateInFlight = null;
+    throw err;
+  });
+  return migrateInFlight;
+}
+
+/**
+ * Open a private connection with FurnitureLibs present.
+ * @return {Promise<IDBDatabase>}
+ */
+async function openDb() {
+  await ensureFurnitureStoreMigrated();
+  const db = await openRaw();
+  if (!db.objectStoreNames.contains(STORE)) {
+    // Rare: another tab wiped version; retry migration once.
+    db.close();
+    migrateInFlight = null;
+    await ensureFurnitureStoreMigrated();
+    const retry = await openRaw();
+    if (!retry.objectStoreNames.contains(STORE)) {
+      retry.close();
+      throw new Error(`IndexedDB object store "${STORE}" not found`);
+    }
+    return retry;
+  }
+  return db;
 }
 
 /**
@@ -57,15 +112,25 @@ export async function listFurnitureLibraries() {
   if (typeof indexedDB === "undefined") {
     return [];
   }
-  const db = await openDb();
+  let db;
   try {
+    db = await openDb();
     return await new Promise((resolve, reject) => {
       const req = store(db, "readonly").getAll();
       req.onsuccess = () => resolve(req.result || []);
       req.onerror = () => reject(req.error);
     });
+  } catch (err) {
+    console.warn("[LocalFurnitureLibraryStore] listFurnitureLibraries:", err);
+    return [];
   } finally {
-    db.close();
+    if (db) {
+      try {
+        db.close();
+      } catch (_) {
+        /* ignore */
+      }
+    }
   }
 }
 
@@ -74,15 +139,25 @@ export async function listFurnitureLibraries() {
  * @return {Promise<object|null>}
  */
 export async function getFurnitureLibrary(name) {
-  const db = await openDb();
+  let db;
   try {
+    db = await openDb();
     return await new Promise((resolve, reject) => {
       const req = store(db, "readonly").get(name);
       req.onsuccess = () => resolve(req.result || null);
       req.onerror = () => reject(req.error);
     });
+  } catch (err) {
+    console.warn("[LocalFurnitureLibraryStore] getFurnitureLibrary:", err);
+    return null;
   } finally {
-    db.close();
+    if (db) {
+      try {
+        db.close();
+      } catch (_) {
+        /* ignore */
+      }
+    }
   }
 }
 
