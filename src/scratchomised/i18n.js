@@ -19,12 +19,14 @@ const FALLBACKS = {
   "SCRATCHOMISED_STATUS.Name": "Status / exposed furniture…",
   "scratchomised.unavailable": "Scratchomised is unavailable.",
   "scratchomised.started": "Scratchomised enabled (ws://127.0.0.1:55125).\nFurniture exposed for electroBlockly.",
+  "scratchomised.startedLocal": "Bridge electroBlockly actif (postMessage, sans WebSocket Scratch).",
   "scratchomised.stopped": "Scratchomised stopped.",
   "scratchomised.statusHeader": "Scratchomised — %s",
   "scratchomised.furnitureCount": "Exposed furniture: %s",
   "scratchomised.status.notInitialized": "Not initialized",
   "scratchomised.status.connectedReady": "Connected — Scratch ready (objects synced)",
   "scratchomised.status.connectedWaiting": "Connected to bridge — waiting for Scratch (client_ready)",
+  "scratchomised.status.localReady": "electroBlockly — ready (postMessage)",
   "scratchomised.status.reconnecting": "Disconnected — reconnecting…",
   "scratchomised.status.stopped": "Stopped",
 };
@@ -64,6 +66,9 @@ export function t(preferences, key, ...params) {
 export function statusText(preferences, host) {
   if (!host) {
     return t(preferences, "scratchomised.status.notInitialized");
+  }
+  if (typeof host.isLocalOnly === "function" && host.isLocalOnly()) {
+    return t(preferences, "scratchomised.status.localReady");
   }
   if (host.isConnected()) {
     return host.clientReady

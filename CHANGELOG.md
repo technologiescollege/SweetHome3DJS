@@ -11,6 +11,22 @@ All notable changes to this project will be documented in this file.
 
 ---
 
+## [Unreleased]
+
+Après la **1.1.0**, le fil conducteur est : pouvoir **ouvrir la maison dans electroBlockly** sans perdre le confort du fork autonome. Mis à jour en **novembre 2026**.
+
+### Added
+
+- Embarquement dans **electroBlockly** (plugin + blocs Blockly) : on relie plan 3D et programmation par blocs. Les bibliothèques de meubles officielles sont préparées côté eBlockly (scripts webpack).
+- Meilleure synchro des clics meubles / pont Scratchomised quand l’éditeur tourne dans une iframe du studio.
+- Pont eBlockly : position caméra visiteur vue 3D (`getObserverPosition` / `eb-sh3d-observer`, X/Y en cm).
+- Pont eBlockly : pièces (`getRooms` / `isObserverInRoom`) pour le reporter « observateur dans la pièce ».
+
+### Changed
+
+- Correctifs sur la géométrie des pièces et l’import de catalogues (`.sh3f`), en gardant l’isolation du fork (`HomePaneFork`, etc.) pour pouvoir encore suivre l’amont.
+- L’import de meubles locaux (1 300 lignes) est découpé en trois modules : format `.sh3f` (`LocalFurnitureSh3fArchive`), synthèse OBJ/MTL (`LocalFurnitureObjSynthesis`) et fusion dans le catalogue (`LocalFurnitureCatalogMerge`). `LocalFurnitureLibraryImport` reste le point d’entrée.
+
 ## [1.1.0] — 2026-10-27
 
 ### Added

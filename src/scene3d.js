@@ -1579,11 +1579,21 @@ export class GeometryInfo3D {
           || this.creaseAngle > 0)) {
         // Ensure each coordinate indices are unique otherwise normals might not be computed correctly
         for (var i = 0; i < this.coordinatesIndices.length; i++) {
-          for (let j = 0; j < this.vertices.length; j++) {
-            if (vec3.exactEquals(this.vertices[i], this.vertices[j])) {
-              this.coordinatesIndices[i] = j;
-              break;
+          let matched = false;
+          const vi = this.vertices[i];
+          /* NaN coords never exactEquals themselves → leave undefined → Triangulator crash. */
+          if (vi && Number.isFinite(vi[0]) && Number.isFinite(vi[1]) && Number.isFinite(vi[2])) {
+            for (let j = 0; j < this.vertices.length; j++) {
+              const vj = this.vertices[j];
+              if (vj && vec3.exactEquals(vi, vj)) {
+                this.coordinatesIndices[i] = j;
+                matched = true;
+                break;
+              }
             }
+          }
+          if (!matched) {
+            this.coordinatesIndices[i] = i;
           }
         }
       } else {

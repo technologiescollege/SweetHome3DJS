@@ -59,6 +59,7 @@ import { HTMLCanvas3D } from './HTMLCanvas3D';
 import { OperatingSystem } from './URLContent';
 import { ZIPTools } from './URLContent';
 import { installThemeChangeListener } from './ThemeManager';
+import { PlanRulers } from './PlanRulers';
 
 /**
  * Creates a new plan that displays <code>home</code>.
@@ -199,6 +200,11 @@ export class PlanComponent {
     this.patternImagesCache = {};
 
     this.setScale(0.5);
+
+    if (this.scrollPane) {
+      this.planRulers = new PlanRulers(this);
+      this.planRulers.install();
+    }
 
     setTimeout(this.windowResizeListener);
   }
@@ -897,6 +903,7 @@ export class PlanComponent {
     this.invalidate(true);
     this.validate();
     this.repaint();
+    this.planRulers?.repaint();
   }
 
   /** 
@@ -2361,6 +2368,7 @@ export class PlanComponent {
         if (plan.canvasNeededRepaint) {
           plan.canvasNeededRepaint = false;
           plan.paintComponent(plan.getGraphics());
+          plan.planRulers?.repaint();
         }
       });
     }
@@ -6454,9 +6462,13 @@ export class PlanComponent {
     document.body.removeChild(this.touchOverlay);
     document.body.removeChild(this.tooltip);
     window.removeEventListener("resize", this.windowResizeListener);
+    if (this.planRulers) {
+      this.planRulers.dispose();
+      this.planRulers = null;
+    }
     if (this.scrollPane != null) {
-      this.container.removeChild(this.canvas);
-      this.container.removeChild(this.scrollPane);
+      this.canvas.remove();
+      this.scrollPane.remove();
     }
     this.preferences.removePropertyChangeListener("UNIT", this.preferencesListener);
     this.preferences.removePropertyChangeListener("LANGUAGE", this.preferencesListener);
@@ -6473,7 +6485,10 @@ export class PlanComponent {
    * @return {Object}
    */
   getHorizontalRuler() {
-    throw new UnsupportedOperationException("No rulers");
+    if (!this.planRulers) {
+      throw new UnsupportedOperationException("No rulers");
+    }
+    return this.planRulers.getHorizontalRuler();
   }
 
   /**
@@ -6481,7 +6496,10 @@ export class PlanComponent {
    * @return {Object}
    */
   getVerticalRuler() {
-    throw new UnsupportedOperationException("No rulers");
+    if (!this.planRulers) {
+      throw new UnsupportedOperationException("No rulers");
+    }
+    return this.planRulers.getVerticalRuler();
   }
 
 

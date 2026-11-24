@@ -2442,8 +2442,9 @@ export class HomeComponent3D {
         || "TEXTURE" == propertyName
         || "MODEL_MATERIALS" == propertyName
         || "SHININESS" == propertyName
-        || ("POWER" == propertyName
-          && component3D.home.getEnvironment().getSubpartSizeUnderLight() > 0)) {
+        || "POWER" == propertyName) {
+        // Always refresh on POWER so eBlockly / Scratchomised light changes are visible
+        // even before subpart lighting was enabled (host enables it when setting power).
         component3D.updateObjects([updatedPiece]);
       }
     };
@@ -2989,7 +2990,12 @@ export class Object3DBranchFactory {
     } else if (item instanceof Wall) {
       return new Wall3D(item, home, this.preferences, waitForLoading);
     } else if (item instanceof Room) {
-      return new Room3D(item, home, this.preferences, false, waitForLoading);
+      try {
+        return new Room3D(item, home, this.preferences, false, waitForLoading);
+      } catch (err) {
+        console.warn("[SH3D] Room3D create failed (incomplete room?)", err);
+        return new Group3D();
+      }
     } else if (item instanceof Polyline) {
       return new Polyline3D(item, home, this.preferences, waitForLoading);
     } else if (item instanceof DimensionLine) {

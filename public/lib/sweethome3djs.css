@@ -89,7 +89,7 @@ button:disabled {
   color: rgba(127, 127, 127, .75);
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (hover: none) and (pointer: coarse) {
   body {
     touch-action: pan-x pan-y;
     font-size: 120%;
@@ -337,7 +337,7 @@ button:disabled {
   }
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (hover: none) and (pointer: coarse) {
   .toolbar {
     overflow-x: scroll;
     overflow-y: hidden;
@@ -498,50 +498,66 @@ label {
 }
 
 #furniture-filter {
-  /* width: 100%; */
-  padding: 1rem;
+  width: 100%;
+  max-width: 100%;
+  padding: 0.5rem;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }
-
-/* #furniture-filter > :first-child {
-  margin-top: 0px;
-} */
 
 #furniture-filter > * {
-  margin-bottom: 4px;
-  margin-left: 1px;
-  margin-right: 1px;
-  width: calc(100% - 3px);
+  margin: 0;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
 }
 
+#furniture-category-select,
+#furniture-search-field {
+  font-size: 13px;
+  line-height: 1.25;
+  height: 30px;
+  max-height: 30px;
+  box-sizing: border-box;
+}
+
+#furniture-category-select {
+  padding: 2px 6px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 
 #furniture-search-field {
   left: 0;
   background: url(search.gif) no-repeat scroll;
-  background-position: left center;
+  background-position: 6px center;
   background-color: #292929;
   border: 1px solid #111;
   border-radius: 3px;
   color: #eee;
-  margin: 8px 0;
-  padding: 6px 0 6px 24px;
-  /* width: calc(100% - 16px); */
-  transition: all 0.3s ease;
+  margin: 0;
+  padding: 4px 8px 4px 26px;
+  transition: width 0.3s ease;
 }
 
-furniture-category-select:focus,
+#furniture-category-select:focus,
 #furniture-search-field:focus {
   outline: none;
   box-shadow: 0 0 0 3px rgba(140, 190, 227, 0.5);
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (hover: none) and (pointer: coarse) {
   #furniture-filter > :first-child {
     margin-top: 2px;
   }
 
   #furniture-filter > * {
     margin-bottom: 2px;
-    height: 1.35em;
+    height: 30px;
   }
 
   /* Small touch devices like smartphones */
@@ -552,9 +568,10 @@ furniture-category-select:focus,
       }
   
       #furniture-search-field {
-        font-size: 0.8em;
-        width: 25px;
-        height: 1.3em;
+        font-size: 13px;
+        width: 28px;
+        height: 28px;
+        max-width: 100%;
         position: relative;
         z-index: 2;
         margin-bottom: -20px;
@@ -563,12 +580,14 @@ furniture-category-select:focus,
       }
   
       #furniture-search-field.expanded {
-        width: calc(100% - 4px);
+        width: 100%;
+        max-width: 100%;
         transition: width 0.5s;
       }
 
       #furniture-search-field.partly-expanded {
-        width: calc(25px + 1em);
+        width: calc(28px + 1em);
+        max-width: 100%;
       }
     }
   }
@@ -787,8 +806,18 @@ furniture-category-select:focus,
   display: none;
 }
 
-@media (hover: none), (pointer: coarse) {
-  .popup-menu {
+/* Desktop / electroBlockly embed: keep popup sized to content, not full viewport. */
+html:not([data-sh3d-touch="1"]) .popup-menu {
+  position: absolute !important;
+  top: auto !important;
+  bottom: auto !important;
+  left: auto !important;
+  max-height: min(80vh, 560px);
+  overflow-y: auto;
+}
+
+@media (hover: none) and (pointer: coarse) {
+  html[data-sh3d-touch="1"] .popup-menu {
     display: block;
     position: fixed;
     top: 0 !important;
@@ -1888,7 +1917,7 @@ furniture-category-select:focus,
   margin: .75em 0;
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (hover: none) and (pointer: coarse) {
   @media (orientation: portrait), (max-aspect-ratio: 5/4) {
     @media (max-width: 600px) {
       .texture-chooser-dialog .texture-catalog-list {
@@ -2033,7 +2062,7 @@ furniture-category-select:focus,
   border: solid thin gray;
 }
 
-@media (hover: none), (pointer: coarse) {
+@media (hover: none) and (pointer: coarse) {
   @media (orientation: portrait), (max-aspect-ratio: 5/4) {
     .model-materials-chooser-dialog [data-name="materials-list"] {
       max-height: 15em;

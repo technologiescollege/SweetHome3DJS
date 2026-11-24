@@ -26,7 +26,11 @@ import {
   applyRecordedUiTheme,
   bindUiThemePropertyPersistence,
 } from '../PreferencesThemeUI.js';
-import { loadUserFurnitureLibraries } from '../LocalFurnitureLibraryImport';
+import {
+  cancelUserFurnitureLibrariesLoad,
+  clearMergedFurnitureLibrarySession,
+  loadUserFurnitureLibraries,
+} from '../LocalFurnitureLibraryImport';
 
 export class RecordedUserPreferences extends UserPreferences {
   static LANGUAGE = "language";
@@ -381,6 +385,10 @@ export class RecordedUserPreferences extends UserPreferences {
    * @private
    */
   updateDefaultCatalogs() {
+    // Drop any in-flight IndexedDB merge so it cannot re-add categories twice.
+    cancelUserFurnitureLibrariesLoad();
+    clearMergedFurnitureLibrarySession();
+
     // Delete default pieces of current furniture catalog
     let furnitureCatalog = this.getFurnitureCatalog();
     for (var i = furnitureCatalog.getCategories().length - 1; i >= 0; i--) {

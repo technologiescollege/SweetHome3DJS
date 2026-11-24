@@ -1636,9 +1636,9 @@ export class JSViewFactory {
       disablePreferenceRow(dialog.magnetismCheckBox);
     }
 
-    // RULERS
+    // RULERS (HTML plan rulers — PlanRulers.js)
     dialog.rulersCheckBox = dialog.getElement("rulers-checkbox");
-    if (controller.isPropertyEditable("RULERS_VISIBLE") && false) {
+    if (controller.isPropertyEditable("RULERS_VISIBLE")) {
       dialog.rulersCheckBox.checked = controller.isRulersVisible();
     } else {
       disablePreferenceRow(dialog.rulersCheckBox);
@@ -3425,7 +3425,7 @@ export class JSViewFactory {
       dialog.registerPropertyChangeListener(controller, "FLOOR_SHININESS", shininessChangeListener);
 
       let floorShininessDisplay = controller.isPropertyEditable("FLOOR_SHININESS") ? "initial" : "none";
-      shininessRadioButtons[0].parentElement.parentElement = floorShininessDisplay;
+      shininessRadioButtons[0].parentElement.parentElement.style.display = floorShininessDisplay;
     };
 
     let initCeilingPanel = dialog => {
@@ -3492,7 +3492,7 @@ export class JSViewFactory {
       dialog.registerPropertyChangeListener(controller, "CEILING_SHININESS", shininessChangeListener);
 
       let ceilingShininessDisplay = controller.isPropertyEditable("CEILING_SHININESS") ? "initial" : "none";
-      shininessRadioButtons[0].parentElement.parentElement = ceilingShininessDisplay;
+      shininessRadioButtons[0].parentElement.parentElement.style.display = ceilingShininessDisplay;
 
       // CEILING_FLAT
       dialog.ceilingFlatCheckBox = dialog.getElement("ceiling-flat-checkbox");
@@ -3607,6 +3607,7 @@ export class JSViewFactory {
       }
 
       let baseboardComponentView = controller.getWallSidesBaseboardController().getView();
+      dialog.wallSidesBaseboardView = baseboardComponentView;
       dialog.attachChildComponent("wall-sides-baseboard-panel", baseboardComponentView);
       dialog.registerPropertyChangeListener(controller.getWallSidesBaseboardController(), "VISIBLE", () => {
         selectSplitSurroundingWallsAtFirstChange(dialog);
@@ -3625,7 +3626,11 @@ export class JSViewFactory {
           dialog.floorTextureComponent.dispose();
           dialog.ceilingColorButton.dispose();
           dialog.ceilingTextureComponent.dispose();
-          controller.getWallSidesBaseboardController().getView().dispose();
+          /* Dispose the attached view only — getView() would recreate it and crash JSSpinner (maxHeight 0). */
+          if (dialog.wallSidesBaseboardView && typeof dialog.wallSidesBaseboardView.dispose === "function") {
+            dialog.wallSidesBaseboardView.dispose();
+            dialog.wallSidesBaseboardView = null;
+          }
         },
       });
 
@@ -5066,17 +5071,22 @@ export class JSViewFactory {
         this.getElement("thickness-label").textContent = this.getLocalizedLabelText("BaseboardChoiceComponent", "thicknessLabel.text", unitName);
 
         let minimumLength = preferences.getLengthUnit().getMinimumLength();
+        /* getMaxHeight() returns 0 when unset (?? 0) — treat ≤ min as « no max ». */
+        let maxHeight = controller.getMaxHeight();
+        if (maxHeight == null || !(maxHeight > minimumLength)) {
+          maxHeight = preferences.getLengthUnit().getMaximumLength() / 10;
+        }
+        let heightValue = controller.getHeight();
+        if (heightValue != null && maxHeight != null) {
+          heightValue = Math.min(heightValue, maxHeight);
+        }
         this.heightInput = new JSSpinner(preferences, this.getElement("height-input"),
           {
             nullable: controller.getHeight() == null,
             format: preferences.getLengthUnit().getFormat(),
-            value: controller.getHeight() != null && controller.getMaxHeight() != null
-              ? Math.min(controller.getHeight(), controller.getMaxHeight())
-              : controller.getHeight(),
+            value: heightValue,
             minimum: minimumLength,
-            maximum: controller.getMaxHeight() == null
-              ? preferences.getLengthUnit().getMaximumLength() / 10
-              : controller.getMaxHeight(),
+            maximum: maxHeight,
             stepSize: preferences.getLengthUnit().getStepSize()
           });
         this.thicknessInput = new JSSpinner(preferences, this.getElement("thickness-input"),

@@ -16,8 +16,21 @@ import { AbstractAction } from "../graphics2d.js";
 import { ResourceAction } from "../ResourceAction.js";
 import { JSPopupMenu } from "../toolkit.js";
 import { ZIPTools } from "../URLContent.js";
-import { ensureScratchomisedHost, getScratchomisedHost } from "./ScratchomisedHost.js";
+import {
+  ensureScratchomisedHost,
+  getScratchomisedHost,
+  isElectroBlocklyEmbed,
+} from "./ScratchomisedHost.js";
 import { installScratchomisedPlugin } from "./ScratchomisedPlugin.js";
+import {
+  installEblocklyMessageBridge,
+  installFurnitureClickRelay,
+} from "./eblockly-bridge.js";
+import {
+  applyDefaultWallAppearance,
+  resetWallsToDefaultTexture,
+} from "./restoreDefaults.js";
+import { CollectionEvent } from "../SweetHome3D";
 import { t, statusText } from "./i18n.js";
 
 /** Relative icon paths (resolved via ZIPTools.getScriptFolder() → …/lib/). */
@@ -78,7 +91,105 @@ export function initScratchomisedOnHomePane(homePane, home) {
       autoConnect: false,
       preferences: homePane.preferences,
     });
+    // Same-origin postMessage API for electroBlockly Blockly category.
+    if (!homePane._eblocklyBridgeCleanup) {
+      homePane._eblocklyBridgeCleanup = installEblocklyMessageBridge();
+    }
+    if (!homePane._furnitureClickRelayCleanup && home) {
+      homePane._furnitureClickRelayCleanup = installFurnitureClickRelay(home, {
+        getView3D: () => {
+          try {
+            return (
+              homePane.controller?.getHomeController3D?.()?.getView?.() || null
+            );
+          } catch (_) {
+            return null;
+          }
+        },
+      });
+    }
     createScratchomisedActions(homePane);
+    /* Under eBlockly: arm local bridge immediately (no Scratch WS). */
+    if (isElectroBlocklyEmbed() && homePane.scratchomisedHost) {
+      try {
+        homePane.scratchomisedHost.connect();
+      } catch (_) {
+        /* ignore */
+      }
+      /* Walls + official SH3F into IndexedDB.
+       * Do not call restoreDefaults() here: it rebuilds catalogs while
+       * preferences already load IndexedDB libs, and ensureOfficialLibraries
+       * used to call updateDefaultCatalogs again → duplicates + icon storms. */
+      try {
+        const api =
+          typeof window !== "undefined"
+            ? window.SweetHome3DJS?.plugins?.scratchomised
+            : null;
+        const prefs = homePane.preferences || null;
+        /* Needed so 3D click can select furniture (and our pick complements it). */
+        try {
+          if (
+            prefs &&
+            typeof prefs.setEditingIn3DViewEnabled === "function" &&
+            typeof prefs.isEditingIn3DViewEnabled === "function" &&
+            !prefs.isEditingIn3DViewEnabled()
+          ) {
+            prefs.setEditingIn3DViewEnabled(true);
+          }
+        } catch (_) {
+          /* ignore */
+        }
+        /* Subdivided floors under lights crash Triangulator on auto-rooms. */
+        try {
+          const env =
+            home && typeof home.getEnvironment === "function"
+              ? home.getEnvironment()
+              : null;
+          if (
+            env &&
+            typeof env.getSubpartSizeUnderLight === "function" &&
+            typeof env.setSubpartSizeUnderLight === "function" &&
+            env.getSubpartSizeUnderLight() > 0
+          ) {
+            env.setSubpartSizeUnderLight(0);
+          }
+        } catch (_) {
+          /* ignore */
+        }
+        try {
+          resetWallsToDefaultTexture(home, prefs);
+        } catch (wallInitErr) {
+          console.warn("[Scratchomised] wall defaults failed", wallInitErr);
+        }
+        /* New walls drawn by the user also get crépi / beige, not black. */
+        try {
+          if (home && typeof home.addWallsListener === "function") {
+            home.addWallsListener((ev) => {
+              try {
+                if (ev && ev.getType() === CollectionEvent.Type.ADD) {
+                  applyDefaultWallAppearance(ev.getItem(), prefs);
+                }
+              } catch (_) {
+                /* ignore */
+              }
+            });
+          }
+        } catch (wallErr) {
+          console.warn("[Scratchomised] wall listener failed", wallErr);
+        }
+        if (api && typeof api.ensureOfficialLibraries === "function") {
+          void api.ensureOfficialLibraries({
+            onProgress: ({ index, total, lib, result }) => {
+              console.info(
+                `[Scratchomised] bibliothèque ${index}/${total} ${lib.displayName}: ${result.status}`,
+              );
+            },
+          });
+        }
+      } catch (err) {
+        console.warn("[Scratchomised] defaults / libs on embed failed", err);
+      }
+    }
     return true;
   } catch (err) {
     console.warn("[Scratchomised] host init failed", err);
@@ -132,7 +243,10 @@ function startBridge(homePane) {
   installScratchomisedPlugin(homePane.home, { preferences: homePane.preferences });
   host.connect();
   refreshScratchomisedButton(homePane);
-  homePane.showMessage(t(homePane.preferences, "scratchomised.started"));
+  const msgKey = host.isLocalOnly?.()
+    ? "scratchomised.startedLocal"
+    : "scratchomised.started";
+  homePane.showMessage(t(homePane.preferences, msgKey));
 }
 
 /**

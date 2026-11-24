@@ -38,6 +38,41 @@ const FURNITURE_ICON_PLACEHOLDER_SRC =
 const CATALOG_BUILD_CHUNK = 40;
 
 /**
+ * Merge same-named categories in-place (avoids SALON×3 after multi-import).
+ * @param {*} furnitureCatalog
+ * @private
+ */
+function consolidateCategoriesByName(furnitureCatalog) {
+  if (!furnitureCatalog || typeof furnitureCatalog.getCategories !== "function") {
+    return;
+  }
+  const categories = furnitureCatalog.getCategories().slice();
+  const byName = new Map();
+  for (let i = 0; i < categories.length; i++) {
+    const cat = categories[i];
+    const name = cat && cat.getName ? String(cat.getName() || "").trim() : "";
+    const key = name.toLocaleLowerCase();
+    if (!key) {
+      continue;
+    }
+    if (!byName.has(key)) {
+      byName.set(key, cat);
+      continue;
+    }
+    const target = byName.get(key);
+    const furniture = cat.getFurniture ? cat.getFurniture().slice() : [];
+    for (let j = 0; j < furniture.length; j++) {
+      try {
+        furnitureCatalog["delete"](furniture[j]);
+        furnitureCatalog.add(target, furniture[j]);
+      } catch (_) {
+        /* ignore */
+      }
+    }
+  }
+}
+
+/**
  * Creates a panel that displays <code>catalog</code> furniture in a list.
  * @constructor
  * @author Emmanuel Puybaret
@@ -261,13 +296,18 @@ export class FurnitureCatalogListPanel {
         }
       }
 
-      if (!furnitureCatalogListPanel.furnitureCatalogUpdater) {
-        furnitureCatalogListPanel.furnitureCatalogUpdater = () => {
-          furnitureCatalogListPanel.resetFurnitureCatalog(catalog);
-          delete furnitureCatalogListPanel.furnitureCatalogUpdater;
-        };
-        setTimeout(furnitureCatalogListPanel.furnitureCatalogUpdater, 0);
+      /* Coalesce rapid ADD storms (official libs import) into one DOM rebuild. */
+      if (furnitureCatalogListPanel._catalogResetTimer) {
+        clearTimeout(furnitureCatalogListPanel._catalogResetTimer);
       }
+      furnitureCatalogListPanel._catalogResetTimer = setTimeout(() => {
+        furnitureCatalogListPanel._catalogResetTimer = null;
+        furnitureCatalogListPanel.resetFurnitureCatalog(catalog);
+        const search = furnitureCatalogListPanel.searchInput;
+        if (search && search.value && search.value.trim()) {
+          search.dispatchEvent(new Event("input"));
+        }
+      }, 350);
     });
   }
 
@@ -277,9 +317,20 @@ export class FurnitureCatalogListPanel {
   findCategoryElements(category) {
     let elements = [];
     let furnitureCatalogList = this.container.getElementsByClassName("furniture-catalog-list")[0];
+    const catName = category && category.getName ? String(category.getName() || "") : "";
     for (let i = 0; i < furnitureCatalogList.childNodes.length; i++) {
-      if (furnitureCatalogList.childNodes[i].category === category) {
-        elements.push(furnitureCatalogList.childNodes[i]);
+      const node = furnitureCatalogList.childNodes[i];
+      if (!node || !node.category) {
+        continue;
+      }
+      /* Match by identity or by name (duplicate category objects after multi-import). */
+      if (
+        node.category === category ||
+        (catName &&
+          node.category.getName &&
+          String(node.category.getName() || "") === catName)
+      ) {
+        elements.push(node);
       }
     }
     return elements;
@@ -301,27 +352,71 @@ export class FurnitureCatalogListPanel {
       }
     }
 
-    // Show all elements that are not filtered out
+    // Show all elements that are not filtered out (dedupe category labels by name)
     let categories = categoryIndex == null || categoryIndex === 0
       ? this.catalog.getCategories()
       : [this.catalog.getCategories()[categoryIndex - 1]];
+    const seenCategoryNames = new Set();
     for (var i = 0; i < categories.length; i++) {
       let category = categories[i];
+      const catName = category && category.getName ? String(category.getName() || "") : "";
       const furniture = pieceFilter == null
         ? category.getFurniture()
         : category.getFurniture().filter(pieceFilter);
-      if (furniture != null && furniture.length > 0) {
-        let elements = this.findCategoryElements(category);
-        elements.forEach((element) => {
-          if (categories.length > 1
-            && (element.classList.contains("furniture-category-label")
-              || element.classList.contains("furniture-category-separator"))) {
-            element.style.display = element._displayBackup;
+      if (furniture == null || furniture.length === 0) {
+        continue;
+      }
+      const matchIds = new Set();
+      const matchRefs = new Set();
+      for (let f = 0; f < furniture.length; f++) {
+        const p = furniture[f];
+        matchRefs.add(p);
+        if (p && typeof p.getId === "function" && p.getId() != null) {
+          matchIds.add(String(p.getId()));
+        }
+      }
+      let elements = this.findCategoryElements(category);
+      const showLabel =
+        categories.length > 1 && catName && !seenCategoryNames.has(catName);
+      if (showLabel) {
+        seenCategoryNames.add(catName);
+      }
+      elements.forEach((element) => {
+        if (
+          showLabel &&
+          (element.classList.contains("furniture-category-label") ||
+            element.classList.contains("furniture-category-separator"))
+        ) {
+          /* Only the first label/separator for this category name. */
+          if (
+            element.classList.contains("furniture-category-label") &&
+            element._labelShownForSearch
+          ) {
+            return;
           }
-          if (element.piece && furniture.indexOf(element.piece) !== -1) {
-            element.style.display = element._displayBackup;
+          if (element.classList.contains("furniture-category-label")) {
+            element._labelShownForSearch = true;
           }
-        });
+          element.style.display = element._displayBackup;
+        }
+        const piece = element.piece;
+        if (!piece) {
+          return;
+        }
+        const id =
+          typeof piece.getId === "function" && piece.getId() != null
+            ? String(piece.getId())
+            : null;
+        if (matchRefs.has(piece) || (id != null && matchIds.has(id))) {
+          element.style.display = element._displayBackup;
+        }
+      });
+    }
+    /* Reset one-shot flags for the next filter pass. */
+    for (let n = 0; n < furnitureCatalogList.childNodes.length; n++) {
+      const el = furnitureCatalogList.childNodes[n];
+      if (el && el._labelShownForSearch) {
+        delete el._labelShownForSearch;
       }
     }
   }
@@ -382,20 +477,66 @@ export class FurnitureCatalogListPanel {
       return;
     }
     pieceContainer._iconLoading = true;
-    TextureManager.getInstance().loadTexture(piece.icon, {
-      textureUpdated: function (image) {
-        image.classList.add("furniture-icon");
-        if (placeholder.parentNode === pieceContainer) {
-          pieceContainer.replaceChild(image, placeholder);
+    try {
+      TextureManager.getInstance().loadTexture(piece.icon, {
+        textureUpdated: function (image) {
+          try {
+            image.classList.add("furniture-icon");
+            if (placeholder.parentNode === pieceContainer) {
+              pieceContainer.replaceChild(image, placeholder);
+            }
+            pieceContainer._iconLoaded = true;
+          } catch (_) {
+            /* DOM race while catalog rebuilds */
+          }
+          pieceContainer._iconLoading = false;
+        },
+        textureError: function () {
+          pieceContainer._iconLoading = false;
+          /* Stale jar:blob icons after catalog rebuild — quiet. */
         }
-        pieceContainer._iconLoaded = true;
-        pieceContainer._iconLoading = false;
-      },
-      textureError: function (error) {
-        pieceContainer._iconLoading = false;
-        console.warn("Image cannot be loaded", error);
+      });
+    } catch (_) {
+      pieceContainer._iconLoading = false;
+    }
+  }
+
+  /**
+   * Rebuild the category &lt;select&gt; from the catalog (deduped by name).
+   * Incremental ADD listeners can leave duplicate options after concurrent imports.
+   * @param {FurnitureCatalog} catalog
+   * @private
+   */
+  rebuildCategorySelector(catalog) {
+    const categorySelector = this.categorySelector;
+    if (!categorySelector || !catalog) {
+      return;
+    }
+    const selected = categorySelector.value;
+    const noCategoryOption = categorySelector.options[0];
+    while (categorySelector.options.length > 1) {
+      categorySelector.remove(1);
+    }
+    const seen = new Set();
+    const categories = catalog.getCategories();
+    for (let i = 0; i < categories.length; i++) {
+      const name = categories[i].getName();
+      if (name == null || seen.has(name)) {
+        continue;
       }
-    });
+      seen.add(name);
+      const categoryOption = document.createElement("option");
+      categoryOption.value = name;
+      categoryOption.text = name;
+      categorySelector.appendChild(categoryOption);
+    }
+    if (noCategoryOption && selected === noCategoryOption.value) {
+      categorySelector.selectedIndex = 0;
+    } else if (seen.has(selected)) {
+      categorySelector.value = selected;
+    } else {
+      categorySelector.selectedIndex = 0;
+    }
   }
 
   /**
@@ -425,12 +566,27 @@ export class FurnitureCatalogListPanel {
    */
   resetFurnitureCatalog(catalog) {
     this.clearFurnitureCatalog();
+    consolidateCategoriesByName(catalog);
+    this.rebuildCategorySelector(catalog);
     const generation = ++this._resetGeneration;
     const furnitureCatalogList = this.container.getElementsByClassName("furniture-catalog-list")[0];
     const jobs = [];
+    const seenNames = new Set();
 
     for (let i = 0; i < catalog.getCategoriesCount(); i++) {
       const category = catalog.getCategories()[i];
+      const catName = category && category.getName ? String(category.getName() || "") : "";
+      const nameKey = catName.toLocaleLowerCase();
+      if (nameKey && seenNames.has(nameKey)) {
+        /* Skip duplicate category headers; still list pieces under the first name. */
+        for (let j = 0; j < category.getFurnitureCount(); j++) {
+          jobs.push({ type: "piece", category, piece: category.getFurniture()[j] });
+        }
+        continue;
+      }
+      if (nameKey) {
+        seenNames.add(nameKey);
+      }
       jobs.push({ type: "label", category });
       for (let j = 0; j < category.getFurnitureCount(); j++) {
         jobs.push({ type: "piece", category, piece: category.getFurniture()[j] });
