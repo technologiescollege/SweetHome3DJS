@@ -1,34 +1,69 @@
 /**
  * Stockage IndexedDB des bibliothèques de meubles importées localement (.sh3f).
  *
- * Partage la base `SweetHome3DJS` avec HomeRecorder / Cache : le store
- * `FurnitureLibs` peut manquer si la DB a été créée avant cet ajout.
- * Une migration sérialisée crée le store avant toute transaction.
+ * Uses a dedicated database (`SweetHome3DJS_FurnitureLibs`) so version upgrades
+ * never race with HomeRecorder / URLContent / Cache, which share the older
+ * `SweetHome3DJS` name and keep connections open (GitHub Pages multi-tab
+ * "upgrade blocked" errors).
+ *
+ * One-shot migration copies rows from the legacy shared DB when present.
  */
 
-const DB_NAME = "SweetHome3DJS";
+const DB_NAME = "SweetHome3DJS_FurnitureLibs";
+/** Legacy DB shared with HomeRecorder (pre-migration). */
+const LEGACY_DB_NAME = "SweetHome3DJS";
 const STORE = "FurnitureLibs";
+const DB_VERSION = 1;
 
 /** @type {Promise<void>|null} */
-let migrateInFlight = null;
+let legacyMigrateInFlight = null;
 
 /**
+ * Open an IndexedDB with optional soft handling of `blocked`.
+ * @param {string} name
+ * @param {number|undefined} version
+ * @param {{ allowBlockedWait?: boolean }} [opts]
  * @return {Promise<IDBDatabase>}
  */
-function openRaw(version) {
+function openRaw(name, version, opts) {
+  const allowBlockedWait = opts?.allowBlockedWait !== false;
   return new Promise((resolve, reject) => {
     const request =
-      version == null
-        ? indexedDB.open(DB_NAME)
-        : indexedDB.open(DB_NAME, version);
-    request.onerror = () =>
-      reject(request.error || new Error("IndexedDB open failed"));
-    request.onblocked = () =>
-      reject(
-        new Error(
-          "IndexedDB upgrade blocked — fermez les autres onglets SweetHome3DJS",
-        ),
+      version == null ? indexedDB.open(name) : indexedDB.open(name, version);
+    let settled = false;
+    const fail = (err) => {
+      if (settled) {
+        return;
+      }
+      settled = true;
+      reject(err || new Error("IndexedDB open failed"));
+    };
+    const ok = (db) => {
+      if (settled) {
+        try {
+          db.close();
+        } catch (_) {
+          /* ignore */
+        }
+        return;
+      }
+      settled = true;
+      resolve(db);
+    };
+    request.onerror = () => fail(request.error);
+    request.onblocked = () => {
+      console.warn(
+        `[LocalFurnitureLibraryStore] IndexedDB open blocked (${name}) — autre onglet ; nouvelle tentative…`,
       );
+      if (!allowBlockedWait) {
+        fail(
+          new Error(
+            "IndexedDB upgrade blocked — fermez les autres onglets SweetHome3DJS",
+          ),
+        );
+      }
+      /* else: wait for onsuccess once other connections close */
+    };
     request.onupgradeneeded = (ev) => {
       const db = /** @type {IDBOpenDBRequest} */ (ev.target).result;
       if (!db.objectStoreNames.contains(STORE)) {
@@ -36,64 +71,103 @@ function openRaw(version) {
       }
     };
     request.onsuccess = (ev) => {
-      resolve(/** @type {IDBOpenDBRequest} */ (ev.target).result);
+      ok(/** @type {IDBOpenDBRequest} */ (ev.target).result);
     };
+    if (allowBlockedWait) {
+      window.setTimeout(() => {
+        if (!settled) {
+          try {
+            request.result?.close?.();
+          } catch (_) {
+            /* ignore */
+          }
+          fail(
+            new Error(
+              "IndexedDB open timed out (blocked) — fermez les autres onglets SweetHome3DJS",
+            ),
+          );
+        }
+      }, 8000);
+    }
   });
 }
 
 /**
- * Create FurnitureLibs if missing (single-flight across callers).
- * @return {Promise<void>}
- */
-function ensureFurnitureStoreMigrated() {
-  if (typeof indexedDB === "undefined") {
-    return Promise.reject(new Error("indexedDB unavailable"));
-  }
-  if (migrateInFlight) {
-    return migrateInFlight;
-  }
-  migrateInFlight = (async () => {
-    const db = await openRaw();
-    if (db.objectStoreNames.contains(STORE)) {
-      db.close();
-      return;
-    }
-    const nextVersion = db.version + 1;
-    db.close();
-    const upgraded = await openRaw(nextVersion);
-    const ok = upgraded.objectStoreNames.contains(STORE);
-    upgraded.close();
-    if (!ok) {
-      migrateInFlight = null;
-      throw new Error(`IndexedDB store "${STORE}" still missing after upgrade`);
-    }
-  })().catch((err) => {
-    migrateInFlight = null;
-    throw err;
-  });
-  return migrateInFlight;
-}
-
-/**
- * Open a private connection with FurnitureLibs present.
+ * Open the dedicated furniture DB (creates FurnitureLibs on first run).
  * @return {Promise<IDBDatabase>}
  */
 async function openDb() {
-  await ensureFurnitureStoreMigrated();
-  const db = await openRaw();
-  if (!db.objectStoreNames.contains(STORE)) {
-    // Rare: another tab wiped version; retry migration once.
-    db.close();
-    migrateInFlight = null;
-    await ensureFurnitureStoreMigrated();
-    const retry = await openRaw();
-    if (!retry.objectStoreNames.contains(STORE)) {
-      retry.close();
-      throw new Error(`IndexedDB object store "${STORE}" not found`);
-    }
-    return retry;
+  if (typeof indexedDB === "undefined") {
+    throw new Error("indexedDB unavailable");
   }
-  return db;
+  await migrateFromLegacySharedDb();
+  return openRaw(DB_NAME, DB_VERSION);
+}
+
+/**
+ * Copy FurnitureLibs rows from the old shared SweetHome3DJS DB once.
+ * Soft-fails if the legacy DB is locked or missing the store.
+ * @return {Promise<void>}
+ */
+function migrateFromLegacySharedDb() {
+  if (typeof indexedDB === "undefined") {
+    return Promise.resolve();
+  }
+  if (legacyMigrateInFlight) {
+    return legacyMigrateInFlight;
+  }
+  legacyMigrateInFlight = (async () => {
+    let legacy;
+    try {
+      legacy = await openRaw(LEGACY_DB_NAME, undefined, {
+        allowBlockedWait: false,
+      });
+    } catch {
+      return;
+    }
+    try {
+      if (!legacy.objectStoreNames.contains(STORE)) {
+        return;
+      }
+      const rows = await new Promise((resolve, reject) => {
+        const req = legacy.transaction(STORE, "readonly").objectStore(STORE).getAll();
+        req.onsuccess = () => resolve(req.result || []);
+        req.onerror = () => reject(req.error);
+      });
+      if (!rows.length) {
+        return;
+      }
+      const dest = await openRaw(DB_NAME, DB_VERSION);
+      try {
+        await new Promise((resolve, reject) => {
+          const tx = dest.transaction(STORE, "readwrite");
+          const os = tx.objectStore(STORE);
+          for (const row of rows) {
+            os.put(row);
+          }
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } finally {
+        dest.close();
+      }
+    } catch (err) {
+      console.warn(
+        "[LocalFurnitureLibraryStore] legacy FurnitureLibs migration skipped:",
+        err,
+      );
+    } finally {
+      try {
+        legacy.close();
+      } catch (_) {
+        /* ignore */
+      }
+    }
+  })().catch((err) => {
+    legacyMigrateInFlight = null;
+    console.warn("[LocalFurnitureLibraryStore] legacy migrate:", err);
+  });
+  return legacyMigrateInFlight;
 }
 
 /**

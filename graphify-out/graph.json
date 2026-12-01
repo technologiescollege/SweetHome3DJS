@@ -8397,37 +8397,37 @@
       "label": "openRaw()",
       "file_type": "code",
       "source_file": "src/LocalFurnitureLibraryStore.js",
-      "source_location": "L18",
+      "source_location": "L28",
       "_origin": "ast",
       "id": "src_localfurniturelibrarystore_openraw",
       "community": 124,
       "norm_label": "openraw()"
     },
     {
-      "label": "ensureFurnitureStoreMigrated()",
-      "file_type": "code",
-      "source_file": "src/LocalFurnitureLibraryStore.js",
-      "source_location": "L48",
-      "_origin": "ast",
-      "id": "src_localfurniturelibrarystore_ensurefurniturestoremigrated",
-      "community": 124,
-      "norm_label": "ensurefurniturestoremigrated()"
-    },
-    {
       "label": "openDb()",
       "file_type": "code",
       "source_file": "src/LocalFurnitureLibraryStore.js",
-      "source_location": "L81",
+      "source_location": "L99",
       "_origin": "ast",
       "id": "src_localfurniturelibrarystore_opendb",
       "community": 124,
       "norm_label": "opendb()"
     },
     {
+      "label": "migrateFromLegacySharedDb()",
+      "file_type": "code",
+      "source_file": "src/LocalFurnitureLibraryStore.js",
+      "source_location": "L112",
+      "_origin": "ast",
+      "id": "src_localfurniturelibrarystore_migratefromlegacyshareddb",
+      "community": 124,
+      "norm_label": "migratefromlegacyshareddb()"
+    },
+    {
       "label": "store()",
       "file_type": "code",
       "source_file": "src/LocalFurnitureLibraryStore.js",
-      "source_location": "L104",
+      "source_location": "L178",
       "_origin": "ast",
       "id": "src_localfurniturelibrarystore_store",
       "community": 124,
@@ -8437,7 +8437,7 @@
       "label": "listFurnitureLibraries()",
       "file_type": "code",
       "source_file": "src/LocalFurnitureLibraryStore.js",
-      "source_location": "L111",
+      "source_location": "L185",
       "_origin": "ast",
       "id": "src_localfurniturelibrarystore_listfurniturelibraries",
       "community": 124,
@@ -8447,7 +8447,7 @@
       "label": "getFurnitureLibrary()",
       "file_type": "code",
       "source_file": "src/LocalFurnitureLibraryStore.js",
-      "source_location": "L141",
+      "source_location": "L215",
       "_origin": "ast",
       "id": "src_localfurniturelibrarystore_getfurniturelibrary",
       "community": 124,
@@ -8457,7 +8457,7 @@
       "label": "furnitureLibraryExists()",
       "file_type": "code",
       "source_file": "src/LocalFurnitureLibraryStore.js",
-      "source_location": "L168",
+      "source_location": "L242",
       "_origin": "ast",
       "id": "src_localfurniturelibrarystore_furniturelibraryexists",
       "community": 124,
@@ -8467,7 +8467,7 @@
       "label": "saveFurnitureLibrary()",
       "file_type": "code",
       "source_file": "src/LocalFurnitureLibraryStore.js",
-      "source_location": "L177",
+      "source_location": "L251",
       "_origin": "ast",
       "id": "src_localfurniturelibrarystore_savefurniturelibrary",
       "community": 124,
@@ -8477,7 +8477,7 @@
       "label": "deleteFurnitureLibrary()",
       "file_type": "code",
       "source_file": "src/LocalFurnitureLibraryStore.js",
-      "source_location": "L198",
+      "source_location": "L272",
       "_origin": "ast",
       "id": "src_localfurniturelibrarystore_deletefurniturelibrary",
       "community": 124,
@@ -10810,7 +10810,7 @@
       "source_location": "L137",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_windowresizelistener",
-      "community": 29,
+      "community": 196,
       "norm_label": ".windowresizelistener()"
     },
     {
@@ -10850,7 +10850,7 @@
       "source_location": "L858",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_removetopviewiconfromcache",
-      "community": 154,
+      "community": 126,
       "norm_label": ".removetopviewiconfromcache()"
     },
     {
@@ -10880,7 +10880,7 @@
       "source_location": "L902",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_revalidate",
-      "community": 29,
+      "community": 196,
       "norm_label": ".revalidate()"
     },
     {
@@ -10890,7 +10890,7 @@
       "source_location": "L912",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_invalidate",
-      "community": 29,
+      "community": 196,
       "norm_label": ".invalidate()"
     },
     {
@@ -11090,7 +11090,7 @@
       "source_location": "L1951",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getwidth",
-      "community": 120,
+      "community": 110,
       "norm_label": ".getwidth()"
     },
     {
@@ -11100,7 +11100,7 @@
       "source_location": "L1958",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getheight",
-      "community": 120,
+      "community": 110,
       "norm_label": ".getheight()"
     },
     {
@@ -11130,7 +11130,7 @@
       "source_location": "L2021",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getitemsbounds",
-      "community": 73,
+      "community": 99,
       "norm_label": ".getitemsbounds()"
     },
     {
@@ -11140,7 +11140,7 @@
       "source_location": "L2041",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getitembounds",
-      "community": 120,
+      "community": 99,
       "norm_label": ".getitembounds()"
     },
     {
@@ -11150,7 +11150,7 @@
       "source_location": "L2169",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_addtextbounds",
-      "community": 120,
+      "community": 99,
       "norm_label": ".addtextbounds()"
     },
     {
@@ -11160,7 +11160,7 @@
       "source_location": "L2188",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_gettextbounds",
-      "community": 120,
+      "community": 99,
       "norm_label": ".gettextbounds()"
     },
     {
@@ -11170,7 +11170,7 @@
       "source_location": "L2246",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getfont",
-      "community": 120,
+      "community": 99,
       "norm_label": ".getfont()"
     },
     {
@@ -11180,7 +11180,7 @@
       "source_location": "L2296",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_setfont",
-      "community": 120,
+      "community": 99,
       "norm_label": ".setfont()"
     },
     {
@@ -11190,7 +11190,7 @@
       "source_location": "L2306",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getfontmetrics",
-      "community": 120,
+      "community": 99,
       "norm_label": ".getfontmetrics()"
     },
     {
@@ -11250,7 +11250,7 @@
       "source_location": "L2381",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getgraphics",
-      "community": 73,
+      "community": 99,
       "norm_label": ".getgraphics()"
     },
     {
@@ -11280,7 +11280,7 @@
       "source_location": "L2436",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getstrokewidth",
-      "community": 126,
+      "community": 110,
       "norm_label": ".getstrokewidth()"
     },
     {
@@ -11330,7 +11330,7 @@
       "source_location": "L2495",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_setrenderinghints",
-      "community": 73,
+      "community": 99,
       "norm_label": ".setrenderinghints()"
     },
     {
@@ -11380,7 +11380,7 @@
       "source_location": "L2575",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getforegroundcolor",
-      "community": 100,
+      "community": 29,
       "norm_label": ".getforegroundcolor()"
     },
     {
@@ -11390,7 +11390,7 @@
       "source_location": "L2588",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_applythemecolors",
-      "community": 100,
+      "community": 29,
       "norm_label": ".applythemecolors()"
     },
     {
@@ -11400,7 +11400,7 @@
       "source_location": "L2610",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getforeground",
-      "community": 100,
+      "community": 29,
       "norm_label": ".getforeground()"
     },
     {
@@ -11410,7 +11410,7 @@
       "source_location": "L2622",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getbackgroundcolor",
-      "community": 100,
+      "community": 29,
       "norm_label": ".getbackgroundcolor()"
     },
     {
@@ -11420,7 +11420,7 @@
       "source_location": "L2634",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getbackground",
-      "community": 100,
+      "community": 29,
       "norm_label": ".getbackground()"
     },
     {
@@ -11520,7 +11520,7 @@
       "source_location": "L3010",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_painthomeitems",
-      "community": 120,
+      "community": 99,
       "norm_label": ".painthomeitems()"
     },
     {
@@ -11550,7 +11550,7 @@
       "source_location": "L3121",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getfurnitureoutlinecolor",
-      "community": 100,
+      "community": 29,
       "norm_label": ".getfurnitureoutlinecolor()"
     },
     {
@@ -11560,7 +11560,7 @@
       "source_location": "L3135",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_paintrooms",
-      "community": 120,
+      "community": 110,
       "norm_label": ".paintrooms()"
     },
     {
@@ -11570,7 +11570,7 @@
       "source_location": "L3262",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_fillshape",
-      "community": 100,
+      "community": 110,
       "norm_label": ".fillshape()"
     },
     {
@@ -11590,7 +11590,7 @@
       "source_location": "L3284",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_paintroomsnameandarea",
-      "community": 120,
+      "community": 99,
       "norm_label": ".paintroomsnameandarea()"
     },
     {
@@ -11600,7 +11600,7 @@
       "source_location": "L3332",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_painttext",
-      "community": 120,
+      "community": 99,
       "norm_label": ".painttext()"
     },
     {
@@ -11690,7 +11690,7 @@
       "source_location": "L3759",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_fillanddrawwallsarea",
-      "community": 100,
+      "community": 110,
       "norm_label": ".fillanddrawwallsarea()"
     },
     {
@@ -11780,7 +11780,7 @@
       "source_location": "L4066",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_makepatternimage",
-      "community": 100,
+      "community": 29,
       "norm_label": ".makepatternimage()"
     },
     {
@@ -11790,7 +11790,7 @@
       "source_location": "L4113",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getwallpaint",
-      "community": 100,
+      "community": 29,
       "norm_label": ".getwallpaint()"
     },
     {
@@ -11800,7 +11800,7 @@
       "source_location": "L4151",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_paintfurniture",
-      "community": 126,
+      "community": 110,
       "norm_label": ".paintfurniture()"
     },
     {
@@ -11810,7 +11810,7 @@
       "source_location": "L4248",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getdoororwindowwallpartshape",
-      "community": 126,
+      "community": 110,
       "norm_label": ".getdoororwindowwallpartshape()"
     },
     {
@@ -11820,7 +11820,7 @@
       "source_location": "L4265",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getdoororwindowrectangle",
-      "community": 126,
+      "community": 110,
       "norm_label": ".getdoororwindowrectangle()"
     },
     {
@@ -11830,7 +11830,7 @@
       "source_location": "L4302",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_paintdoororwindowwallthicknessarea",
-      "community": 126,
+      "community": 110,
       "norm_label": ".paintdoororwindowwallthicknessarea()"
     },
     {
@@ -11840,7 +11840,7 @@
       "source_location": "L4366",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_paintdoororwindowsashes",
-      "community": 126,
+      "community": 110,
       "norm_label": ".paintdoororwindowsashes()"
     },
     {
@@ -11850,7 +11850,7 @@
       "source_location": "L4383",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getdoororwindowsashshape",
-      "community": 126,
+      "community": 110,
       "norm_label": ".getdoororwindowsashshape()"
     },
     {
@@ -11860,7 +11860,7 @@
       "source_location": "L4416",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_paintfurniturename",
-      "community": 120,
+      "community": 99,
       "norm_label": ".paintfurniturename()"
     },
     {
@@ -11940,7 +11940,7 @@
       "source_location": "L4928",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_paintdimensionlines",
-      "community": 120,
+      "community": 99,
       "norm_label": ".paintdimensionlines()"
     },
     {
@@ -11960,7 +11960,7 @@
       "source_location": "L5186",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_paintlabels",
-      "community": 120,
+      "community": 99,
       "norm_label": ".paintlabels()"
     },
     {
@@ -11970,7 +11970,7 @@
       "source_location": "L5269",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_paintcompass",
-      "community": 120,
+      "community": 99,
       "norm_label": ".paintcompass()"
     },
     {
@@ -12070,7 +12070,7 @@
       "source_location": "L5809",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_paintanglefeedback",
-      "community": 154,
+      "community": 126,
       "norm_label": ".paintanglefeedback()"
     },
     {
@@ -12140,7 +12140,7 @@
       "source_location": "L6035",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getselectionbounds",
-      "community": 73,
+      "community": 99,
       "norm_label": ".getselectionbounds()"
     },
     {
@@ -12400,7 +12400,7 @@
       "source_location": "L6423",
       "_origin": "ast",
       "id": "src_plancomponent_plancomponent_getpieceoffurnituresizeinplan",
-      "community": 120,
+      "community": 110,
       "norm_label": ".getpieceoffurnituresizeinplan()"
     },
     {
@@ -12490,7 +12490,7 @@
       "source_location": "L6582",
       "_origin": "ast",
       "id": "src_plancomponent_userpreferenceschangelistener",
-      "community": 29,
+      "community": 196,
       "norm_label": "userpreferenceschangelistener"
     },
     {
@@ -12500,7 +12500,7 @@
       "source_location": "L6583",
       "_origin": "ast",
       "id": "src_plancomponent_userpreferenceschangelistener_constructor",
-      "community": 29,
+      "community": 196,
       "norm_label": ".constructor()"
     },
     {
@@ -12510,7 +12510,7 @@
       "source_location": "L6587",
       "_origin": "ast",
       "id": "src_plancomponent_userpreferenceschangelistener_propertychange",
-      "community": 29,
+      "community": 196,
       "norm_label": ".propertychange()"
     },
     {
@@ -12660,7 +12660,7 @@
       "source_location": "L6880",
       "_origin": "ast",
       "id": "src_plancomponent_pieceoffurnituremodelicon_computepieceoffurnituresizeinplan",
-      "community": 120,
+      "community": 110,
       "norm_label": ".computepieceoffurnituresizeinplan()"
     },
     {
@@ -12670,7 +12670,7 @@
       "source_location": "L6914",
       "_origin": "ast",
       "id": "src_plancomponent_homepieceoffurnituretopviewiconkey",
-      "community": 154,
+      "community": 126,
       "norm_label": "homepieceoffurnituretopviewiconkey"
     },
     {
@@ -12680,7 +12680,7 @@
       "source_location": "L6922",
       "_origin": "ast",
       "id": "src_plancomponent_homepieceoffurnituretopviewiconkey_constructor",
-      "community": 154,
+      "community": 126,
       "norm_label": ".constructor()"
     },
     {
@@ -12690,7 +12690,7 @@
       "source_location": "L6979",
       "_origin": "ast",
       "id": "src_plancomponent_homepieceoffurnituretopviewiconkey_equals",
-      "community": 154,
+      "community": 126,
       "norm_label": ".equals()"
     },
     {
@@ -12700,7 +12700,7 @@
       "source_location": "L7032",
       "_origin": "ast",
       "id": "src_plancomponent_homepieceoffurnituretopviewiconkey_hashcode",
-      "community": 154,
+      "community": 126,
       "norm_label": ".hashcode()"
     },
     {
@@ -18290,7 +18290,7 @@
       "source_location": "L9873",
       "_origin": "ast",
       "id": "src_sweethome3d_formattype",
-      "community": 2,
+      "community": 197,
       "norm_label": "formattype"
     },
     {
@@ -18300,7 +18300,7 @@
       "source_location": "L9874",
       "_origin": "ast",
       "id": "src_sweethome3d_formattype_svg_li",
-      "community": 2,
+      "community": 197,
       "norm_label": ".svg_$li$()"
     },
     {
@@ -18310,7 +18310,7 @@
       "source_location": "L9876",
       "_origin": "ast",
       "id": "src_sweethome3d_formattype_csv_li",
-      "community": 2,
+      "community": 197,
       "norm_label": ".csv_$li$()"
     },
     {
@@ -18320,7 +18320,7 @@
       "source_location": "L9880",
       "_origin": "ast",
       "id": "src_sweethome3d_formattype_constructor",
-      "community": 2,
+      "community": 197,
       "norm_label": ".constructor()"
     },
     {
@@ -18330,7 +18330,7 @@
       "source_location": "L9884",
       "_origin": "ast",
       "id": "src_sweethome3d_formattype_name",
-      "community": 2,
+      "community": 197,
       "norm_label": ".name()"
     },
     {
@@ -18340,7 +18340,7 @@
       "source_location": "L9892",
       "_origin": "ast",
       "id": "src_sweethome3d_formattype_tostring",
-      "community": 2,
+      "community": 197,
       "norm_label": ".tostring()"
     },
     {
@@ -23210,7 +23210,7 @@
       "source_location": "L16998",
       "_origin": "ast",
       "id": "src_sweethome3d_homexmlexporter_14",
-      "community": 7,
+      "community": 123,
       "norm_label": "homexmlexporter$14"
     },
     {
@@ -23240,7 +23240,7 @@
       "source_location": "L17029",
       "_origin": "ast",
       "id": "src_sweethome3d_homexmlexporter_14_constructor",
-      "community": 7,
+      "community": 123,
       "norm_label": ".constructor()"
     },
     {
@@ -29250,7 +29250,7 @@
       "source_location": "L27191",
       "_origin": "ast",
       "id": "src_sweethome3d_dashstyle_wrapper",
-      "community": 196,
+      "community": 2,
       "norm_label": "dashstyle_$wrapper"
     },
     {
@@ -29260,7 +29260,7 @@
       "source_location": "L27192",
       "_origin": "ast",
       "id": "src_sweethome3d_dashstyle_wrapper_constructor",
-      "community": 196,
+      "community": 2,
       "norm_label": ".constructor()"
     },
     {
@@ -29270,7 +29270,7 @@
       "source_location": "L27200",
       "_origin": "ast",
       "id": "src_sweethome3d_dashstyle_wrapper_getdashpattern",
-      "community": 196,
+      "community": 2,
       "norm_label": ".getdashpattern()"
     },
     {
@@ -29280,7 +29280,7 @@
       "source_location": "L27216",
       "_origin": "ast",
       "id": "src_sweethome3d_dashstyle_wrapper_name",
-      "community": 196,
+      "community": 2,
       "norm_label": ".name()"
     },
     {
@@ -29290,7 +29290,7 @@
       "source_location": "L27217",
       "_origin": "ast",
       "id": "src_sweethome3d_dashstyle_wrapper_ordinal",
-      "community": 196,
+      "community": 2,
       "norm_label": ".ordinal()"
     },
     {
@@ -44510,7 +44510,7 @@
       "source_location": "L52046",
       "_origin": "ast",
       "id": "src_sweethome3d_plancontroller_getroomdrawingstate",
-      "community": 1,
+      "community": 154,
       "norm_label": ".getroomdrawingstate()"
     },
     {
@@ -44580,7 +44580,7 @@
       "source_location": "L52102",
       "_origin": "ast",
       "id": "src_sweethome3d_plancontroller_getpolylinedrawingstate",
-      "community": 149,
+      "community": 1,
       "norm_label": ".getpolylinedrawingstate()"
     },
     {
@@ -53860,7 +53860,7 @@
       "source_location": "L67308",
       "_origin": "ast",
       "id": "src_sweethome3d_compassresizestate",
-      "community": 1,
+      "community": 149,
       "norm_label": "compassresizestate"
     },
     {
@@ -53870,7 +53870,7 @@
       "source_location": "L67324",
       "_origin": "ast",
       "id": "src_sweethome3d_compassresizestate_getmode",
-      "community": 1,
+      "community": 149,
       "norm_label": ".getmode()"
     },
     {
@@ -53880,7 +53880,7 @@
       "source_location": "L67332",
       "_origin": "ast",
       "id": "src_sweethome3d_compassresizestate_ismodificationstate",
-      "community": 1,
+      "community": 149,
       "norm_label": ".ismodificationstate()"
     },
     {
@@ -53890,7 +53890,7 @@
       "source_location": "L67340",
       "_origin": "ast",
       "id": "src_sweethome3d_compassresizestate_isbaseplanmodificationstate",
-      "community": 1,
+      "community": 149,
       "norm_label": ".isbaseplanmodificationstate()"
     },
     {
@@ -53930,7 +53930,7 @@
       "source_location": "L67393",
       "_origin": "ast",
       "id": "src_sweethome3d_compassresizestate_escape",
-      "community": 1,
+      "community": 149,
       "norm_label": ".escape()"
     },
     {
@@ -53940,7 +53940,7 @@
       "source_location": "L67401",
       "_origin": "ast",
       "id": "src_sweethome3d_compassresizestate_exit",
-      "community": 1,
+      "community": 149,
       "norm_label": ".exit()"
     },
     {
@@ -53960,7 +53960,7 @@
       "source_location": "L67412",
       "_origin": "ast",
       "id": "src_sweethome3d_compassresizestate_constructor",
-      "community": 1,
+      "community": 149,
       "norm_label": ".constructor()"
     },
     {
@@ -54250,7 +54250,7 @@
       "source_location": "L67820",
       "_origin": "ast",
       "id": "src_sweethome3d_roomcreationstate",
-      "community": 14,
+      "community": 154,
       "norm_label": "roomcreationstate"
     },
     {
@@ -54260,7 +54260,7 @@
       "source_location": "L67828",
       "_origin": "ast",
       "id": "src_sweethome3d_roomcreationstate_getmode",
-      "community": 14,
+      "community": 154,
       "norm_label": ".getmode()"
     },
     {
@@ -54290,7 +54290,7 @@
       "source_location": "L67867",
       "_origin": "ast",
       "id": "src_sweethome3d_roomcreationstate_pressmouse",
-      "community": 1,
+      "community": 154,
       "norm_label": ".pressmouse()"
     },
     {
@@ -54300,7 +54300,7 @@
       "source_location": "L67875",
       "_origin": "ast",
       "id": "src_sweethome3d_roomcreationstate_seteditionactivated",
-      "community": 1,
+      "community": 154,
       "norm_label": ".seteditionactivated()"
     },
     {
@@ -54320,7 +54320,7 @@
       "source_location": "L67896",
       "_origin": "ast",
       "id": "src_sweethome3d_roomcreationstate_exit",
-      "community": 14,
+      "community": 154,
       "norm_label": ".exit()"
     },
     {
@@ -54330,7 +54330,7 @@
       "source_location": "L67900",
       "_origin": "ast",
       "id": "src_sweethome3d_roomcreationstate_constructor",
-      "community": 14,
+      "community": 154,
       "norm_label": ".constructor()"
     },
     {
@@ -54340,7 +54340,7 @@
       "source_location": "L67915",
       "_origin": "ast",
       "id": "src_sweethome3d_polylinecreationstate",
-      "community": 149,
+      "community": 1,
       "norm_label": "polylinecreationstate"
     },
     {
@@ -54350,7 +54350,7 @@
       "source_location": "L67921",
       "_origin": "ast",
       "id": "src_sweethome3d_polylinecreationstate_getmode",
-      "community": 149,
+      "community": 1,
       "norm_label": ".getmode()"
     },
     {
@@ -54360,7 +54360,7 @@
       "source_location": "L67928",
       "_origin": "ast",
       "id": "src_sweethome3d_polylinecreationstate_enter",
-      "community": 149,
+      "community": 1,
       "norm_label": ".enter()"
     },
     {
@@ -54370,7 +54370,7 @@
       "source_location": "L67940",
       "_origin": "ast",
       "id": "src_sweethome3d_polylinecreationstate_pressmouse",
-      "community": 149,
+      "community": 1,
       "norm_label": ".pressmouse()"
     },
     {
@@ -54380,7 +54380,7 @@
       "source_location": "L67948",
       "_origin": "ast",
       "id": "src_sweethome3d_polylinecreationstate_seteditionactivated",
-      "community": 149,
+      "community": 1,
       "norm_label": ".seteditionactivated()"
     },
     {
@@ -54390,7 +54390,7 @@
       "source_location": "L67955",
       "_origin": "ast",
       "id": "src_sweethome3d_polylinecreationstate_constructor",
-      "community": 149,
+      "community": 1,
       "norm_label": ".constructor()"
     },
     {
@@ -88080,16 +88080,6 @@
       "relation": "contains",
       "confidence": "EXTRACTED",
       "source_file": "src/LocalFurnitureLibraryStore.js",
-      "source_location": "L48",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_localfurniturelibrarystore",
-      "target": "src_localfurniturelibrarystore_ensurefurniturestoremigrated"
-    },
-    {
-      "relation": "contains",
-      "confidence": "EXTRACTED",
-      "source_file": "src/LocalFurnitureLibraryStore.js",
       "source_location": "L93",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -88115,6 +88105,16 @@
       "confidence_score": 1.0,
       "source": "src_localfurniturelibrarystore",
       "target": "src_localfurniturelibrarystore_listfurniturelibraries"
+    },
+    {
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "src/LocalFurnitureLibraryStore.js",
+      "source_location": "L112",
+      "weight": 1.0,
+      "source": "src_localfurniturelibrarystore",
+      "target": "src_localfurniturelibrarystore_migratefromlegacyshareddb",
+      "confidence_score": 1.0
     },
     {
       "relation": "contains",
@@ -88183,17 +88183,6 @@
       "context": "call",
       "confidence": "EXTRACTED",
       "source_file": "src/LocalFurnitureLibraryStore.js",
-      "source_location": "L82",
-      "weight": 1.0,
-      "confidence_score": 1.0,
-      "source": "src_localfurniturelibrarystore_opendb",
-      "target": "src_localfurniturelibrarystore_ensurefurniturestoremigrated"
-    },
-    {
-      "relation": "calls",
-      "context": "call",
-      "confidence": "EXTRACTED",
-      "source_file": "src/LocalFurnitureLibraryStore.js",
       "source_location": "L124",
       "weight": 1.0,
       "confidence_score": 1.0,
@@ -88221,6 +88210,17 @@
       "confidence_score": 1.0,
       "source": "src_localfurniturelibrarystore_listfurniturelibraries",
       "target": "src_localfurniturelibrarystore_opendb"
+    },
+    {
+      "relation": "calls",
+      "context": "call",
+      "confidence": "EXTRACTED",
+      "source_file": "src/LocalFurnitureLibraryStore.js",
+      "source_location": "L103",
+      "weight": 1.0,
+      "source": "src_localfurniturelibrarystore_opendb",
+      "target": "src_localfurniturelibrarystore_migratefromlegacyshareddb",
+      "confidence_score": 1.0
     },
     {
       "relation": "calls",
@@ -273332,5 +273332,5 @@
     }
   ],
   "hyperedges": [],
-  "built_at_commit": "a963ac292ec7a5e1352941e52a2db92490a92a67"
+  "built_at_commit": "f3d1c6a9085059537f3040c1e6479b593566d9f7"
 }

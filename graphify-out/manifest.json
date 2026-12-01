@@ -900,8 +900,8 @@
     "semantic_hash": ""
   },
   "src/LocalFurnitureLibraryStore.js": {
-    "mtime": 1795394418.8204837,
-    "ast_hash": "133409cb9806c5b022e4053c2771ca41",
+    "mtime": 1796148262.265084,
+    "ast_hash": "f685a8bfb9b94387509a690888d02ce9",
     "semantic_hash": ""
   },
   "src/LocalResourceCache.js": {

@@ -1,16 +1,16 @@
-# Graph Report - SweetHome3DJS  (2026-11-23)
+# Graph Report - SweetHome3DJS  (2026-12-01)
 
 ## Corpus Check
-- 240 files · ~891,914 words
+- 240 files · ~892,166 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 6635 nodes · 19410 edges · 232 communities (98 shown, 134 thin omitted)
+- 6635 nodes · 19410 edges · 233 communities (97 shown, 136 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 2 edges (avg confidence: 0.8)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a963ac29`
+- Built from commit: `f3d1c6a9`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -201,6 +201,7 @@
 - [[_COMMUNITY_Community 193|Community 193]]
 - [[_COMMUNITY_Community 195|Community 195]]
 - [[_COMMUNITY_Community 196|Community 196]]
+- [[_COMMUNITY_Community 197|Community 197]]
 - [[_COMMUNITY_Community 202|Community 202]]
 - [[_COMMUNITY_Community 204|Community 204]]
 - [[_COMMUNITY_Community 210|Community 210]]
@@ -254,7 +255,7 @@
 ## Import Cycles
 - None detected.
 
-## Communities (232 total, 134 thin omitted)
+## Communities (233 total, 136 thin omitted)
 
 ### Community 0 - "Community 0"
 Cohesion: 0.02
@@ -262,7 +263,7 @@ Nodes (49): AllLevelsViewabilityModificationUndoableEdit, BackgroundImageDeletio
 
 ### Community 1 - "Community 1"
 Cohesion: 0.02
-Nodes (17): CameraPitchRotationState, CameraYawRotationState, CompassResizeState, DimensionLineElevationState, DimensionLineHeightState, DimensionLineOffsetState, DimensionLineResizeState, LightPowerModificationState (+9 more)
+Nodes (17): CameraPitchRotationState, CameraYawRotationState, DimensionLineElevationState, DimensionLineHeightState, DimensionLineOffsetState, DimensionLineResizeState, LightPowerModificationState, PieceOfFurnitureElevationState (+9 more)
 
 ### Community 2 - "Community 2"
 Cohesion: 0.01
@@ -281,8 +282,8 @@ Cohesion: 0.06
 Nodes (3): assertAllNonNull(), FurnitureDistributionUndoableEdit, PieceOfFurnitureImportationUndoableEdit
 
 ### Community 7 - "Community 7"
-Cohesion: 0.05
-Nodes (12): HomeXMLExporter$0, HomeXMLExporter$10, HomeXMLExporter$11, HomeXMLExporter$13, HomeXMLExporter$14, HomeXMLExporter$2, HomeXMLExporter$3, HomeXMLExporter$4 (+4 more)
+Cohesion: 0.06
+Nodes (11): HomeXMLExporter$0, HomeXMLExporter$10, HomeXMLExporter$11, HomeXMLExporter$13, HomeXMLExporter$2, HomeXMLExporter$3, HomeXMLExporter$4, HomeXMLExporter$5 (+3 more)
 
 ### Community 8 - "Community 8"
 Cohesion: 0.05
@@ -295,10 +296,6 @@ Nodes (31): DecimalFormat, IllegalArgumentException, IllegalStateException, Inte
 ### Community 12 - "Community 12"
 Cohesion: 0.11
 Nodes (4): DimensionLineDrawingState, DimensionLineResizingUndoableEdit, WallDrawingState$0, WallPointWithAngleMagnetism
-
-### Community 14 - "Community 14"
-Cohesion: 0.07
-Nodes (3): AbstractModeChangeState, RoomCreationState, SelectionMoveState
 
 ### Community 16 - "Community 16"
 Cohesion: 0.06
@@ -331,10 +328,6 @@ Nodes (5): ModifiedRoom, RoomController, RoomController$0, RoomController$1, Roo
 ### Community 28 - "Community 28"
 Cohesion: 0.08
 Nodes (4): AbstractPolylineState, AbstractRoomState, PolylineDrawingState, RoomDrawingState
-
-### Community 29 - "Community 29"
-Cohesion: 0.05
-Nodes (3): PlanComponent, UserPreferencesChangeListener, installThemeChangeListener()
 
 ### Community 30 - "Community 30"
 Cohesion: 0.07
@@ -444,9 +437,13 @@ Nodes (3): BackgroundImageWizardStepState, ImportedFurnitureWizardStepState, Imp
 Cohesion: 0.21
 Nodes (16): buildLocalIndex(), cacheDir, collectOfficialTree(), compareOfficialToLocal(), compareTrees(), downloadVersion(), main(), mapOfficialToLocal() (+8 more)
 
+### Community 123 - "Community 123"
+Cohesion: 0.12
+Nodes (3): HomeTexture, HomeXMLExporter$14, TextureImage
+
 ### Community 124 - "Community 124"
 Cohesion: 0.24
-Nodes (14): parseFurnitureLibraryFile(), deleteFurnitureLibrary(), ensureFurnitureStoreMigrated(), furnitureLibraryExists(), getFurnitureLibrary(), listFurnitureLibraries(), openDb(), openRaw() (+6 more)
+Nodes (14): parseFurnitureLibraryFile(), deleteFurnitureLibrary(), furnitureLibraryExists(), getFurnitureLibrary(), listFurnitureLibraries(), migrateFromLegacySharedDb(), openDb(), openRaw() (+6 more)
 
 ### Community 125 - "Community 125"
 Cohesion: 0.18
@@ -567,22 +564,22 @@ Nodes (6): HomeController$13, Mode, PanningState, PolylineResizeState, Rectangle
 ## Knowledge Gaps
 - **198 isolated node(s):** `name`, `private`, `version`, `type`, `type` (+193 more)
   These have ≤1 connection - possible missing edges or undocumented components.
-- **134 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **136 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `assertNonNull()` connect `Community 132` to `Community 0`, `Community 1`, `Community 2`, `Community 3`, `Community 260`, `Community 5`, `Community 6`, `Community 7`, `Community 262`, `Community 9`, `Community 10`, `Community 263`, `Community 140`, `Community 12`, `Community 14`, `Community 13`, `Community 16`, `Community 17`, `Community 266`, `Community 19`, `Community 20`, `Community 21`, `Community 22`, `Community 278`, `Community 150`, `Community 25`, `Community 27`, `Community 28`, `Community 30`, `Community 32`, `Community 33`, `Community 34`, `Community 35`, `Community 36`, `Community 166`, `Community 39`, `Community 41`, `Community 43`, `Community 46`, `Community 48`, `Community 178`, `Community 51`, `Community 52`, `Community 53`, `Community 184`, `Community 185`, `Community 59`, `Community 60`, `Community 61`, `Community 189`, `Community 65`, `Community 66`, `Community 68`, `Community 77`, `Community 80`, `Community 88`, `Community 90`, `Community 93`, `Community 95`, `Community 102`, `Community 239`, `Community 113`, `Community 122`?**
+- **Why does `assertNonNull()` connect `Community 132` to `Community 0`, `Community 1`, `Community 2`, `Community 3`, `Community 260`, `Community 5`, `Community 6`, `Community 7`, `Community 262`, `Community 9`, `Community 10`, `Community 263`, `Community 140`, `Community 12`, `Community 14`, `Community 13`, `Community 16`, `Community 17`, `Community 266`, `Community 19`, `Community 20`, `Community 149`, `Community 22`, `Community 278`, `Community 21`, `Community 25`, `Community 150`, `Community 27`, `Community 28`, `Community 30`, `Community 32`, `Community 33`, `Community 34`, `Community 35`, `Community 36`, `Community 166`, `Community 39`, `Community 41`, `Community 43`, `Community 46`, `Community 48`, `Community 178`, `Community 51`, `Community 52`, `Community 53`, `Community 184`, `Community 185`, `Community 59`, `Community 60`, `Community 61`, `Community 189`, `Community 65`, `Community 66`, `Community 68`, `Community 77`, `Community 80`, `Community 88`, `Community 90`, `Community 93`, `Community 95`, `Community 102`, `Community 239`, `Community 113`, `Community 122`?**
   _High betweenness centrality (0.077) - this node is a cross-community bridge._
-- **Why does `PlanController` connect `Community 3` to `Community 128`, `Community 0`, `Community 2`, `Community 1`, `Community 4`, `Community 132`, `Community 6`, `Community 10`, `Community 11`, `Community 12`, `Community 13`, `Community 14`, `Community 140`, `Community 16`, `Community 17`, `Community 149`, `Community 278`, `Community 28`, `Community 32`, `Community 33`, `Community 34`, `Community 166`, `Community 56`, `Community 61`, `Community 190`, `Community 65`, `Community 88`, `Community 102`, `Community 239`, `Community 122`?**
+- **Why does `PlanController` connect `Community 3` to `Community 128`, `Community 0`, `Community 2`, `Community 1`, `Community 4`, `Community 132`, `Community 6`, `Community 10`, `Community 11`, `Community 12`, `Community 13`, `Community 14`, `Community 140`, `Community 16`, `Community 17`, `Community 278`, `Community 154`, `Community 28`, `Community 32`, `Community 33`, `Community 34`, `Community 166`, `Community 56`, `Community 61`, `Community 190`, `Community 65`, `Community 88`, `Community 102`, `Community 239`, `Community 122`?**
   _High betweenness centrality (0.076) - this node is a cross-community bridge._
-- **Why does `PlanComponent` connect `Community 29` to `Community 4`, `Community 100`, `Community 73`, `Community 11`, `Community 110`, `Community 120`, `Community 154`, `Community 126`?**
+- **Why does `PlanComponent` connect `Community 29` to `Community 99`, `Community 4`, `Community 100`, `Community 196`, `Community 73`, `Community 11`, `Community 110`, `Community 120`, `Community 126`?**
   _High betweenness centrality (0.033) - this node is a cross-community bridge._
 - **What connects `name`, `private`, `version` to the rest of the system?**
   _198 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Community 0` be split into smaller, more focused modules?**
   _Cohesion score 0.01910621761658031 - nodes in this community are weakly interconnected._
 - **Should `Community 1` be split into smaller, more focused modules?**
-  _Cohesion score 0.01642935377875137 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.01673862001060365 - nodes in this community are weakly interconnected._
 - **Should `Community 2` be split into smaller, more focused modules?**
-  _Cohesion score 0.011807296017822334 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.011876618259596983 - nodes in this community are weakly interconnected._
