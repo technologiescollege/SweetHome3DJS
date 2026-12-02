@@ -292,24 +292,62 @@ async function readPropertiesText(zipFile) {
   return new TextDecoder("latin1").decode(bytes);
 }
 
+/**
+ * @param {string} source
+ * @param {string} catalogBaseName  e.g. "Contributions"
+ * @returns {string}
+ */
+function ensurePreloadEntries(source, catalogBaseName) {
+  const relative = `"resources/${catalogBaseName}",`;
+  const absolute = `urlBase + "lib/resources/${catalogBaseName}",`;
+  let out = source;
+  if (!out.includes(`resources/${catalogBaseName}"`)) {
+    const re = /(await CoreTools\.preloadResourceBundleBases\(\s*\[\s*\n)([\s\S]*?)(\n\s*\],)/;
+    if (!re.test(out)) {
+      console.warn("preloadResourceBundleBases introuvable — skip prefetch");
+      return out;
+    }
+    out = out.replace(re, (_, start, body, end) => {
+      const indent = "        ";
+      const trimmed = body.replace(/\s*$/, "");
+      return `${start}${trimmed}\n${indent}${relative}\n${indent}${absolute}${end}`;
+    });
+  }
+  return out;
+}
+
 async function registerInMainTs(catalogJsonPublicPath) {
   let source = await readFile(MAIN_TS, "utf8");
   const entry = `urlBase + "${catalogJsonPublicPath}",`;
-  if (source.includes(catalogJsonPublicPath)) {
+  const catalogBaseName = basename(catalogJsonPublicPath, ".json");
+  let changed = false;
+
+  if (!source.includes(catalogJsonPublicPath)) {
+    const re = /(furnitureCatalogURLs:\s*\[\s*\n)([\s\S]*?)(\n\s*\],)/;
+    if (!re.test(source)) {
+      throw new Error("Impossible de trouver furnitureCatalogURLs dans src/main.ts");
+    }
+    source = source.replace(re, (_, start, body, end) => {
+      const indent = "        ";
+      const trimmed = body.replace(/\s*$/, "");
+      return `${start}${trimmed}\n${indent}${entry}${end}`;
+    });
+    changed = true;
+    console.log(`Enregistré dans furnitureCatalogURLs → ${catalogJsonPublicPath}`);
+  } else {
     console.log(`Déjà enregistré dans main.ts: ${catalogJsonPublicPath}`);
-    return;
   }
-  const re = /(furnitureCatalogURLs:\s*\[\s*\n)([\s\S]*?)(\n\s*\],)/;
-  if (!re.test(source)) {
-    throw new Error("Impossible de trouver furnitureCatalogURLs dans src/main.ts");
+
+  const beforePreload = source;
+  source = ensurePreloadEntries(source, catalogBaseName);
+  if (source !== beforePreload) {
+    changed = true;
+    console.log(`Prefetch ajouté pour resources/${catalogBaseName}`);
   }
-  source = source.replace(re, (_, start, body, end) => {
-    const indent = "        ";
-    const trimmed = body.replace(/\s*$/, "");
-    return `${start}${trimmed}\n${indent}${entry}${end}`;
-  });
-  await writeFile(MAIN_TS, source, "utf8");
-  console.log(`Enregistré dans src/main.ts → ${catalogJsonPublicPath}`);
+
+  if (changed) {
+    await writeFile(MAIN_TS, source, "utf8");
+  }
 }
 
 async function main() {

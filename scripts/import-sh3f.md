@@ -62,6 +62,18 @@ L’appli charge alors l’entrée ZIP via le protocole `jar:…!/…` déjà g�
 2. Recharger la page dans le navigateur
 3. Les nouveaux meubles apparaissent dans le catalogue (catégories du fichier importé)
 
+## Import groupé des packs officiels
+
+Pour embarquer **toutes** les bibliothèques SweetHome3D-models 1.9.3 dans `public/` + `furnitureCatalogURLs` :
+
+```bash
+npm run import-official-furniture
+```
+
+Option `--force` pour retélécharger même si le `.sh3f` est déjà présent.
+
+Sans cet import, seul le catalogue par défaut (+ Trees s’il est déjà là) apparaît en `npm run dev` / build : le téléchargement runtime SourceForge échoue hors proxy electroBlockly.
+
 ## Sources de bibliothèques
 
 Packs officiels (ZIP contenant un `.sh3f`) :  

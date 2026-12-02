@@ -1,1 +1,0 @@
-export{t as DefaultFurnitureCatalog}from"./DefaultFurnitureCatalog-BJdhq2kr.js";

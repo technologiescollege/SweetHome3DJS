@@ -77,12 +77,47 @@ export function furnitureLibraryFetchUrls(lib) {
   const id = encodeURIComponent(lib.id);
   const file = encodeURIComponent(lib.fileName);
   return [
+    /* Bundled via `npm run import-official-furniture` (static .sh3f). */
+    `./lib/furniture/${id}.sh3f`,
+    `/lib/furniture/${id}.sh3f`,
     /* electroBlockly / webpack-dev-server proxy (avoids SourceForge CORS). */
     `/api/eb-sh3d-furniture-libs/download?id=${id}`,
-    /* Optional mirrored assets next to the SH3D plugin dist. */
+    /* Optional mirrored ZIP assets next to the SH3D plugin dist. */
     `./lib/furniture-libs/${file}`,
     `/plugins/sweethome3djs/lib/furniture-libs/${file}`,
   ];
+}
+
+/**
+ * True when the library was shipped under public/lib/furniture/ (static catalog).
+ * @param {{ id: string }} lib
+ * @returns {Promise<boolean>}
+ */
+async function isBundledFurnitureLibrary(lib) {
+  const urls = [
+    `./lib/furniture/${encodeURIComponent(lib.id)}.sh3f`,
+    `/lib/furniture/${encodeURIComponent(lib.id)}.sh3f`,
+  ];
+  for (const url of urls) {
+    try {
+      const head = await fetch(url, { method: "HEAD", cache: "force-cache" });
+      if (head.ok) {
+        return true;
+      }
+      /* Some hosts reject HEAD — fall back to a tiny ranged GET. */
+      const get = await fetch(url, {
+        method: "GET",
+        headers: { Range: "bytes=0-0" },
+        cache: "force-cache",
+      });
+      if (get.ok || get.status === 206) {
+        return true;
+      }
+    } catch (_) {
+      /* try next */
+    }
+  }
+  return false;
 }
 
 /**
@@ -114,6 +149,10 @@ async function downloadFurnitureLibraryZip(lib) {
  */
 export async function ensureOneOfficialFurnitureLibrary(lib) {
   const slug = slugifyLibraryName(lib.fileName.replace(/\.zip$/i, ".sh3f"));
+  /* Already in furnitureCatalogURLs after import-official-furniture — no IDB copy. */
+  if (await isBundledFurnitureLibrary(lib)) {
+    return { slug, status: "skipped" };
+  }
   if (await furnitureLibraryExists(slug)) {
     return { slug, status: "skipped" };
   }

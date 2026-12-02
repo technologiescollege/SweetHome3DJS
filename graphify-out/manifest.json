@@ -5,8 +5,8 @@
     "semantic_hash": ""
   },
   "package.json": {
-    "mtime": 1793140504.543112,
-    "ast_hash": "2c49ab3668f469c91e8ac9bd7c1d38fe",
+    "mtime": 1796169561.2491598,
+    "ast_hash": "44c3e7385ae8134416f0a31b58b49eb9",
     "semantic_hash": ""
   },
   "public/lib/resources/DefaultFurnitureCatalog.json": {
@@ -345,17 +345,17 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees.json": {
-    "mtime": 1792929456.9150562,
+    "mtime": 1796169586.7043726,
     "ast_hash": "850458b665502b2b163c117e5b9a2a60",
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_bg.json": {
-    "mtime": 1792929456.917063,
+    "mtime": 1796169586.711906,
     "ast_hash": "5a14b2e2e70b6fa36da192b4920c7761",
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_cs.json": {
-    "mtime": 1792929456.918064,
+    "mtime": 1796169586.7214947,
     "ast_hash": "e79f04ab871f774004face20fed35926",
     "semantic_hash": ""
   },
@@ -365,7 +365,7 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_de.json": {
-    "mtime": 1792929456.919062,
+    "mtime": 1796169586.7295098,
     "ast_hash": "080f86e26232c380640922e59abf5813",
     "semantic_hash": ""
   },
@@ -375,7 +375,7 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_el.json": {
-    "mtime": 1792929456.9210646,
+    "mtime": 1796169586.7425623,
     "ast_hash": "781e6d3dbfe0cb0f6c5b4c66c48de6f8",
     "semantic_hash": ""
   },
@@ -385,7 +385,7 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_es.json": {
-    "mtime": 1792929456.9230635,
+    "mtime": 1796169586.7460792,
     "ast_hash": "74bfcabc7494e06ee3c8a953f522fcc3",
     "semantic_hash": ""
   },
@@ -395,12 +395,12 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_fi.json": {
-    "mtime": 1792929456.9245706,
+    "mtime": 1796169586.7501009,
     "ast_hash": "0185a1a5ad8099c36c9e53289f845bc3",
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_fr.json": {
-    "mtime": 1792929456.9255793,
+    "mtime": 1796169586.7532265,
     "ast_hash": "dfbe1db75183adb38a3ecc716d74d815",
     "semantic_hash": ""
   },
@@ -410,7 +410,7 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_hu.json": {
-    "mtime": 1792929456.9265919,
+    "mtime": 1796169586.7562232,
     "ast_hash": "71a0151924ea50eb04dadf71c46a7245",
     "semantic_hash": ""
   },
@@ -420,7 +420,7 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_it.json": {
-    "mtime": 1792929456.9275906,
+    "mtime": 1796169586.7582278,
     "ast_hash": "8945af02843c67bfd7f909b31f4677e8",
     "semantic_hash": ""
   },
@@ -430,7 +430,7 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_ja.json": {
-    "mtime": 1792929456.9285884,
+    "mtime": 1796169586.760749,
     "ast_hash": "884be9adacec4be6071a59d7816410a6",
     "semantic_hash": ""
   },
@@ -440,7 +440,7 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_nl.json": {
-    "mtime": 1792929456.929591,
+    "mtime": 1796169586.7637515,
     "ast_hash": "f2c08f81cadb6eae2db76928dedacbb8",
     "semantic_hash": ""
   },
@@ -450,7 +450,7 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_pl.json": {
-    "mtime": 1792929456.929591,
+    "mtime": 1796169586.7667675,
     "ast_hash": "d2f59d4a6c3edf07d7e87991849e2431",
     "semantic_hash": ""
   },
@@ -460,12 +460,12 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_pt.json": {
-    "mtime": 1792929456.9305885,
+    "mtime": 1796169586.7697768,
     "ast_hash": "038566d2291e906e7b1199b9ad155687",
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_pt_BR.json": {
-    "mtime": 1792929456.9315853,
+    "mtime": 1796169586.7727678,
     "ast_hash": "58f553e1a947c141c6ab942a14ec1ed1",
     "semantic_hash": ""
   },
@@ -475,7 +475,7 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_ru.json": {
-    "mtime": 1792929456.932588,
+    "mtime": 1796169586.7753003,
     "ast_hash": "7b7fda5c859acae8cb71dd4fbefbf6d4",
     "semantic_hash": ""
   },
@@ -485,7 +485,7 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_sv.json": {
-    "mtime": 1792929456.932588,
+    "mtime": 1796169586.7782996,
     "ast_hash": "1afa0aa08d6da5fb6e2db1856e6efc30",
     "semantic_hash": ""
   },
@@ -495,12 +495,12 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_tr.json": {
-    "mtime": 1792929456.9340954,
+    "mtime": 1796169586.7803004,
     "ast_hash": "e5f0803ebb6ed3561b18dfa1338f2631",
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_vi.json": {
-    "mtime": 1792929456.9340954,
+    "mtime": 1796169586.7823045,
     "ast_hash": "fb4c64cc1085296e0cb0771cd3195e90",
     "semantic_hash": ""
   },
@@ -510,12 +510,12 @@
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_zh_CN.json": {
-    "mtime": 1792929456.9351034,
+    "mtime": 1796169586.7843015,
     "ast_hash": "c4f0b9de7a91a689978620f7b309a5fc",
     "semantic_hash": ""
   },
   "public/lib/resources/Trees_zh_TW.json": {
-    "mtime": 1792929456.936118,
+    "mtime": 1796169586.7858167,
     "ast_hash": "bbc480334e8cf87863c73b67d599790d",
     "semantic_hash": ""
   },
@@ -720,8 +720,8 @@
     "semantic_hash": ""
   },
   "scripts/import-sh3f.mjs": {
-    "mtime": 1793097786.8598495,
-    "ast_hash": "d4a83e3e0ae876fb87c3ea2d61d40f4b",
+    "mtime": 1796169558.4810448,
+    "ast_hash": "8dd3cf3b0203380d3f470dac7b4e7d6e",
     "semantic_hash": ""
   },
   "scripts/patch-xml-sax-parser.mjs": {
@@ -945,8 +945,8 @@
     "semantic_hash": ""
   },
   "src/OfficialFurnitureLibraries.js": {
-    "mtime": 1794185582.0981023,
-    "ast_hash": "2400166a56e5c4f6d635be5b58180e0f",
+    "mtime": 1796169560.9871573,
+    "ast_hash": "fae36a65dd4f367667211fb2eae5483a",
     "semantic_hash": ""
   },
   "src/PlanComponent.js": {
@@ -1065,8 +1065,8 @@
     "semantic_hash": ""
   },
   "src/main.ts": {
-    "mtime": 1793135124.7137992,
-    "ast_hash": "bd67fdd02aaaa5000dac65ae3277ec83",
+    "mtime": 1796169612.2596588,
+    "ast_hash": "7fd67b4782e2d0780fc24d144b54640b",
     "semantic_hash": ""
   },
   "src/scene3d.js": {
@@ -1185,8 +1185,8 @@
     "semantic_hash": ""
   },
   "scripts/import-sh3f.md": {
-    "mtime": 1792945561.4844408,
-    "ast_hash": "11f9120fd55c9880e1e22822aef2e417",
+    "mtime": 1796169631.117934,
+    "ast_hash": "5f67c111772872c8ce0654730950d8b0",
     "semantic_hash": ""
   },
   "scripts/sync-official.md": {
@@ -2772,6 +2772,751 @@
   "src/LocalFurnitureSh3fArchive.js": {
     "mtime": 1795394774.9468796,
     "ast_hash": "d4aa8142d7f52fcc4c639581ebe81829",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0.json": {
+    "mtime": 1796169595.830791,
+    "ast_hash": "6fb5d2bf7277c021902a6f4020b81261",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_bg.json": {
+    "mtime": 1796169595.847317,
+    "ast_hash": "3ddad92fe78ca0601fdd4f4825e6ed34",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_cs.json": {
+    "mtime": 1796169595.856859,
+    "ast_hash": "18e861bb2e85e15ca8cc74f8cc8e1003",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_de.json": {
+    "mtime": 1796169595.8608606,
+    "ast_hash": "5bac46c802ef9ef0af4d0218caf61b0e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_el.json": {
+    "mtime": 1796169595.8669262,
+    "ast_hash": "0c94763fe7918198c072ef86a9965bf6",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_en_US.json": {
+    "mtime": 1796169595.869943,
+    "ast_hash": "58ca50bd72c42efc3898be4789ad31d3",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_es.json": {
+    "mtime": 1796169595.8739443,
+    "ast_hash": "30c041f81b49431eeaddd187fe38fe4e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_fi.json": {
+    "mtime": 1796169595.879454,
+    "ast_hash": "883366fe96406bbbfe80bc474fc6bb26",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_fr.json": {
+    "mtime": 1796169595.885494,
+    "ast_hash": "171e1042bee3ee0fb04ad5791ee93521",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_hu.json": {
+    "mtime": 1796169595.8884895,
+    "ast_hash": "7168f7e83dc083e0b2908bf3f243bc64",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_it.json": {
+    "mtime": 1796169595.8924983,
+    "ast_hash": "902e67cbe53cf939ad508762e975d91e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_ja.json": {
+    "mtime": 1796169595.8969386,
+    "ast_hash": "07670275b8308378f26a4891873662c3",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_nl.json": {
+    "mtime": 1796169595.8999536,
+    "ast_hash": "79eebd72f12e91cc2a3c8b9b772fec2c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_pl.json": {
+    "mtime": 1796169595.902956,
+    "ast_hash": "ac30eb2c8b3d0b1db8c89dc6cf6430a0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_pt.json": {
+    "mtime": 1796169595.9064734,
+    "ast_hash": "3258e2a9e3607e4fc63cc27d5aa82807",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_pt_BR.json": {
+    "mtime": 1796169595.9104812,
+    "ast_hash": "7e79487e8e9eec8dea38c42434a1a328",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_ru.json": {
+    "mtime": 1796169595.918475,
+    "ast_hash": "e3f61702dee16ea97dfdb1a5dd8a1323",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_sv.json": {
+    "mtime": 1796169595.9219973,
+    "ast_hash": "38bfb0dc5126f8b2c1b84578b459b935",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_tr.json": {
+    "mtime": 1796169595.9250076,
+    "ast_hash": "8fc64ae496ebe1c54ce7c21867161890",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_vi.json": {
+    "mtime": 1796169595.9279978,
+    "ast_hash": "6be9d4dd019f8b0f15b9be3733d71a9b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_zh_CN.json": {
+    "mtime": 1796169595.9310064,
+    "ast_hash": "f12177c3bd164bd5edd096a194feb196",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-0_zh_TW.json": {
+    "mtime": 1796169595.93453,
+    "ast_hash": "e836f603f4410881dc3a8ce616ae88ed",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY.json": {
+    "mtime": 1796169599.2844372,
+    "ast_hash": "29492218511dbee7060747cca117582f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_bg.json": {
+    "mtime": 1796169599.3009903,
+    "ast_hash": "5ed06615dc50fe42e78d74c52360a76a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_cs.json": {
+    "mtime": 1796169599.3075168,
+    "ast_hash": "c8a10e8759a9b3b73a39b39d652ee47a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_de.json": {
+    "mtime": 1796169599.3115163,
+    "ast_hash": "1ebe273fb583ce29f61bcb8bd7db23b0",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_el.json": {
+    "mtime": 1796169599.3185256,
+    "ast_hash": "c94e097a2f88cc6154abe6b1f7c0ee43",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_es.json": {
+    "mtime": 1796169599.3240633,
+    "ast_hash": "34b70aa3af437bfd6015a33c13e1177a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_fi.json": {
+    "mtime": 1796169599.3325813,
+    "ast_hash": "994ebe669262210fb3acd5b0f1c7676b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_fr.json": {
+    "mtime": 1796169599.3446293,
+    "ast_hash": "9bd9c8e54dfb92292c66677c2cfd32cb",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_hu.json": {
+    "mtime": 1796169599.349177,
+    "ast_hash": "465cd25e91bd9e2a565a40e91328b109",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_it.json": {
+    "mtime": 1796169599.3511794,
+    "ast_hash": "5d7ec74558c191001e8a72252d033d9a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_ja.json": {
+    "mtime": 1796169599.3551748,
+    "ast_hash": "fb244dac041375815b24664add28082f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_nl.json": {
+    "mtime": 1796169599.3596845,
+    "ast_hash": "8dd35bdaa7721b850be3f6e9e101045d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_pl.json": {
+    "mtime": 1796169599.3646977,
+    "ast_hash": "1852751a9a51e3c7a25a0f61835171fc",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_pt.json": {
+    "mtime": 1796169599.3682332,
+    "ast_hash": "fc35b580c326567834cbd8599d399336",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_pt_BR.json": {
+    "mtime": 1796169599.372749,
+    "ast_hash": "48b52e67c53bacf6c62a81b0a170cbd1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_ru.json": {
+    "mtime": 1796169599.382794,
+    "ast_hash": "b5d2eada843602972f79fa41fd3dcc29",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_sv.json": {
+    "mtime": 1796169599.3883362,
+    "ast_hash": "7f37ec6da1b3736383a5c4424b3b4655",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_tr.json": {
+    "mtime": 1796169599.392336,
+    "ast_hash": "450dfddadebb8e8bf1d18eba4c15c65b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_vi.json": {
+    "mtime": 1796169599.3973415,
+    "ast_hash": "35beb5b321c7d2001052c2be2c6824a6",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_zh_CN.json": {
+    "mtime": 1796169599.4028585,
+    "ast_hash": "1843659f67fd1474040c2d83624cb91d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/BlendSwap-CC-BY_zh_TW.json": {
+    "mtime": 1796169599.4048603,
+    "ast_hash": "0934b6b495a20dbf1ba8445c5b76cb5e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions.json": {
+    "mtime": 1796169582.957551,
+    "ast_hash": "fdabf232a0aed2afa277d0b0fdb4c5c7",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_bg.json": {
+    "mtime": 1796169582.9835875,
+    "ast_hash": "2f08847aebe4d1c99a0bb59b869686f6",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_cs.json": {
+    "mtime": 1796169582.9921074,
+    "ast_hash": "c886ed429f5aba96eaf9a734aa4d0671",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_de.json": {
+    "mtime": 1796169582.99812,
+    "ast_hash": "ce3fd1b42475dbc46d853c68f01c3f59",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_el.json": {
+    "mtime": 1796169583.0106323,
+    "ast_hash": "4a9d8a6ba5ee402da0de3e1038cc3f4d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_es.json": {
+    "mtime": 1796169583.0161483,
+    "ast_hash": "2ab947f012939460ee6565e612758b8f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_fi.json": {
+    "mtime": 1796169583.0231495,
+    "ast_hash": "cadcd46bc7d266295f1d59893595846c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_fr.json": {
+    "mtime": 1796169583.027676,
+    "ast_hash": "fb9e7cd09fa4db28be474e3597182552",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_hu.json": {
+    "mtime": 1796169583.0336804,
+    "ast_hash": "a178f3096669eb7a639df0f89acf9730",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_it.json": {
+    "mtime": 1796169583.0391867,
+    "ast_hash": "87c860baa6ab166703235f29dc90838b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_ja.json": {
+    "mtime": 1796169583.0471995,
+    "ast_hash": "59681d95e12366d20566f1a5b6e7e8eb",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_nl.json": {
+    "mtime": 1796169583.053231,
+    "ast_hash": "a28517001daadf06d761605fa4ae949a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_pl.json": {
+    "mtime": 1796169583.059239,
+    "ast_hash": "1a41ae1e9d28e2fd5f48c28490b25035",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_pt.json": {
+    "mtime": 1796169583.0642323,
+    "ast_hash": "730a38189b1fa5a31c66f7905b68564d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_pt_BR.json": {
+    "mtime": 1796169583.0707655,
+    "ast_hash": "2de64ebe9bd4bece31a4f86d37d895f1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_ru.json": {
+    "mtime": 1796169583.0842886,
+    "ast_hash": "367182d9ba848257f0155ce4c7267506",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_sv.json": {
+    "mtime": 1796169583.0902936,
+    "ast_hash": "90e9e740b2ae06704bf70c7acc140dd7",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_tr.json": {
+    "mtime": 1796169583.0958066,
+    "ast_hash": "191b873d8975e020e616f7478174236a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_vi.json": {
+    "mtime": 1796169583.1038146,
+    "ast_hash": "192400d9893eca619f4241d0cd4a35bd",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_zh_CN.json": {
+    "mtime": 1796169583.1093304,
+    "ast_hash": "38b03acfa5a6ea0c410303d603c7a1fc",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Contributions_zh_TW.json": {
+    "mtime": 1796169583.1163397,
+    "ast_hash": "9c469f2e963834760b29a8a958e23823",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz.json": {
+    "mtime": 1796169588.566155,
+    "ast_hash": "a19f69eb3544e7a78482af8b39e7de8f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_bg.json": {
+    "mtime": 1796169588.5726633,
+    "ast_hash": "07ab2151464a3b4994ae3a8f1f81649a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_cs.json": {
+    "mtime": 1796169588.576187,
+    "ast_hash": "f2b744fd67cc6072f44aafd98d62e579",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_de.json": {
+    "mtime": 1796169588.5781908,
+    "ast_hash": "9a512e08247983dda4e27e120292b1c7",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_el.json": {
+    "mtime": 1796169588.5841892,
+    "ast_hash": "f2a71a4a3d4c2cdbbbefa80b0ae4f255",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_es.json": {
+    "mtime": 1796169588.5861943,
+    "ast_hash": "87f0874e8a7f0c08d3113710e8c4d806",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_fi.json": {
+    "mtime": 1796169588.589621,
+    "ast_hash": "528ff62a6416efbf489aec2b61722daf",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_fr.json": {
+    "mtime": 1796169588.593618,
+    "ast_hash": "daee0e9097e7610dbc1d6ac3061ee8ac",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_hu.json": {
+    "mtime": 1796169588.596621,
+    "ast_hash": "2282e8e51e1f2d2826558524998aeb03",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_it.json": {
+    "mtime": 1796169588.6001468,
+    "ast_hash": "c932f2284bcbf6df304b359536e0503c",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_ja.json": {
+    "mtime": 1796169588.604144,
+    "ast_hash": "603cd6cfc3ea243e4b20d605ed566f3a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_nl.json": {
+    "mtime": 1796169588.6071424,
+    "ast_hash": "fedbac3f70eccf77839208599f415cb8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_pl.json": {
+    "mtime": 1796169588.609144,
+    "ast_hash": "afbf1ce847c4687fbd2025e0c43a28a5",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_pt.json": {
+    "mtime": 1796169588.610145,
+    "ast_hash": "b8addefff66e90a0b79521c7d8c7bf81",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_pt_BR.json": {
+    "mtime": 1796169588.612653,
+    "ast_hash": "7cf14bae3ca4b8f7a793045053a7371b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_ru.json": {
+    "mtime": 1796169588.6166835,
+    "ast_hash": "5d587563915b2a6b5c08acb5d2e1fac3",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_sv.json": {
+    "mtime": 1796169588.6196847,
+    "ast_hash": "a8b792783c2ead84d9b8643f3b11e5a9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_tr.json": {
+    "mtime": 1796169588.6216836,
+    "ast_hash": "317902eaef048b945aad8cb46af2545f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_vi.json": {
+    "mtime": 1796169588.6246831,
+    "ast_hash": "2efa81d987874be9f5ab5b3d00829ff5",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_zh_CN.json": {
+    "mtime": 1796169588.628204,
+    "ast_hash": "6abcce117fb24d49780b140abe1f6de8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/KatorLegaz_zh_TW.json": {
+    "mtime": 1796169588.6312058,
+    "ast_hash": "f9e963a380d73187ac9311825ff5a6f9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente.json": {
+    "mtime": 1796169585.8408604,
+    "ast_hash": "df223d0604c4af3506f9606301295208",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_bg.json": {
+    "mtime": 1796169585.8488529,
+    "ast_hash": "a7498ebd3f48fc38f70610442538f4b8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_cs.json": {
+    "mtime": 1796169585.8528988,
+    "ast_hash": "71e834d5de467b54dc7c749555c7ae9e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_de.json": {
+    "mtime": 1796169585.859926,
+    "ast_hash": "7fd035a2fd316d114ca3bd2e67fef743",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_el.json": {
+    "mtime": 1796169585.8645055,
+    "ast_hash": "f8e036fece312a647b9da6f72fa0468a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_es.json": {
+    "mtime": 1796169585.8680558,
+    "ast_hash": "ba766b1ad10dde497b4cfffde73fa8bf",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_fi.json": {
+    "mtime": 1796169585.8730571,
+    "ast_hash": "faa8e8c10945c4dc3c9db061af661084",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_fr.json": {
+    "mtime": 1796169585.8760583,
+    "ast_hash": "ea97e7129966dece91ba49211a03b7ed",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_hu.json": {
+    "mtime": 1796169585.880602,
+    "ast_hash": "8b59ae267516b5b13d41de2090c19265",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_it.json": {
+    "mtime": 1796169585.8896477,
+    "ast_hash": "5b99cbfc6e17e4ddc367848921581300",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_ja.json": {
+    "mtime": 1796169585.8931558,
+    "ast_hash": "6442a1c71a9f6409204ecbdaeb75c6f1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_nl.json": {
+    "mtime": 1796169585.8981745,
+    "ast_hash": "dbeed23460bececd8cb6233d9e7856d5",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_pl.json": {
+    "mtime": 1796169585.9011688,
+    "ast_hash": "676606494a69b05ac000258f0260bf31",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_pt.json": {
+    "mtime": 1796169585.905174,
+    "ast_hash": "76fc331836f8a82b36701a4537ceaad7",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_pt_BR.json": {
+    "mtime": 1796169585.908702,
+    "ast_hash": "0d67f6f97991ea32de7709f20d9a6962",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_ru.json": {
+    "mtime": 1796169585.9147375,
+    "ast_hash": "147a0d672e90c58108b34a4cf7882448",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_sv.json": {
+    "mtime": 1796169585.9177296,
+    "ast_hash": "5f7836c8852240582f56ecd4d599fd11",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_tr.json": {
+    "mtime": 1796169585.9212575,
+    "ast_hash": "8530e91349e603355c63adf69803e3bc",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_vi.json": {
+    "mtime": 1796169585.9242575,
+    "ast_hash": "9fb3f0f9e899c1be6179a92702797cc6",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_zh_CN.json": {
+    "mtime": 1796169585.9312527,
+    "ast_hash": "ba0313f1e19cdb664d65ea186d4db280",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/LucaPresidente_zh_TW.json": {
+    "mtime": 1796169585.9347892,
+    "ast_hash": "63873df2ec692281bb797580c2cd7eef",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion.json": {
+    "mtime": 1796169590.5009809,
+    "ast_hash": "c77d71dbdc026fe09fdfb38adbcad2b8",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_bg.json": {
+    "mtime": 1796169590.509245,
+    "ast_hash": "5fa244d333cdbb74d7f7e494836f2dc3",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_cs.json": {
+    "mtime": 1796169590.5122437,
+    "ast_hash": "7fd3a0ac06de4f472d17d1950ddc80b7",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_de.json": {
+    "mtime": 1796169590.5182776,
+    "ast_hash": "9a4fd3bd11d1a58c0d3518d76092e2fd",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_el.json": {
+    "mtime": 1796169590.5228019,
+    "ast_hash": "c57c05e3531aca954cb7a2d5ebf12ad5",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_es.json": {
+    "mtime": 1796169590.5257995,
+    "ast_hash": "56e1bbce2dd73f14157457045b39bb62",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_fi.json": {
+    "mtime": 1796169590.5288002,
+    "ast_hash": "85a9bfc850063233483f42213ead87dd",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_fr.json": {
+    "mtime": 1796169590.5333514,
+    "ast_hash": "227d3dc3512fad2bdd932664c9b18714",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_hu.json": {
+    "mtime": 1796169590.5373678,
+    "ast_hash": "bcc36b28c1aa0b16ce085174a6c992d2",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_it.json": {
+    "mtime": 1796169590.5403705,
+    "ast_hash": "ef5673dbaa12bf0cc42bdbebf9a20149",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_ja.json": {
+    "mtime": 1796169590.5443642,
+    "ast_hash": "c4a8579ca31e9a63596e7adb37698937",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_nl.json": {
+    "mtime": 1796169590.5458798,
+    "ast_hash": "498d3d153189f53a5fb7221848fff6bb",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_pl.json": {
+    "mtime": 1796169590.5489008,
+    "ast_hash": "a2a1eb27e7f7f4b882231e474169d7fd",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_pt.json": {
+    "mtime": 1796169590.549895,
+    "ast_hash": "0c489b7e610927055e8aa7703e337562",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_pt_BR.json": {
+    "mtime": 1796169590.551893,
+    "ast_hash": "ceaca4421c778d1471c912beb9b15abe",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_ru.json": {
+    "mtime": 1796169590.5538962,
+    "ast_hash": "a93fc5458750497e7c35a067c4cea2f2",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_sv.json": {
+    "mtime": 1796169590.556428,
+    "ast_hash": "9c9fc71a2f1590017588f8925a77d44a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_tr.json": {
+    "mtime": 1796169590.5594275,
+    "ast_hash": "7b8522aaa14950b70ed13192394b470f",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_vi.json": {
+    "mtime": 1796169590.5609603,
+    "ast_hash": "5f30bb6e6d932b196a6271999a8c6be9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_zh_CN.json": {
+    "mtime": 1796169590.5649652,
+    "ast_hash": "e05c73c97078606aed26f5c103f373e9",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Reallusion_zh_TW.json": {
+    "mtime": 1796169590.567986,
+    "ast_hash": "f96dad10524f4de1548137fd09405859",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia.json": {
+    "mtime": 1796169612.0910497,
+    "ast_hash": "89116092dd2a046331f89fc8bfb30f2b",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_bg.json": {
+    "mtime": 1796169612.119604,
+    "ast_hash": "c2cdead2a5f625d8f867c5ef611c4186",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_cs.json": {
+    "mtime": 1796169612.1286113,
+    "ast_hash": "5b21413bd5fdc55b37650beac8c24752",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_de.json": {
+    "mtime": 1796169612.1331184,
+    "ast_hash": "c309f5c1873a3ecee44a3427b51444cc",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_el.json": {
+    "mtime": 1796169612.1431298,
+    "ast_hash": "54dd3631eb5d4ae433ca1bf935db205e",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_es.json": {
+    "mtime": 1796169612.148651,
+    "ast_hash": "acae9f47803c715b3ac2d96abfc7bfca",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_fi.json": {
+    "mtime": 1796169612.1546478,
+    "ast_hash": "a864056fd40ff864cf5b36e6fb1caf66",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_fr.json": {
+    "mtime": 1796169612.160171,
+    "ast_hash": "f5d7036e9ec1791d87471d73d4a0c0ee",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_hu.json": {
+    "mtime": 1796169612.1671736,
+    "ast_hash": "7a81b9fd4c834839d61289530dc5b49a",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_it.json": {
+    "mtime": 1796169612.1726859,
+    "ast_hash": "f9161b85e0186bee28f6386088ab953d",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_ja.json": {
+    "mtime": 1796169612.1796994,
+    "ast_hash": "179908994af40dd216aa17ba74919b29",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_nl.json": {
+    "mtime": 1796169612.1852212,
+    "ast_hash": "dc6049b1d5fdf85e3b9025d7db694540",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_pl.json": {
+    "mtime": 1796169612.1917427,
+    "ast_hash": "735094e6396c2ee6e04d32ef2a2c87e1",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_pt.json": {
+    "mtime": 1796169612.1992636,
+    "ast_hash": "0bec4000355306489d2353e2260fe4cc",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_pt_BR.json": {
+    "mtime": 1796169612.207278,
+    "ast_hash": "7628a89f3c08ddd42d193817e13bca28",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_ru.json": {
+    "mtime": 1796169612.2214522,
+    "ast_hash": "260fe2f0117f23810f394d6cb4119c43",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_sv.json": {
+    "mtime": 1796169612.2276163,
+    "ast_hash": "df63319f5b66e79b7bc66ac4488dce43",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_tr.json": {
+    "mtime": 1796169612.2336168,
+    "ast_hash": "a98690c8f894fc23f61f1296440be286",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_vi.json": {
+    "mtime": 1796169612.2401414,
+    "ast_hash": "214a9a2ec3d1e444a9db506760142c56",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_zh_CN.json": {
+    "mtime": 1796169612.24614,
+    "ast_hash": "f073129827d0e288981f7b8313d40e28",
+    "semantic_hash": ""
+  },
+  "public/lib/resources/Scopia_zh_TW.json": {
+    "mtime": 1796169612.2536628,
+    "ast_hash": "de4591ffc5c1241ebcbf1b317becff6c",
+    "semantic_hash": ""
+  },
+  "scripts/import-official-furniture.mjs": {
+    "mtime": 1796169550.6196475,
+    "ast_hash": "cfec7dac4f1eb142427e51a15115763b",
     "semantic_hash": ""
   }
 }
