@@ -17,7 +17,9 @@ Après la **1.1.0**, le fil conducteur est : pouvoir **ouvrir la maison dans ele
 
 ### Added
 
+- Vue 3D : **Créer une photo…** (barre d’outils, à côté des vues 3D, et menu de la vue 3D) ouvre le dialogue Sweet Home 3D (taille, qualité). Les qualités Rapide et Meilleure capturent la vue 3D ; les qualités photo calculent ombres, soleil selon la date et l’heure, et lumières.
 - Boutons barre d’outils (après les outils de dessin) et menus contextuels : **Générer un escalier** et **Générer un terrain 3D**, avec les mêmes icônes dans la barre et les menus.
+- **Générer le toit** (GenerateRoof 5.3.1) : pièces sélectionnées, toit déjà créé, ou exemples. Pente par face, épaisseur, bordure, inversion des faces, fenêtres de toit, aperçu, surface, insertion sur un niveau `Roof-gen`.
 - Générateur de terrain repris du plug-in Java 1.2.2 : aperçu, déplacement des points, rayon d’influence, points multiples, modification linéaire, réinitialisation et mémorisation des élévations sur les pièces.
 - Embarquement dans **electroBlockly** (plugin + blocs Blockly) : on relie plan 3D et programmation par blocs. Les bibliothèques de meubles officielles sont préparées côté eBlockly (scripts webpack).
 - Meilleure synchro des clics meubles / pont Scratchomised quand l’éditeur tourne dans une iframe du studio.
@@ -26,6 +28,15 @@ Après la **1.1.0**, le fil conducteur est : pouvoir **ouvrir la maison dans ele
 
 ### Fixed
 
+- Créer une photo : le dialogue s’ouvre. Les préférences exposent le moteur de rendu photo attendu par Sweet Home 3D.
+- Créer une photo : le panneau reste entièrement visible, à droite, au-dessus du catalogue.
+- Photo réaliste : les textures du modèle sont lues, y compris quand les coordonnées UV sont une liste plate.
+- Photo réaliste : même règles que Sweet Home 3D — plafond masqué en vue de dessus, textures générées comme dans la vue 3D, et transparence des vitres et des découpes.
+- Photo réaliste : une texture liée s’affiche avec la couleur de la vue 3D, sans être multipliée par la couleur sombre du matériau, et l’éclairage d’hiver ne délave plus l’image.
+- Photo réaliste : murs, sols et terrain restent opaques comme dans Sweet Home 3D, et la vue 3D principale ne perd plus son contexte WebGL après une photo.
+- Photo réaliste : le ciel reste visible à travers les vitres, comme dans la vue 3D, et l’aperçu du dialogue garde la photo entière. Les vitres sans texture laissent passer le fond au lieu de le masquer en gris.
+- Boussole : la liste des fuseaux horaires (villes) est de nouveau disponible. La photo utilise cette ville pour la date, l’heure et la position du soleil, comme Sweet Home 3D.
+- Suppression d’un meuble : l’annulation accepte un meuble hors groupe.
 - Dialogues caméra visiteur, attributs 3D et matériaux : `this.controller` est assigné **après** `super()` (sinon `ReferenceError` en classes ES).
 - Redimensionnement des séparateurs catalogue / liste / plan : les largeurs et hauteurs par défaut ne sont plus en `!important`, pour que le glisser-déposer des splitters s’applique dans les deux sens.
 - Vues 3D du terrain : faces orientées vers le haut, parois seulement sur le contour, et même triangulation dans l’aperçu du plugin et dans le meuble généré.

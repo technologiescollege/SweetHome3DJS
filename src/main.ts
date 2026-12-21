@@ -8,6 +8,7 @@ import { localizeDialogTemplates } from "./localizeDialogTemplates.js";
 import { isHomeArchiveFileName } from "./LocalFileHelpers.js";
 import { JSDialog } from "./toolkit.js";
 import { setRecoverySaver } from "./RecoverySave.js";
+import { installPhotoFeature } from "./photo/PhotoFeature.js";
 import {
     initThemeFromStorage,
     watchSystemTheme,
@@ -20,6 +21,7 @@ import './style.css';
 
 // Appliquer le thème immédiatement (localStorage) pour éviter un flash.
 initThemeFromStorage();
+installPhotoFeature();
 
 // Stable app root (works with /plugins/sweethome3djs and trailing-slash-less mounts).
 var urlBase = new URL(getAppBasePath(), window.location.origin).toString();

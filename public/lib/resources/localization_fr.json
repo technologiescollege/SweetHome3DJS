@@ -1810,6 +1810,8 @@
   "HomePane.staircaseGeneratorError.title": "Impossible de générer l’escalier",
   "HomePane.GENERATE_TERRAIN.Name": "Générer terrain 3D à partir des pièces…",
   "HomePane.GENERATE_TERRAIN.ShortDescription": "Générer un terrain 3D à partir des pièces",
+  "HomePane.GENERATE_ROOF.Name": "Générer le toit…",
+  "HomePane.GENERATE_ROOF.ShortDescription": "Générer un toit à partir des pièces ou d’un exemple",
   "HomePane.terrainGeneratorMessage": "Créer une forme 3D à partir des pièces sélectionnées (cm).",
   "HomePane.terrainGeneratorTitle": "Générer terrain 3D",
   "HomePane.terrainSelectedRooms.text": "pièce(s) sélectionnée(s)",

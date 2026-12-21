@@ -446,6 +446,7 @@ export class HomeComponent3D {
       }
       canvas3D.getHTMLElement().removeEventListener("contextmenu", this.mouseListener.contextMenuDisplayed);
       canvas3D.getHTMLElement().removeEventListener("DOMMouseScroll", this.mouseListener.mouseScrolled);
+      canvas3D.getHTMLElement().removeEventListener("wheel", this.mouseListener.mouseWheelMoved);
       canvas3D.getHTMLElement().removeEventListener("mousewheel", this.mouseListener.mouseWheelMoved);
     }
   }
@@ -1468,7 +1469,12 @@ export class HomeComponent3D {
     }
     canvas3D.getHTMLElement().addEventListener("contextmenu", mouseListener.contextMenuDisplayed);
     canvas3D.getHTMLElement().addEventListener("DOMMouseScroll", mouseListener.mouseScrolled);
-    canvas3D.getHTMLElement().addEventListener("mousewheel", mouseListener.mouseWheelMoved);
+    // Standard wheel replaces the legacy mousewheel event Chromium no longer delivers reliably.
+    if ("onwheel" in window) {
+      canvas3D.getHTMLElement().addEventListener("wheel", mouseListener.mouseWheelMoved, { passive: false });
+    } else {
+      canvas3D.getHTMLElement().addEventListener("mousewheel", mouseListener.mouseWheelMoved);
+    }
 
     this.mouseListener = mouseListener;
   }

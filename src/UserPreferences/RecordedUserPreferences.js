@@ -59,6 +59,7 @@ export class RecordedUserPreferences extends UserPreferences {
   static NEW_WALL_BASEBOARD_HEIGHT = "newWallBaseboardHeight";
   static NEW_FLOOR_THICKNESS = "newFloorThickness";
   static AUTO_SAVE_DELAY_FOR_RECOVERY = "autoSaveDelayForRecovery";
+  static PHOTO_RENDERER = "photoRenderer";
   static RECENT_HOMES = "recentHomes#";
   static IGNORED_ACTION_TIP = "ignoredActionTip#";
   static TEXTURE_NAME = "textureName#";
@@ -265,6 +266,8 @@ export class RecordedUserPreferences extends UserPreferences {
       '' + defaultPreferences.getNewFloorThickness())));
     this.setAutoSaveDelayForRecovery(parseInt(this.getProperty(properties, RecordedUserPreferences.AUTO_SAVE_DELAY_FOR_RECOVERY,
       '' + defaultPreferences.getAutoSaveDelayForRecovery())));
+    this.setPhotoRenderer(this.getProperty(properties, RecordedUserPreferences.PHOTO_RENDERER,
+      defaultPreferences.getPhotoRenderer()));
     // Read recent homes list
     let recentHomes = [];
     for (var i = 1; i <= this.getRecentHomesMaxCount(); i++) {
@@ -304,7 +307,8 @@ export class RecordedUserPreferences extends UserPreferences {
       "FURNITURE_CATALOG_VIEWED_IN_TREE", "NAVIGATION_PANEL_VISIBLE", "EDITING_IN_3D_VIEW_ENABLED", "AERIAL_VIEW_CENTERED_ON_SELECTION_ENABLED",
       "OBSERVER_CAMERA_SELECTED_AT_CHANGE", "MAGNETISM_ENABLED", "GRID_VISIBLE", "DEFAULT_FONT_NAME", "FURNITURE_VIEWED_FROM_TOP",
       "FURNITURE_MODEL_ICON_SIZE", "ROOM_FLOOR_COLORED_OR_TEXTURED", "NEW_WALL_PATTERN", "NEW_WALL_THICKNESS",
-      "NEW_WALL_HEIGHT", "NEW_WALL_BASEBOARD_THICKNESS", "NEW_WALL_BASEBOARD_HEIGHT", "NEW_FLOOR_THICKNESS"];
+      "NEW_WALL_HEIGHT", "NEW_WALL_BASEBOARD_THICKNESS", "NEW_WALL_BASEBOARD_HEIGHT", "NEW_FLOOR_THICKNESS",
+      "PHOTO_RENDERER"];
     for (let i = 0; i < writtenProperties.length; i++) {
       let writtenProperty = writtenProperties[i];
       this.addPropertyChangeListener(writtenProperty, savedPropertyListener);
@@ -580,6 +584,12 @@ export class RecordedUserPreferences extends UserPreferences {
       this.setProperty(properties, RecordedUserPreferences.NEW_WALL_BASEBOARD_HEIGHT, '' + this.getNewWallBaseboardHeight());
       this.setProperty(properties, RecordedUserPreferences.NEW_FLOOR_THICKNESS, '' + this.getNewFloorThickness());
       this.setProperty(properties, RecordedUserPreferences.AUTO_SAVE_DELAY_FOR_RECOVERY, '' + this.getAutoSaveDelayForRecovery());
+      let photoRenderer = this.getPhotoRenderer();
+      if (photoRenderer == null) {
+        this.removeProperty(properties, RecordedUserPreferences.PHOTO_RENDERER);
+      } else {
+        this.setProperty(properties, RecordedUserPreferences.PHOTO_RENDERER, photoRenderer);
+      }
       // Write recent homes list
       let recentHomes = this.getRecentHomes();
       for (var i = 0; i < recentHomes.length && i < this.getRecentHomesMaxCount(); i++) {

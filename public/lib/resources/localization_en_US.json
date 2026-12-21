@@ -30,6 +30,8 @@
 ,
   "HomePane.GENERATE_STAIRCASE.Name": "Generate staircase…",
   "HomePane.GENERATE_STAIRCASE.ShortDescription": "Generate a staircase",
+  "HomePane.GENERATE_ROOF.Name": "Generate roof…",
+  "HomePane.GENERATE_ROOF.ShortDescription": "Generate a roof from rooms or a sample",
   "HomePane.staircaseGeneratorMessage": "Choose the staircase type and dimensions (cm).",
   "HomePane.staircaseTypeLabel.text": "Staircase type:",
   "HomePane.stairCountLabel.text": "Stair count:",

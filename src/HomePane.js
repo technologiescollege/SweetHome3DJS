@@ -36,6 +36,7 @@ import { AbstractAction } from './graphics2d';
 import { OperatingSystem } from './URLContent';
 import { ZIPTools } from './URLContent';
 import { TextureManager } from './TextureManager';
+import { ensureBaseLevel } from './roof/RoofAdd.js';
 import {
   installHomePaneFork,
   showImportFurnitureLibraryDialogFork,
@@ -62,6 +63,7 @@ export class HomePane {
     this.home = home;
     this.preferences = preferences;
     this.controller = controller;
+    this.container._homePane = this;
     this.clipboardEmpty = true;
     this.actionMap = {};
     this.inputMap = {};
@@ -139,10 +141,15 @@ export class HomePane {
 
     // Create level selector
     this.levelSelector = document.getElementById("level-selector");
+    const levelToolBar = document.getElementById("home-pane-toolbar");
+    if (this.levelSelector && levelToolBar) {
+      levelToolBar.appendChild(this.levelSelector);
+    }
+    ensureBaseLevel(home, preferences, true);
     let levelsChangeListener = () => {
       if (homePane.levelSelector) {
         homePane.levelSelector.innerHTML = "";
-        if (home.getLevels().length < 2) {
+        if (home.getLevels().length < 1) {
           homePane.levelSelector.style.display = "none";
         } else {
           for (let i = 0; i < home.getLevels().length; i++) {
@@ -154,7 +161,7 @@ export class HomePane {
             }
             homePane.levelSelector.appendChild(option);
           }
-          homePane.levelSelector.style.display = "inline";
+          homePane.levelSelector.style.display = "inline-block";
         }
       }
     };
@@ -1052,6 +1059,7 @@ export class HomePane {
 
     this.addToggleActionToToolBar(HomeView.ActionType.VIEW_FROM_TOP, toolBar);
     this.addToggleActionToToolBar(HomeView.ActionType.VIEW_FROM_OBSERVER, toolBar);
+    this.addActionToToolBar(HomeView.ActionType.CREATE_PHOTO, toolBar);
     this.addSeparator(toolBar);
 
     this.addActionToToolBar(HomeView.ActionType.UNDO, toolBar);
@@ -1145,6 +1153,9 @@ export class HomePane {
             if (typeof homePane.addTerrainGeneratorMenu === "function") {
               homePane.addTerrainGeneratorMenu(builder, { noSeparator: true });
             }
+            if (typeof homePane.addRoofGeneratorMenu === "function") {
+              homePane.addRoofGeneratorMenu(builder, { noSeparator: true });
+            }
           }));
       }
 
@@ -1225,6 +1236,9 @@ export class HomePane {
             if (typeof homePane.addTerrainGeneratorMenu === "function") {
               homePane.addTerrainGeneratorMenu(builder, { noSeparator: true });
             }
+            if (typeof homePane.addRoofGeneratorMenu === "function") {
+              homePane.addRoofGeneratorMenu(builder, { noSeparator: true });
+            }
           }));
       }
 
@@ -1261,6 +1275,7 @@ export class HomePane {
             homePane.addActionToMenu(ActionType.DISPLAY_ALL_LEVELS, builder);
             homePane.addActionToMenu(ActionType.DISPLAY_SELECTED_LEVEL, builder);
             homePane.addActionToMenu(ActionType.MODIFY_3D_ATTRIBUTES, builder);
+            homePane.addActionToMenu(ActionType.CREATE_PHOTO, builder);
             homePane.addScratchomisedMenu(builder);
           }));
       }
@@ -1310,6 +1325,9 @@ export class HomePane {
           }
           if (typeof homePane.addTerrainGeneratorMenu === "function") {
             homePane.addTerrainGeneratorMenu(builder, { noSeparator: true });
+          }
+          if (typeof homePane.addRoofGeneratorMenu === "function") {
+            homePane.addRoofGeneratorMenu(builder, { noSeparator: true });
           }
           builder.addSeparator();
           homePane.addActionToMenu(ActionType.MODIFY_FURNITURE, builder);
@@ -1379,6 +1397,7 @@ export class HomePane {
           homePane.addActionToMenu(ActionType.DISPLAY_ALL_LEVELS, builder);
           homePane.addActionToMenu(ActionType.DISPLAY_SELECTED_LEVEL, builder);
           homePane.addActionToMenu(ActionType.MODIFY_3D_ATTRIBUTES, builder);
+          homePane.addActionToMenu(ActionType.CREATE_PHOTO, builder);
           homePane.addScratchomisedMenu(builder);
           builder.addSeparator();
           homePane.addActionToMenu(ActionType.ABOUT, builder);

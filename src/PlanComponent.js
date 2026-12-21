@@ -1505,7 +1505,11 @@ export class PlanComponent {
       window.addEventListener("mouseup", mouseListener.windowMouseReleased);
     }
     this.canvas.addEventListener("contextmenu", mouseListener.contextMenuDisplayed);
-    this.canvas.addEventListener("mousewheel", mouseListener.mouseWheelMoved);
+    if ("onwheel" in window) {
+      this.canvas.addEventListener("wheel", mouseListener.mouseWheelMoved, { passive: false });
+    } else {
+      this.canvas.addEventListener("mousewheel", mouseListener.mouseWheelMoved);
+    }
 
     this.mouseListener = mouseListener;
   }

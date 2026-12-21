@@ -22,6 +22,7 @@ import { CoreTools } from './CoreTools'
 import { URLContent, HomeURLContent } from './URLContent';
 import { LengthUnit } from './LengthUnit';
 import Big from 'big.js';
+import { computeSunLocation, convertTimeToTimeZone as convertPhotoTimeToTimeZone, defaultTimeZone, utcMidday } from './compassSun.js';
 
 /** JSweet runtime class metadata attached to constructors. */
 type JSweetMeta = { __class?: string; __interfaces?: string[] };
@@ -20178,7 +20179,7 @@ export class Compass extends HomeObject implements Selectable {
             this.y = y;
             this.diameter = diameter;
             this.visible = true;
-            this.timeZone = /* getDefault */"UTC";
+            this.timeZone = defaultTimeZone();
             this.initGeographicPoint();
         } else if (((typeof id === 'number') || id === null) && ((typeof x === 'number') || x === null) && ((typeof y === 'number') || y === null) && diameter === undefined) {
             let _args = arguments;
@@ -20203,7 +20204,7 @@ export class Compass extends HomeObject implements Selectable {
                 this.y = y;
                 this.diameter = diameter;
                 this.visible = true;
-                this.timeZone = /* getDefault */"UTC";
+                this.timeZone = defaultTimeZone();
                 this.initGeographicPoint();
             }
             if (this.x === undefined) { this.x = 0; }
@@ -20470,6 +20471,39 @@ export class Compass extends HomeObject implements Selectable {
      */
     public clone(): Compass {
         return <Compass>/* clone *//* clone */((o: any) => { if (super.clone != undefined) { return super.clone(); } else { let clone = Object.create(o); for (let p in o) { if (o.hasOwnProperty(p)) clone[p] = o[p]; } return clone; } })(this);
+    }
+
+    /**
+     * Returns the sun elevation in radians at <code>date</code>.
+     * @param {number} date milliseconds already expressed in this compass time zone
+     * @return {number}
+     */
+    public getSunElevation(date: number): number {
+        this.updateSunLocation(date);
+        return this.sunElevationCache;
+    }
+
+    /**
+     * Returns the sun azimuth in radians at <code>date</code>.
+     * @param {number} date milliseconds already expressed in this compass time zone
+     * @return {number}
+     */
+    public getSunAzimuth(date: number): number {
+        this.updateSunLocation(date);
+        return this.sunAzimuthCache;
+    }
+
+    /**
+     * Recomputes sun elevation and azimuth when <code>date</code> changes.
+     * @param {number} date
+     */
+    updateSunLocation(date: number) {
+        if (this.dateCache == null || this.dateCache.getTime() !== date) {
+            this.dateCache = new Date(date);
+            const sun = computeSunLocation(this.latitude, this.longitude, this.timeZone || "UTC", date);
+            this.sunElevationCache = sun.elevation;
+            this.sunAzimuthCache = sun.azimuth;
+        }
     }
 
     computeJulianDay(year: number, month: number, day: number, hour: number, minute: number, second: number, timeZone: number, savingTime: number): number {
@@ -21136,7 +21170,7 @@ export class Compass extends HomeObject implements Selectable {
             /* put */(timeZoneGeographicPoints["NZ-CHAT"] = new Compass.GeographicPoint(-43.883, -176.517));
             Compass.timeZoneGeographicPointsReference = <any>(timeZoneGeographicPoints);
         }
-        let point: Compass.GeographicPoint | null = /* get */((m, k) => m[k] === undefined ? null : m[k])(timeZoneGeographicPoints, /* getID *//* getDefault */"UTC");
+        let point: Compass.GeographicPoint | null = /* get */((m, k) => m[k] === undefined ? null : m[k])(timeZoneGeographicPoints, this.timeZone || "UTC");
         if (point == null) {
             point = /* get */((m, k) => m[k] === undefined ? null : m[k])(timeZoneGeographicPoints, "Etc/GMT");
         }
@@ -24998,12 +25032,7 @@ export class Camera extends HomeObject {
      * @private
      */
     static midday(): number {
-        const midday: Date = new Date();
-        /* set */((d: Date, p: number) => (d as any)["UTC"] ? d.setUTCHours(p) : d.setHours(p))(midday, 12);
-        /* set */((d: Date, p: number) => (d as any)["UTC"] ? d.setUTCMinutes(p) : d.setMinutes(p))(midday, 0);
-        /* set */((d: Date, p: number) => (d as any)["UTC"] ? d.setUTCSeconds(p) : d.setSeconds(p))(midday, 0);
-        /* set */((d: Date, p: number) => (d as any)["UTC"] ? d.setUTCMilliseconds(p) : d.setMilliseconds(p))(midday, 0);
-        return /* getTimeInMillis */midday.getTime();
+        return utcMidday();
     }
 
     /**
@@ -25175,18 +25204,8 @@ export class Camera extends HomeObject {
      * @param {string} timeZone
      * @return {number}
      */
-    public static convertTimeToTimeZone(utcTime: number, _timeZone: string): number {
-        const utcCalendar: Date = new Date();
-        /* setTimeInMillis */utcCalendar.setTime(utcTime);
-        const convertedCalendar: Date = new Date();
-        /* set */((d, p) => (d as any)["UTC"] ? d.setUTCFullYear(p) : d.setFullYear(p))(convertedCalendar, /* get */(d => (d as any)["UTC"] ? d.getUTCFullYear() : d.getFullYear())(utcCalendar));
-        /* set */((d, p) => (d as any)["UTC"] ? d.setUTCMonth(p) : d.setMonth(p))(convertedCalendar, /* get */(d => (d as any)["UTC"] ? d.getUTCMonth() : d.getMonth())(utcCalendar));
-        /* set */((d, p) => (d as any)["UTC"] ? d.setUTCDate(p) : d.setDate(p))(convertedCalendar, /* get */(d => (d as any)["UTC"] ? d.getUTCDate() : d.getDate())(utcCalendar));
-        /* set */((d: Date, p: number) => (d as any)["UTC"] ? d.setUTCHours(p) : d.setHours(p))(convertedCalendar, /* get */(d => (d as any)["UTC"] ? d.getUTCHours() : d.getHours())(utcCalendar));
-        /* set */((d: Date, p: number) => (d as any)["UTC"] ? d.setUTCMinutes(p) : d.setMinutes(p))(convertedCalendar, /* get */(d => (d as any)["UTC"] ? d.getUTCMinutes() : d.getMinutes())(utcCalendar));
-        /* set */((d: Date, p: number) => (d as any)["UTC"] ? d.setUTCSeconds(p) : d.setSeconds(p))(convertedCalendar, /* get */(d => (d as any)["UTC"] ? d.getUTCSeconds() : d.getSeconds())(utcCalendar));
-        /* set */((d: Date, p: number) => (d as any)["UTC"] ? d.setUTCMilliseconds(p) : d.setMilliseconds(p))(convertedCalendar, /* get */(d => (d as any)["UTC"] ? d.getUTCMilliseconds() : d.getMilliseconds())(utcCalendar));
-        return /* getTimeInMillis */convertedCalendar.getTime();
+    public static convertTimeToTimeZone(utcTime: number, timeZone: string): number {
+        return convertPhotoTimeToTimeZone(utcTime, timeZone);
     }
 
     /**
@@ -37640,7 +37659,7 @@ export class FurnitureController implements Controller {
         } else throw new Error('invalid overload');
     }
 
-    static doAddFurniture(home: Home, furniture: HomePieceOfFurniture[], furnitureGroups: HomeFurnitureGroup[] | null, furnitureIndex: number[], furnitureLevel: Level | null, furnitureLevels: (Level | null)[] | null, basePlanLocked: boolean, allLevelsSelection: boolean) {
+    static doAddFurniture(home: Home, furniture: HomePieceOfFurniture[], furnitureGroups: (HomeFurnitureGroup | null)[] | null, furnitureIndex: number[], furnitureLevel: Level | null, furnitureLevels: (Level | null)[] | null, basePlanLocked: boolean, allLevelsSelection: boolean) {
         for (let i: number = 0; i < furnitureIndex.length; i++) {
             {
                 if (furnitureGroups != null && furnitureGroups[i] != null) {
@@ -37743,7 +37762,8 @@ export class FurnitureController implements Controller {
         }
         FurnitureController.doDeleteFurniture(this.home, assertAllNonNull(furniture, "furniture"), basePlanLocked, false);
         if (this.undoSupport != null) {
-            this.undoSupport.postEdit(new FurnitureController.FurnitureDeletionUndoableEdit(this.home, this.preferences, /* toArray */oldSelection.slice(0), basePlanLocked, allLevelsSelection, assertAllNonNull(furniture, "furniture"), furnitureIndex, assertAllNonNull(furnitureGroups, "furnitureGroups"), furnitureLevels));
+            // A null group means the piece is not inside a furniture group.
+            this.undoSupport.postEdit(new FurnitureController.FurnitureDeletionUndoableEdit(this.home, this.preferences, /* toArray */oldSelection.slice(0), basePlanLocked, allLevelsSelection, assertAllNonNull(furniture, "furniture"), furnitureIndex, furnitureGroups, furnitureLevels));
         }
     }
 
@@ -39051,11 +39071,11 @@ export namespace FurnitureController {
 
         furnitureIndex!: number[];
 
-        furnitureGroups!: HomeFurnitureGroup[];
+        furnitureGroups!: (HomeFurnitureGroup | null)[];
 
         furnitureLevels!: (Level | null)[];
 
-        public constructor(home: Home, preferences: any, oldSelection: Selectable[], basePlanLocked: boolean, allLevelsSelection: boolean, furniture: HomePieceOfFurniture[], furnitureIndex: number[], furnitureGroups: HomeFurnitureGroup[], furnitureLevels: (Level | null)[]) {
+        public constructor(home: Home, preferences: any, oldSelection: Selectable[], basePlanLocked: boolean, allLevelsSelection: boolean, furniture: HomePieceOfFurniture[], furnitureIndex: number[], furnitureGroups: (HomeFurnitureGroup | null)[], furnitureLevels: (Level | null)[]) {
             super(preferences, FurnitureController, "undoDeleteSelectionName");
             if (this.oldSelection === undefined) { this.oldSelection = null; }
             if (this.basePlanLocked === undefined) { this.basePlanLocked = false; }

@@ -81,6 +81,7 @@ export class UserPreferences {
     this.newFloorThickness = 12;
     this.autoSaveDelayForRecovery = 0;
     this.recentHomes = [];
+    this.photoRenderer = null;
     this.autoCompletionStrings = {};
     this.recentColors = [];
     this.recentTextures = [];
@@ -963,6 +964,29 @@ export class UserPreferences {
    */
   getStoredCamerasMaxCount() {
     return 50;
+  }
+
+  /**
+   * Returns the class name of the photo renderer, or <code>null</code> for the default one.
+   * @return {string|null}
+   * @ignore
+   */
+  getPhotoRenderer() {
+    return this.photoRenderer;
+  }
+
+  /**
+   * Sets the class name of the photo renderer and notifies listeners of this change.
+   * @param {string|null} photoRenderer
+   * @ignore
+   */
+  setPhotoRenderer(photoRenderer) {
+    if (photoRenderer !== this.photoRenderer) {
+      let oldPhotoRenderer = this.photoRenderer;
+      this.photoRenderer = photoRenderer;
+      this.propertyChangeSupport.firePropertyChange("PHOTO_RENDERER",
+        oldPhotoRenderer, photoRenderer);
+    }
   }
 
   /**

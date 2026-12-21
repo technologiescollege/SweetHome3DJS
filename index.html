@@ -37,7 +37,7 @@
 <body>
 
 <div id="home-pane">
-  <div id="application-menu-toolbar" class="toolbar"></div><div id="home-pane-toolbar" class="toolbar new-home open save save-as"></div>
+  <div id="application-menu-toolbar" class="toolbar"></div><div id="home-pane-toolbar" class="toolbar new-home open save save-as"><select id="level-selector" aria-label="Niveau" title="Niveau"></select></div>
 
   <div id="catalog-furniture-pane">
     <div id="furniture-catalog" tabindex="-1"><div id="furniture-catalog-list" class="furniture-catalog-list"></div></div>
@@ -48,7 +48,7 @@
   <div id="furniture-plan-splitter" class="pane-splitter"></div>
   
   <div id="plan-3D-view-pane">
-    <div id="home-plan" style="background-color: #FFFFFF; color: #000000;" tabindex="1" ><select id="level-selector"></select></div>
+    <div id="home-plan" style="background-color: #FFFFFF; color: #000000;" tabindex="1"></div>
     <div id="plan-3D-view-splitter" class="pane-splitter"></div>
     <canvas id="home-3D-view" style="background-color: #b5b5b5;" tabindex="2"></canvas>
   </div>
@@ -424,6 +424,11 @@
 
       <span class="label-cell">@{CompassPanel.longitudeLabel.text}</span>
       <span data-name="longitude-input"></span>
+
+      <span class="whole-line compass-timezone">
+        <span>@{CompassPanel.timeZoneLabel.text}</span>
+        <select data-name="time-zone-select" name="time-zone-select"></select>
+      </span>
     </div>
   </div>
 </div>

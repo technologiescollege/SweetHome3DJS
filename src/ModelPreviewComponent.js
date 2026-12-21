@@ -429,7 +429,11 @@ export class ModelPreviewComponent {
         window.addEventListener("mouseup", userActionsListener.windowMouseReleased);
       }
       this.canvas3D.getHTMLElement().addEventListener("DOMMouseScroll", userActionsListener.mouseScrolled);
-      this.canvas3D.getHTMLElement().addEventListener("mousewheel", userActionsListener.mouseWheelMoved);
+      if ("onwheel" in window) {
+        this.canvas3D.getHTMLElement().addEventListener("wheel", userActionsListener.mouseWheelMoved, { passive: false });
+      } else {
+        this.canvas3D.getHTMLElement().addEventListener("mousewheel", userActionsListener.mouseWheelMoved);
+      }
       document.addEventListener("visibilitychange", userActionsListener.visibilityChanged);
       this.userActionsListener = userActionsListener;
     }

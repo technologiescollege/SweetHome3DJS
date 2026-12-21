@@ -16,6 +16,7 @@ import {
 } from "./scratchomised/ScratchomisedHomePane.js";
 import { openStaircaseGeneratorDialog } from "./staircase/StaircaseDialog.js";
 import { openTerrainGeneratorDialog } from "./terrain/TerrainDialog.js";
+import { openRoofGeneratorDialog } from "./roof/RoofDialog.js";
 import { restoreMissingGeneratedTerrains } from "./terrain/TerrainAdd.js";
 import { watchHomeForRecovery } from "./RecoverySave.js";
 
@@ -37,6 +38,9 @@ export function installHomePaneFork(homePane, home) {
   homePane.addTerrainGeneratorMenu = (builder, options) =>
     addTerrainGeneratorMenu(homePane, builder, options);
   homePane.openTerrainGeneratorDialog = () => openTerrainGeneratorDialog(homePane);
+  homePane.addRoofGeneratorMenu = (builder, options) =>
+    addRoofGeneratorMenu(homePane, builder, options);
+  homePane.openRoofGeneratorDialog = () => openRoofGeneratorDialog(homePane);
   homePane.addForkToolsToToolBar = (toolBar) =>
     addForkToolsToToolBar(homePane, toolBar);
   // Texture edits are not covered by the terrain-add save; persist them before refresh.
@@ -88,6 +92,28 @@ export function addTerrainGeneratorMenu(homePane, builder, options) {
   }
   const iconUrl = ZIPTools.getScriptFolder() + "resources/actions/generate-terrain.svg";
   builder.addMenuItem(iconUrl, label, () => openTerrainGeneratorDialog(homePane));
+}
+
+/**
+ * Menu item: Tools → Generate roof…
+ * @param {*} homePane
+ * @param {*} builder
+ * @param {{ noSeparator?: boolean }} [options]
+ */
+export function addRoofGeneratorMenu(homePane, builder, options) {
+  const prefs = homePane.preferences;
+  let label = "Générer le toit…";
+  try {
+    const s = prefs.getLocalizedString("HomePane", "GENERATE_ROOF.Name");
+    if (s && s.indexOf("!") !== 0) label = s;
+  } catch (_) {
+    /* ignore */
+  }
+  if (!(options && options.noSeparator)) {
+    // Staircase and terrain already opened the generator group.
+  }
+  const iconUrl = ZIPTools.getScriptFolder() + "resources/actions/generate-roof.svg";
+  builder.addMenuItem(iconUrl, label, () => openRoofGeneratorDialog(homePane));
 }
 
 /**
@@ -157,6 +183,11 @@ export function addForkToolsToToolBar(homePane, toolBar) {
       "Generate 3D terrain from rooms"
     )
   );
+  const roofTip = localizedHomePaneText(
+    homePane,
+    "GENERATE_ROOF.ShortDescription",
+    localizedHomePaneText(homePane, "GENERATE_ROOF.Name", "Générer le toit")
+  );
   homePane.addButtonToToolBar(
     toolBar,
     createGeneratorToolBarButton(
@@ -175,6 +206,15 @@ export function addForkToolsToToolBar(homePane, toolBar) {
       () => openTerrainGeneratorDialog(homePane)
     )
   );
+  homePane.addButtonToToolBar(
+    toolBar,
+    createGeneratorToolBarButton(
+      "toolbar-button-GENERATE_ROOF",
+      "resources/actions/generate-roof.svg",
+      roofTip,
+      () => openRoofGeneratorDialog(homePane)
+    )
+  );
   if (typeof homePane.createScratchomisedToggleButton === "function") {
     const scratchomisedButton = homePane.createScratchomisedToggleButton();
     if (scratchomisedButton != null) {
@@ -184,7 +224,7 @@ export function addForkToolsToToolBar(homePane, toolBar) {
   const group = toolBar.children[toolBar.children.length - 1];
   if (group) {
     group.setAttribute("role", "group");
-    group.setAttribute("aria-label", "Escalier, terrain et Scratchomised");
+    group.setAttribute("aria-label", "Escalier, terrain, toit et Scratchomised");
     group.classList.add("toolbar-fork-group");
   }
 }

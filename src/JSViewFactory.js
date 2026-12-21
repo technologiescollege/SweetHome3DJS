@@ -58,9 +58,11 @@ import {
   commitPreferencesTheme,
 } from './PreferencesThemeUI.js';
 import { DecimalFormat, IntegerFormat, } from './core';
+import { listTimeZoneIds } from './compassSun.js';
 import { ModelPreviewComponent } from './ModelPreviewComponent';
 import { TextureChoiceComponent } from './TextureChoiceComponent';
 import { ModelMaterialsComponent } from './ModelMaterialsComponent';
+import { PhotoPanel } from './photo/PhotoPanel.js';
 import { ZIPTools } from './URLContent';
 import { ModelManager } from './ModelManager';
 
@@ -4597,6 +4599,23 @@ export class JSViewFactory {
           }
         };
         updatePreview();
+
+        let timeZoneSelect = this.getElement("time-zone-select");
+        let timeZoneIds = listTimeZoneIds(controller.getTimeZone());
+        for (let i = 0; i < timeZoneIds.length; i++) {
+          let option = document.createElement("option");
+          option.value = timeZoneIds[i];
+          option.textContent = timeZoneIds[i];
+          timeZoneSelect.appendChild(option);
+        }
+        timeZoneSelect.value = controller.getTimeZone();
+        timeZoneSelect.setAttribute("aria-label", this.getLocalizedLabelText("CompassPanel", "timeZoneLabel.text"));
+        this.registerPropertyChangeListener(controller, "TIME_ZONE", () => {
+          timeZoneSelect.value = controller.getTimeZone();
+        });
+        this.registerEventListener(timeZoneSelect, "change", () => {
+          controller.setTimeZone(timeZoneSelect.value);
+        });
       }
     }
 
@@ -5140,7 +5159,7 @@ export class JSViewFactory {
   }
 
   createPhotoView(home, preferences, photoController) {
-    return this.dummyDialogView;
+    return new PhotoPanel(home, preferences, photoController);
   }
 
   createPhotosView(home, preferences, photosController) {
