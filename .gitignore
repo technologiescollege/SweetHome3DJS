@@ -15,6 +15,11 @@ backup/
 
 # production
 /build
+/dist
+
+# generated analysis and local knowledge graph
+/.plugin-analysis/
+/graphify-out/
 
 # misc
 .DS_Store
