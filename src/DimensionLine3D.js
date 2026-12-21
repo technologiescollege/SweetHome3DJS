@@ -24,15 +24,10 @@ import { DimensionLine, Label, CollectionEvent } from './SweetHome3D';
 import { Object3DBranch } from './Object3DBranch';
 import { Label3D } from './Label3D';
 import {
-  BoundingBox3D,
-  Node3D,
   IndexedLineArray3D,
-  Box3D, Appearance3D, Group3D, IndexedTriangleArray3D,
-  Shape3D, BranchGroup3D, Background3D,
-  TransformGroup3D, DirectionalLight3D, AmbientLight3D,
-  Link3D,
-  SharedGroup3D,
-  GeometryInfo3D,
+  Appearance3D, Group3D,
+  Shape3D, BranchGroup3D,
+  TransformGroup3D,
 } from './scene3d';
 
 /**

@@ -42,7 +42,7 @@
 
 // Java 3D com.sun.j3d.utils.geometry.Triangulator class translated to Javascript
 
-import { vec2, vec3, mat4 } from 'gl-matrix';
+import { vec3, mat4 } from 'gl-matrix';
 
 // Requires gl-matrix-min.js
 

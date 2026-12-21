@@ -24,6 +24,8 @@ Fichiers issus de l’officiel (vues, 3D, loaders, toolkit, catalogues UI, etc.)
 | Import `.sh3f` / OBJ local | `LocalFurniture*.js` |
 | Thème Light/Dark | `ThemeManager.js` + `main.ts` |
 | Scratchomised | `src/scratchomised/*` (+ hooks 1–3 lignes dans `HomePane.js`) |
+| Générateur d’escalier | `src/staircase/*` (+ `addStaircaseGeneratorMenu` via `HomePaneFork`) |
+| Générateur de terrain | `src/terrain/*` (+ `addTerrainGeneratorMenu` via `HomePaneFork`) |
 | Bootstrap Vite | `main.ts`, `index.html`, `vite.config.ts` |
 
 ### Cœur JSweet (`SweetHome3D.ts`)
@@ -52,7 +54,7 @@ Fichiers issus de l’officiel (vues, 3D, loaders, toolkit, catalogues UI, etc.)
 | Recorders / `URLContent` IndexedDB | **souvent déjà amont** (online SH3DJS) — ne pas « extraire » | — |
 | `FurnitureCatalogListPanel.js` | micro-opti commentaire / placeholder | laisser tel quel |
 
-Modules 100 % fork (pas dans SF) : `LocalFile*`, `LocalFurniture*`, `LocalResourceCache.js`, `ThemeManager.js`, `PreferencesThemeUI.js`, `HomePaneFork.js`, `LocalAppBase.js`, `HomeRecorder/createWriteHomeWorker.js`, `scratchomised/*`, `main.ts`.
+Modules 100 % fork (pas dans SF) : `LocalFile*`, `LocalFurniture*`, `LocalResourceCache.js`, `ThemeManager.js`, `PreferencesThemeUI.js`, `HomePaneFork.js`, `LocalAppBase.js`, `HomeRecorder/createWriteHomeWorker.js`, `staircase/*`, `scratchomised/*`, `main.ts`.
 
 ## Sources officielles
 

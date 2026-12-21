@@ -116,10 +116,17 @@ export class DirectHomeRecorder extends HomeRecorder {
             } else {
               savedContentNames[content.getURL()] = (++savedContentIndex) + entry.substring(entry.indexOf('/'));
             }
-          } else if (content instanceof SimpleURLContent
-            && content.isJAREntry()
+          } else if (content.isJAREntry()
             && URLContent.fromURL(content.getJAREntryURL()) instanceof LocalURLContent) {
-            savedContentNames[content.getURL()] = (++savedContentIndex).toString();
+            const jarParent = URLContent.fromURL(content.getJAREntryURL());
+            // Keep the IndexedDB URL written by saveContents. A numeric entry
+            // would point at a file that this recorder does not embed.
+            if (jarParent.getSavedContent() != null) {
+              savedContentNames[content.getURL()] =
+                "jar:" + jarParent.getSavedContent().getURL() + "!/" + content.getJAREntryName();
+            } else if (content instanceof SimpleURLContent) {
+              savedContentNames[content.getURL()] = (++savedContentIndex).toString();
+            }
           }
         }
 

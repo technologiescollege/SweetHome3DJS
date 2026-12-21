@@ -19,6 +19,11 @@ import {
   listSerializedFurniture,
   setDecorativePower,
 } from "./furnitureSerializer.js";
+import {
+  coerceHingeOpen,
+  DEFAULT_OPEN_ANGLE_RAD,
+  setHingeOpeningAngle,
+} from "./hingedOpening.js";
 import { statusText as scratchomisedStatusText } from "./i18n.js";
 
 const DEFAULT_URL = "ws://127.0.0.1:55125";
@@ -962,6 +967,13 @@ export class ScratchomisedHost {
       }
       const tint = lampTint(p);
       paintPiece(tint.color, tint.shininess);
+      return;
+    }
+
+    /* Door / hinged furniture: rotate sweethome3d_hinge_1 (leaf), not setAngle. */
+    if (propertyName === "hingeOpen" || propertyName === "doorOpen") {
+      const open = coerceHingeOpen(valueStr);
+      setHingeOpeningAngle(piece, open ? DEFAULT_OPEN_ANGLE_RAD : 0, 1);
       return;
     }
 

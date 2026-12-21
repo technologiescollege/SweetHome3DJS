@@ -2532,7 +2532,6 @@ export class PlanComponent {
    * @private
    */
   paintBackgroundImage(g2D, level, paintMode) {
-    let selectedLevel = this.home.getSelectedLevel();
     let backgroundImageLevel = null;
     if (level != null) {
       let levels = this.home.getLevels();

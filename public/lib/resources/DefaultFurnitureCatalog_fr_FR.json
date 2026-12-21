@@ -311,5 +311,11 @@
   "name#38": "Tabouret",
   "name#37": "Escalier droit",
   "name#39": "Meuble TV",
-  "modelPresetTransformationsName_2#87": "Debout bras croisés"
+  "modelPresetTransformationsName_2#87": "Debout bras croisés",
+
+  "name#101": "Porte à charnière (programmable)",
+  "category#101": "Portes et fenêtres",
+  "tags#101": "Défaut, Ajustable, Programmable, Charnière",
+  "modelPresetTransformationsName_1#101": "Fermée",
+  "modelPresetTransformationsName_2#101": "Ouverte -90°"
 }

@@ -806,12 +806,10 @@ label {
   display: none;
 }
 
-/* Desktop / electroBlockly embed: keep popup sized to content, not full viewport. */
+/* Desktop / electroBlockly embed: keep popup sized to content, not full viewport.
+ * Do not force top/left:auto — toolkit.js positions from the pointer (fixed). */
 html:not([data-sh3d-touch="1"]) .popup-menu {
-  position: absolute !important;
-  top: auto !important;
-  bottom: auto !important;
-  left: auto !important;
+  position: fixed !important;
   max-height: min(80vh, 560px);
   overflow-y: auto;
 }

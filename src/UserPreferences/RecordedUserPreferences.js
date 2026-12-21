@@ -97,6 +97,8 @@ export class RecordedUserPreferences extends UserPreferences {
     this.properties = {};
     this.setFurnitureCatalog(new FurnitureCatalog());
     this.setTexturesCatalog(new TexturesCatalog());
+    // Eager default catalogs so texture/furniture choosers work before IndexedDB replies.
+    this.updateDefaultCatalogs();
     if (this.readPreferencesUrl) {
       this.updatePreferencesFromProperties(this.properties, userLanguage, false);
       this.readPreferences(this.properties, userLanguage);

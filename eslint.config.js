@@ -45,15 +45,24 @@ export default defineConfig([
       "no-redeclare": "off",
 
       "no-undef": "warn",
+      // Unused *args* are mostly Java-port method signatures (dialog, home, preferences…).
+      // Flagging them would force `_` renames and fight SourceForge sync. Keep unused *vars*.
       "no-unused-vars": [
         "warn",
         {
-          argsIgnorePattern: "^_|^(ev|ex|error|err|e)$",
+          args: "none",
           varsIgnorePattern: "^_|^(ev|ex|error|err|e)$",
           caughtErrorsIgnorePattern: "^_|^(ev|ex|error|err|e)$",
           ignoreRestSiblings: true,
         },
       ],
+    },
+  },
+  // Pure Java→JS ports with many intentional unused locals (loop leftovers, stubs).
+  {
+    files: ["src/Triangulator.js"],
+    rules: {
+      "no-unused-vars": "off",
     },
   },
 ]);

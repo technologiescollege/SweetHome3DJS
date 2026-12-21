@@ -5991,7 +5991,7 @@ export class Baseboard {
      * @param {HomeTexture} texture
      * @return {Baseboard}
      */
-    public static getInstance(thickness: number, height: number | null, color: number | null, texture: HomeTexture): Baseboard {
+    public static getInstance(thickness: number, height: number | null, color: number | null, texture: HomeTexture | null): Baseboard {
         const baseboard: Baseboard = new Baseboard(thickness, height, color, texture, false);
         for (let i: number = /* size */(<number>Baseboard.baseboardsCache_$LI$().length) - 1; i >= 0; i--) {
             {
@@ -17819,17 +17819,17 @@ export class Wall extends HomeObject implements Selectable, Elevatable {
 
     /*private*/ heightAtEnd!: number | null;
 
-    /*private*/ leftSideColor!: number | null;
+    /*private*/ leftSideColor: number | null = null;
 
-    /*private*/ leftSideTexture!: HomeTexture | null;
+    /*private*/ leftSideTexture: HomeTexture | null = null;
 
     /*private*/ leftSideShininess!: number | null;
 
     /*private*/ leftSideBaseboard!: Baseboard | null;
 
-    /*private*/ rightSideColor!: number | null;
+    /*private*/ rightSideColor: number | null = null;
 
-    /*private*/ rightSideTexture!: HomeTexture | null;
+    /*private*/ rightSideTexture: HomeTexture | null = null;
 
     /*private*/ rightSideShininess!: number | null;
 
@@ -17839,7 +17839,7 @@ export class Wall extends HomeObject implements Selectable, Elevatable {
 
     /*private*/ pattern!: TextureImage | null;
 
-    /*private*/ topColor!: number | null;
+    /*private*/ topColor: number | null = null;
 
     /*private*/ level!: Level | null;
 
@@ -18440,7 +18440,7 @@ export class Wall extends HomeObject implements Selectable, Elevatable {
      * @return {number}
      */
     public getLeftSideColor(): number | null {
-        return this.leftSideColor;
+        return this.leftSideColor ?? null;
     }
 
     /**
@@ -18462,7 +18462,7 @@ export class Wall extends HomeObject implements Selectable, Elevatable {
      * @return {number}
      */
     public getRightSideColor(): number | null {
-        return this.rightSideColor;
+        return this.rightSideColor ?? null;
     }
 
     /**
@@ -32716,7 +32716,11 @@ export class RoomController implements Controller {
      * @private
      */
     getWallSideArea(wallPoints: number[][], wallSide: number): java.awt.geom.Area {
-        const thickness: number = 2.0;
+        // Official Java uses a 2 cm probe; under JS Area/path flattening a room edge can sit
+        // a few cm inside one wall face, so 3/4 sides match and one misses. Probe half the wall
+        // thickness (still ≥ 2) so inset contours still intersect the inner face strip.
+        const wallThickness: number = java.awt.geom.Point2D.distance(wallPoints[0][0], wallPoints[0][1], wallPoints[wallPoints.length - 1][0], wallPoints[wallPoints.length - 1][1]);
+        const thickness: number = Math.max(2.0, wallThickness / 2);
         if (wallPoints.length === 4) {
             if (wallSide === RoomController.WallSide.LEFT_SIDE) {
                 return new java.awt.geom.Area(this.getPath(new Wall(wallPoints[0][0], wallPoints[0][1], wallPoints[1][0], wallPoints[1][1], thickness, 0).getPoints$(), true));
@@ -32782,7 +32786,8 @@ export class RoomController implements Controller {
     getSurface(area: java.awt.geom.Area): number {
         let surface: number = 0;
         const currentPathPoints: Array<number[]> = <any>([]);
-        for (const it: java.awt.geom.PathIterator = area.getPathIterator(null); !it.isDone();) {
+        // Flatten curves: Area boolean ops may emit CUBICTO; LINETO-only parsing would under-count.
+        for (const it: java.awt.geom.PathIterator = area.getPathIterator(null, 0.5); !it.isDone();) {
             {
                 const roomPoint: number[] = [0, 0];
                 switch ((it.currentSegment(roomPoint))) {
@@ -33560,7 +33565,8 @@ export class RoomController implements Controller {
                                     break;
                             }
                         }
-                        baseboard = Baseboard.getInstance(wallSidesBaseboardThickness != null ? wallSidesBaseboardThickness : (baseboardThickness ?? 0), wallSidesBaseboardHeight != null ? wallSidesBaseboardHeight : (baseboardHeight ?? 0), baseboardColor, assertNonNull(baseboardTexture, "baseboardTexture"));
+                        // Texture may stay null (DEFAULT/COLORED/TEXTURED with no selection) — same as Java.
+                        baseboard = Baseboard.getInstance(wallSidesBaseboardThickness != null ? wallSidesBaseboardThickness : (baseboardThickness ?? 0), wallSidesBaseboardHeight != null ? wallSidesBaseboardHeight : (baseboardHeight ?? 0), baseboardColor, baseboardTexture);
                         if (wallSide.getSide() === RoomController.WallSide.LEFT_SIDE) {
                             wall.setLeftSideBaseboard(baseboard);
                         } else {
@@ -36510,10 +36516,10 @@ export class HomeFurnitureController implements Controller {
                     }
                 };
             }
-            HomeFurnitureController.doModifyFurniture(assertAllNonNull(modifiedFurniture, "modifiedFurniture"), name, nameVisible, (description ?? ""), additionalProperties, price, removePrice, assertNonNull(valueAddedTaxPercentage, "valueAddedTaxPercentage"), removeValueAddedTaxPercentage, currency, x, y, elevation, angle, roll, pitch, horizontalAxis, basePlanItem, width, depth, height, proportional, modelTransformations, this.wallThickness, this.wallDistance, this.wallWidth, this.wallLeft, this.wallHeight, this.wallTop, this.sashes, paint, (color ?? 0), texture, modelMaterials, defaultShininess, (shininess ?? 0), (visible ?? false), (modelMirrored ?? false), (lightPower ?? 0));
+            HomeFurnitureController.doModifyFurniture(assertAllNonNull(modifiedFurniture, "modifiedFurniture"), name, nameVisible, (description ?? ""), additionalProperties, price, removePrice, valueAddedTaxPercentage, removeValueAddedTaxPercentage, currency, x, y, elevation, angle, roll, pitch, horizontalAxis, basePlanItem, width, depth, height, proportional, modelTransformations, this.wallThickness, this.wallDistance, this.wallWidth, this.wallLeft, this.wallHeight, this.wallTop, this.sashes, paint, (color ?? 0), texture, modelMaterials, defaultShininess, (shininess ?? 0), (visible ?? false), (modelMirrored ?? false), lightPower);
             if (this.undoSupport != null) {
                 const newSelection: Array<Selectable> = this.home.getSelectedItems();
-                this.undoSupport.postEdit(new HomeFurnitureController.FurnitureModificationUndoableEdit(this.home, this.preferences, /* toArray */oldSelection.slice(0), /* toArray */newSelection.slice(0), assertAllNonNull(modifiedFurniture, "modifiedFurniture"), (name ?? ""), (nameVisible ?? false), (description ?? ""), additionalProperties, assertNonNull(price, "price"), removePrice, assertNonNull(valueAddedTaxPercentage, "valueAddedTaxPercentage"), removeValueAddedTaxPercentage, currency, (x ?? 0), (y ?? 0), (elevation ?? 0), (angle ?? 0), (roll ?? 0), pitch, horizontalAxis, basePlanItem, width, depth, height, proportional, modelTransformations, this.wallThickness, this.wallDistance, this.wallWidth, this.wallLeft, this.wallHeight, this.wallTop, this.sashes, paint, color, texture, modelMaterials, defaultShininess, shininess, visible, modelMirrored, lightPower));
+                this.undoSupport.postEdit(new HomeFurnitureController.FurnitureModificationUndoableEdit(this.home, this.preferences, /* toArray */oldSelection.slice(0), /* toArray */newSelection.slice(0), assertAllNonNull(modifiedFurniture, "modifiedFurniture"), (name ?? ""), (nameVisible ?? false), (description ?? ""), additionalProperties, price, removePrice, valueAddedTaxPercentage, removeValueAddedTaxPercentage, currency, (x ?? 0), (y ?? 0), (elevation ?? 0), (angle ?? 0), (roll ?? 0), pitch, horizontalAxis, basePlanItem, width, depth, height, proportional, modelTransformations, this.wallThickness, this.wallDistance, this.wallWidth, this.wallLeft, this.wallHeight, this.wallTop, this.sashes, paint, color, texture, modelMaterials, defaultShininess, shininess, visible, modelMirrored, lightPower));
             }
             if (name != null) {
                 this.preferences.addAutoCompletionString("HomePieceOfFurnitureName", name);
@@ -42494,7 +42500,7 @@ export class WallController implements Controller {
             const yEnd: number | null = this.getYEnd();
             const leftSidePaint: WallController.WallPaint | null = this.getLeftSidePaint();
             const leftSideColor: number | null = leftSidePaint === WallController.WallPaint.COLORED ? this.getLeftSideColor() : null;
-            const leftSideTexture: HomeTexture | null = leftSidePaint === WallController.WallPaint.TEXTURED ? assertNonNull(assertNonNull(this.getLeftSideTextureController(), "leftTex").getTexture(), "this.getLeftSideTextureController().getT") : null;
+            const leftSideTexture: HomeTexture | null = leftSidePaint === WallController.WallPaint.TEXTURED ? this.getLeftSideTextureController().getTexture() : null;
             const leftSideShininess: number | null = this.getLeftSideShininess();
             const leftSideBaseboardVisible: boolean | null = this.getLeftSideBaseboardController().getVisible();
             const leftSideBaseboardThickness: number | null = this.getLeftSideBaseboardController().getThickness();
@@ -42551,9 +42557,10 @@ export class WallController implements Controller {
                     modifiedWalls[i] = new WallController.ModifiedWall(/* get */selectedWalls[i]);
                 };
             }
-            WallController.doModifyWalls(assertAllNonNull(modifiedWalls, "modifiedWalls"), this.preferences.getNewWallBaseboardThickness(), this.preferences.getNewWallBaseboardHeight(), (xStart ?? 0), (yStart ?? 0), (xEnd ?? 0), (yEnd ?? 0), leftSidePaint, leftSideColor, leftSideTexture, leftSideShininess, (leftSideBaseboardVisible ?? false), (leftSideBaseboardThickness ?? 0), (leftSideBaseboardHeight ?? 0), leftSideBaseboardPaint, leftSideBaseboardColor, leftSideBaseboardTexture, rightSidePaint, (rightSideColor ?? 0), assertNonNull(rightSideTexture, "rightSideTexture"), rightSideShininess, rightSideBaseboardVisible, rightSideBaseboardThickness, rightSideBaseboardHeight, rightSideBaseboardPaint, rightSideBaseboardColor, rightSideBaseboardTexture, pattern, modifiedTopColor, topColor, height, heightAtEnd, thickness, arcExtent);
+            // Paints/textures stay nullable when unmodified or TEXTURED without a chosen image.
+            WallController.doModifyWalls(assertAllNonNull(modifiedWalls, "modifiedWalls"), this.preferences.getNewWallBaseboardThickness(), this.preferences.getNewWallBaseboardHeight(), (xStart ?? 0), (yStart ?? 0), (xEnd ?? 0), (yEnd ?? 0), leftSidePaint, leftSideColor, leftSideTexture, leftSideShininess, (leftSideBaseboardVisible ?? false), (leftSideBaseboardThickness ?? 0), (leftSideBaseboardHeight ?? 0), leftSideBaseboardPaint, leftSideBaseboardColor, leftSideBaseboardTexture, rightSidePaint, (rightSideColor ?? 0), rightSideTexture, rightSideShininess, rightSideBaseboardVisible, rightSideBaseboardThickness, rightSideBaseboardHeight, rightSideBaseboardPaint, rightSideBaseboardColor, rightSideBaseboardTexture, pattern, modifiedTopColor, topColor, height, heightAtEnd, thickness, arcExtent);
             if (this.undoSupport != null) {
-                const undoableEdit: javax.swing.undo.UndoableEdit = new WallController.WallsModificationUndoableEdit(this.home, this.preferences, /* toArray */oldSelection.slice(0), assertAllNonNull(modifiedWalls, "modifiedWalls"), this.preferences.getNewWallBaseboardThickness(), this.preferences.getNewWallBaseboardHeight(), (xStart ?? 0), (yStart ?? 0), (xEnd ?? 0), (yEnd ?? 0), assertNonNull(leftSidePaint, "leftSidePaint"), (leftSideColor ?? 0), assertNonNull(leftSideTexture, "leftSideTexture"), (leftSideShininess ?? 0), (leftSideBaseboardVisible ?? false), (leftSideBaseboardThickness ?? 0), leftSideBaseboardHeight, leftSideBaseboardPaint, leftSideBaseboardColor, leftSideBaseboardTexture, rightSidePaint, rightSideColor, rightSideTexture, rightSideShininess, rightSideBaseboardVisible, rightSideBaseboardThickness, rightSideBaseboardHeight, rightSideBaseboardPaint, rightSideBaseboardColor, rightSideBaseboardTexture, pattern, modifiedTopColor, topColor, height, heightAtEnd, thickness, arcExtent);
+                const undoableEdit: javax.swing.undo.UndoableEdit = new WallController.WallsModificationUndoableEdit(this.home, this.preferences, /* toArray */oldSelection.slice(0), assertAllNonNull(modifiedWalls, "modifiedWalls"), this.preferences.getNewWallBaseboardThickness(), this.preferences.getNewWallBaseboardHeight(), (xStart ?? 0), (yStart ?? 0), (xEnd ?? 0), (yEnd ?? 0), leftSidePaint, (leftSideColor ?? 0), leftSideTexture, (leftSideShininess ?? 0), (leftSideBaseboardVisible ?? false), (leftSideBaseboardThickness ?? 0), leftSideBaseboardHeight, leftSideBaseboardPaint, leftSideBaseboardColor, leftSideBaseboardTexture, rightSidePaint, rightSideColor, rightSideTexture, rightSideShininess, rightSideBaseboardVisible, rightSideBaseboardThickness, rightSideBaseboardHeight, rightSideBaseboardPaint, rightSideBaseboardColor, rightSideBaseboardTexture, pattern, modifiedTopColor, topColor, height, heightAtEnd, thickness, arcExtent);
                 this.undoSupport.postEdit(undoableEdit);
             }
         }
@@ -42655,7 +42662,7 @@ export class WallController implements Controller {
                                     break;
                             }
                         }
-                        wall.setLeftSideBaseboard(Baseboard.getInstance(leftSideBaseboardThickness != null ? leftSideBaseboardThickness : baseboardThickness, leftSideBaseboardHeight != null ? leftSideBaseboardHeight : baseboardHeight, baseboardColor, assertNonNull(baseboardTexture, "baseboardTexture")));
+                        wall.setLeftSideBaseboard(Baseboard.getInstance(leftSideBaseboardThickness != null ? leftSideBaseboardThickness : baseboardThickness, leftSideBaseboardHeight != null ? leftSideBaseboardHeight : baseboardHeight, baseboardColor, baseboardTexture));
                     }
                 }
                 if (rightSidePaint != null) {
@@ -42710,7 +42717,7 @@ export class WallController implements Controller {
                                     break;
                             }
                         }
-                        wall.setRightSideBaseboard(Baseboard.getInstance(rightSideBaseboardThickness != null ? rightSideBaseboardThickness : baseboardThickness, rightSideBaseboardHeight != null ? rightSideBaseboardHeight : baseboardHeight, baseboardColor, assertNonNull(baseboardTexture, "baseboardTexture")));
+                        wall.setRightSideBaseboard(Baseboard.getInstance(rightSideBaseboardThickness != null ? rightSideBaseboardThickness : baseboardThickness, rightSideBaseboardHeight != null ? rightSideBaseboardHeight : baseboardHeight, baseboardColor, baseboardTexture));
                     }
                 }
                 if (pattern != null) {

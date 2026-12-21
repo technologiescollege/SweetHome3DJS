@@ -3123,7 +3123,8 @@ export class JSViewFactory {
       }
       let patternSelect = dialog.getElement("pattern-select");
       patternSelect.classList.add("wall-pattern-combo-box");
-      let patternComboBox = new JSComboBox(this.preferences, patternSelect,
+      // Use closure `preferences` — nested `function` has no JSViewFactory `this`.
+      let patternComboBox = new JSComboBox(preferences, patternSelect,
         {
           nullable: controller.getPattern() != null,
           availableValues: Object.keys(patternsTexturesByURL),
@@ -3282,7 +3283,7 @@ export class JSViewFactory {
 
       dialog.getElement("arc-extent-label").textContent = dialog.getLocalizedLabelText("WallPanel", "arcExtentLabel.text", unitName);
       let angleDecimalFormat = new DecimalFormat("0.#");
-      let arcExtentInput = new JSSpinner(this.preferences, dialog.getElement("arc-extent-input"),
+      let arcExtentInput = new JSSpinner(preferences, dialog.getElement("arc-extent-input"),
         {
           nullable: controller.getArcExtentInDegrees() == null,
           format: angleDecimalFormat,
@@ -4516,7 +4517,6 @@ export class JSViewFactory {
        * @private
        */
       initGeographicLocationPanel() {
-        let preferences = this.preferences;
         let controller = this.controller;
 
         let latitudeInput = new JSSpinner(this.preferences, this.getElement("latitude-input"),
@@ -4578,7 +4578,6 @@ export class JSViewFactory {
 
         compassPreviewCanvas.style.width = "35px";
 
-        let compassPreviewCanvasContext = compassPreviewCanvas.getContext("2d");
         let canvasGraphics = new Graphics2D(compassPreviewCanvas);
 
         var updatePreview = () => {
@@ -4607,8 +4606,6 @@ export class JSViewFactory {
   createObserverCameraView(preferences, controller) {
     class ObserverCameraDialog extends JSDialog {
       constructor() {
-        this.controller = controller;
-
         super(
           preferences,
           "@{ObserverCameraPanel.observerCamera.title}",
@@ -4619,6 +4616,8 @@ export class JSViewFactory {
             }
           }
         );
+
+        this.controller = controller;
 
         this.initLocationPanel();
         this.initAnglesPanel();
@@ -4765,8 +4764,6 @@ export class JSViewFactory {
   createHome3DAttributesView(preferences, controller) {
     class Home3DAttributesDialog extends JSDialog {
       constructor() {
-        this.controller = controller;
-
         super(
           preferences,
           "@{Home3DAttributesPanel.home3DAttributes.title}",
@@ -4785,6 +4782,7 @@ export class JSViewFactory {
           }
         );
 
+        this.controller = controller;
 
         this.initGroundPanel();
         this.initSkyPanel();

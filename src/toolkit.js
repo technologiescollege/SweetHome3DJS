@@ -811,11 +811,18 @@ export class JSPopupMenu extends JSComponent {
       anchorY = window.innerHeight - menuElement.clientHeight - 10;
     }
 
-    this.getHTMLElement().style.visibility = "visible";
-    this.getHTMLElement().style.left = anchorX + "px";
-    this.getHTMLElement().style.top = anchorY + "px";
+    // sweethome3djs.css forces top/left:auto !important on non-touch; beat it with
+    // important + fixed so the menu overlays the pointer instead of landing in flow.
+    const root = this.getHTMLElement();
+    root.style.visibility = "visible";
+    root.style.setProperty("position", "fixed", "important");
+    root.style.setProperty("left", anchorX + "px", "important");
+    root.style.setProperty("top", anchorY + "px", "important");
+    root.style.setProperty("bottom", "auto", "important");
+    root.style.setProperty("right", "auto", "important");
+    root.style.setProperty("max-height", "min(80vh, 560px)", "important");
     // Request focus to receive esc key press
-    this.getHTMLElement().focus();
+    root.focus();
 
     JSPopupMenu.current = this;
   }
@@ -2324,7 +2331,6 @@ export class JSTreeTable extends JSComponent {
             }
             const rows = treeTable.bodyElement.children;
             for (let i = 0; i < rows.length; i++) {
-              const row = rows[i];
               const rowCollapsed = rows[i]._model.isInCollapsedGroup();
               if (expanded && rows[i]._model.hidden !== rowCollapsed) {
                 rows[i].classList.add("selected");

@@ -26,11 +26,10 @@ import { SAXException } from '@flyskypie/xml-sax-parser/exceptions/index.js';
 import { ModelLoader } from './ModelLoader';
 import {
   BoundingBox3D,
-  Node3D,
   IndexedLineArray3D,
-  Box3D, Appearance3D, Group3D, IndexedTriangleArray3D,
-  Shape3D, BranchGroup3D, Background3D,
-  TransformGroup3D, DirectionalLight3D, AmbientLight3D,
+  Appearance3D, Group3D,
+  Shape3D,
+  TransformGroup3D,
   Link3D,
   SharedGroup3D,
   GeometryInfo3D,

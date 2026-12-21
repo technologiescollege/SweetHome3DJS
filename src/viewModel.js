@@ -218,7 +218,7 @@ function hideModel3DOverlay() {
  * @param linkRegex
  * @ignore
  */
-function bindAnchorsToModel3DViewer(linkRegex) {
+export function bindAnchorsToModel3DViewer(linkRegex) {
   const anchors = document.getElementsByTagName("a");
   for (let i = 0; i < anchors.length; i++) {
     const anchor = anchors[i];

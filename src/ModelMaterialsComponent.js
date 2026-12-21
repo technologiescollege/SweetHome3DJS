@@ -87,8 +87,6 @@ export class ModelMaterialsComponent extends JSComponent {
  */
 export class JSModelMaterialsSelectorDialog extends JSDialog {
   constructor(preferences, controller) {
-    this.controller = controller;
-
     let html =
       '<div data-name="preview-panel">' +
       '  <span>@{ModelMaterialsComponent.previewLabel.text}</span><br/>' +
@@ -130,6 +128,7 @@ export class JSModelMaterialsSelectorDialog extends JSDialog {
       }
     });
 
+    this.controller = controller;
     this.getHTMLElement().classList.add("model-materials-chooser-dialog");
 
     this.initMaterialsList();
@@ -417,7 +416,6 @@ export class JSModelMaterialsSelectorDialog extends JSDialog {
         },
         repaint: function () {
           let defaultMaterials = materialsList.defaultMaterials;
-          let materials = materialsList.materials;
           let selectedIndices = materialsList.getSelectedIndices();
 
           materialsList.element.innerHTML = "";

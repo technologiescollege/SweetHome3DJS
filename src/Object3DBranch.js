@@ -80,7 +80,9 @@ export class Object3DBranch extends BranchGroup3D {
    * @ignore
    */
   updateAppearanceMaterial(appearance, diffuseColor, ambientColor, shininess) {
-    if (diffuseColor !== null) {
+    // Use `!= null` so undefined (JSweet fields never assigned) matches Java null → default white.
+    // `undefined !== null` is true and `(undefined >>> 16)` is 0 → solid black walls/floors.
+    if (diffuseColor != null) {
       appearance.setAmbientColor(vec3.fromValues(((ambientColor >>> 16) & 0xFF) / 255.,
         ((ambientColor >>> 8) & 0xFF) / 255.,
         (ambientColor & 0xFF) / 255.));

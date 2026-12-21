@@ -4,7 +4,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import JSZip from "../src/JSZipShim.js";
 import {
   ensureSh3xFileName,
@@ -203,6 +203,77 @@ assert(
   furnitureImport.includes("MAX_RENDERED_ICONS"),
   "plafond de vignettes WebGL à l'import OBJ"
 );
+
+assert(existsSync(join(root, "src", "staircase", "StaircaseMesh.js")), "StaircaseMesh.js présent");
+assert(existsSync(join(root, "src", "staircase", "StaircaseDialog.js")), "StaircaseDialog.js présent");
+assert(
+  readFileSync(join(root, "src", "HomePaneFork.js"), "utf8").includes("addStaircaseGeneratorMenu"),
+  "HomePaneFork branche le générateur d'escalier"
+);
+assert(
+  readFileSync(join(root, "public", "lib", "resources", "localization_fr.json"), "utf8").includes(
+    "GENERATE_STAIRCASE.Name"
+  ),
+  "i18n FR : GENERATE_STAIRCASE"
+);
+{
+  const { generateStaircaseMesh, STAIRCASE_TYPES } = await import(
+    pathToFileURL(join(root, "src", "staircase", "StaircaseMesh.js")).href
+  );
+  const mesh = generateStaircaseMesh({
+    type: STAIRCASE_TYPES.STRAIGHT,
+    stairCount: 8,
+    stairWidth: 85,
+    stairDepth: 30,
+    stairHeight: 17,
+  });
+  assert(mesh.objText.includes("usemtl Tread"), "mesh escalier : marches OBJ");
+  assert(mesh.mtlText && mesh.mtlText.includes("newmtl"), "mesh escalier : MTL");
+  assert(mesh.bounds.height > 0 && mesh.bounds.width > 0, "mesh escalier : bounds");
+  assert(
+    generateStaircaseMesh({ type: STAIRCASE_TYPES.ROUND_SPIRAL, stairCount: 10 }).objText.length > 100,
+    "mesh escalier : spirale ronde (défauts cm)"
+  );
+}
+
+assert(existsSync(join(root, "src", "terrain", "TerrainMesh.js")), "TerrainMesh.js présent");
+assert(existsSync(join(root, "src", "terrain", "TerrainDialog.js")), "TerrainDialog.js présent");
+assert(
+  readFileSync(join(root, "src", "HomePaneFork.js"), "utf8").includes("addTerrainGeneratorMenu"),
+  "HomePaneFork branche le générateur de terrain"
+);
+assert(
+  readFileSync(join(root, "public", "lib", "resources", "localization_fr.json"), "utf8").includes(
+    "GENERATE_TERRAIN.Name"
+  ),
+  "i18n FR : GENERATE_TERRAIN"
+);
+{
+  const { generateTerrainMesh, TERRAIN_PATTERNS } = await import(
+    pathToFileURL(join(root, "src", "terrain", "TerrainMesh.js")).href
+  );
+  const room = [
+    [0, 0],
+    [400, 0],
+    [400, 300],
+    [0, 300],
+  ];
+  const mesh = generateTerrainMesh({
+    rooms: [room],
+    pattern: TERRAIN_PATTERNS.HILL,
+    gridSize: 50,
+    peakElevation: 80,
+    influenceRadius: 150,
+  });
+  assert(mesh.objText.includes("usemtl Terrain"), "mesh terrain : OBJ");
+  assert(mesh.mtlText && mesh.mtlText.includes("newmtl Terrain"), "mesh terrain : MTL");
+  assert(mesh.bounds.height > 0 && mesh.bounds.width > 0, "mesh terrain : bounds");
+  assert(
+    generateTerrainMesh({ rooms: [room], pattern: TERRAIN_PATTERNS.PLATEAU, peakElevation: 40 })
+      .objText.length > 100,
+    "mesh terrain : plateau"
+  );
+}
 
 assert(existsSync(join(root, "src", "scratchomised", "ScratchomisedHost.js")), "ScratchomisedHost.js présent");
 assert(existsSync(join(root, "src", "scratchomised", "ScratchomisedPlugin.js")), "ScratchomisedPlugin.js (API eBlockly) présent");

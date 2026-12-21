@@ -7,6 +7,7 @@ import { pruneIndexedDBResourceCache } from "./LocalResourceCache.js";
 import { localizeDialogTemplates } from "./localizeDialogTemplates.js";
 import { isHomeArchiveFileName } from "./LocalFileHelpers.js";
 import { JSDialog } from "./toolkit.js";
+import { setRecoverySaver } from "./RecoverySave.js";
 import {
     initThemeFromStorage,
     watchSystemTheme,
@@ -14,15 +15,14 @@ import {
 } from "./ThemeManager.js";
 import { CoreTools } from "./CoreTools.js";
 import { Locale } from "./core.js";
+import { getAppBasePath } from "./LocalAppBase.js";
 import './style.css';
 
 // Appliquer le thème immédiatement (localStorage) pour éviter un flash.
 initThemeFromStorage();
 
-var urlBase = window.location.href.substring(
-    0,
-    window.location.href.lastIndexOf("/") + 1
-);
+// Stable app root (works with /plugins/sweethome3djs and trailing-slash-less mounts).
+var urlBase = new URL(getAppBasePath(), window.location.origin).toString();
 
 // Prefetch i18n / catalogues en async pour éviter les XHR sync (warning Firefox).
 await CoreTools.preloadResourceBundleBases(
@@ -88,6 +88,11 @@ var application = new SweetHome3DJSApplication({
     compressionLevel: 5,
     autoRecovery: true,
     defaultHomeName: "Maison",
+});
+setRecoverySaver(() => {
+    if (application.autoRecoveryManager) {
+        application.autoRecoveryManager.saveRecoveredHomes();
+    }
 });
 
 function runResourceCachePrune(options?: { maxEntries?: number; maxBytes?: number }) {

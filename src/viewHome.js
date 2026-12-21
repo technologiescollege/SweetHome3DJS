@@ -57,7 +57,7 @@ import { ZIPTools } from './URLContent';
  *                the {@link HomeComponent3D} instance that displays it, the {@link HomeController3D} instance that manages 
  *                camera changes and the {@link UserPreferences} in use.             
  */
-function viewHome(canvasId, homeUrl, onerror, onprogression, params) {
+export function viewHome(canvasId, homeUrl, onerror, onprogression, params) {
   return new HomePreviewComponent(canvasId, homeUrl, onerror, onprogression, params);
 }
 
@@ -87,7 +87,7 @@ function viewHome(canvasId, homeUrl, onerror, onprogression, params) {
  *                      If not provided, there will be no controls, no animation and canvas size ratio will be 4/3 
  *                      with no navigation panel. 
  */
-function viewHomeInOverlay(homeUrl, params) {
+export function viewHomeInOverlay(homeUrl, params) {
   let widthByHeightRatio = 4 / 3;
   if (params && params.widthByHeightRatio) {
     widthByHeightRatio = params.widthByHeightRatio;

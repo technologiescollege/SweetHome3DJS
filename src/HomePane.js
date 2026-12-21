@@ -421,8 +421,8 @@ export class HomePane {
       this.createAction(ActionType.DECREASE_TEXT_SIZE, preferences, planController, "decreaseTextSize");
       // Use special toggle models for bold and italic check box menu items and tool bar buttons
       // that are selected texts in home selected items are all bold or italic
-      let toggleBoldAction = this.createBoldStyleAction(ActionType.TOGGLE_BOLD_STYLE, home, preferences, planController, "toggleBoldStyle");
-      let toggleItalicAction = this.createItalicStyleToggleModel(ActionType.TOGGLE_ITALIC_STYLE, home, preferences, planController, "toggleItalicStyle");
+      this.createBoldStyleAction(ActionType.TOGGLE_BOLD_STYLE, home, preferences, planController, "toggleBoldStyle");
+      this.createItalicStyleToggleModel(ActionType.TOGGLE_ITALIC_STYLE, home, preferences, planController, "toggleItalicStyle");
       this.createAction(ActionType.IMPORT_BACKGROUND_IMAGE, preferences, controller, "importBackgroundImage");
       this.createAction(ActionType.MODIFY_BACKGROUND_IMAGE, preferences, controller, "modifyBackgroundImage");
       this.createAction(ActionType.HIDE_BACKGROUND_IMAGE, preferences, controller, "hideBackgroundImage");
@@ -482,7 +482,6 @@ export class HomePane {
     showApplicationMenuAction.actionPerformed = ev => {
       ev.stopPropagation();
       ev.preventDefault();
-      let planElement = controller.getPlanController().getView().getHTMLElement();
       let contextMenuEvent = document.createEvent("Event");
       contextMenuEvent.initEvent("contextmenu", true, true);
       contextMenuEvent.clientX = homePane.showApplicationMenuButton.clientX + homePane.showApplicationMenuButton.clientWidth / 2;
@@ -1067,10 +1066,6 @@ export class HomePane {
 
     this.addActionToToolBar(HomeView.ActionType.ADD_HOME_FURNITURE, toolBar, "toolbar-optional");
     this.addActionToToolBar(HomeView.ActionType.IMPORT_FURNITURE_LIBRARY, toolBar);
-    const scratchomisedButton = this.createScratchomisedToggleButton();
-    if (scratchomisedButton != null) {
-      this.addButtonToToolBar(toolBar, scratchomisedButton);
-    }
     this.addSeparator(toolBar);
 
     this.addToggleActionToToolBar(HomeView.ActionType.SELECT, toolBar);
@@ -1081,6 +1076,12 @@ export class HomePane {
     this.addToggleActionToToolBar(HomeView.ActionType.CREATE_DIMENSION_LINES, toolBar);
     this.addToggleActionToToolBar(HomeView.ActionType.CREATE_LABELS, toolBar);
     this.addSeparator(toolBar);
+
+    // Fork tools stay in their own block, apart from the traditional drawing tools.
+    if (typeof this.addForkToolsToToolBar === "function") {
+      this.addForkToolsToToolBar(toolBar);
+      this.addSeparator(toolBar);
+    }
 
     let enableDisableMagnetismButton = this.createEnableDisableMagnetismButton(preferences);
     if (enableDisableMagnetismButton !== null) {
@@ -1125,8 +1126,10 @@ export class HomePane {
     let homePane = this;
     let controller = this.controller;
 
-    if (this.showApplicationMenuButton == null
-      || !window.matchMedia("(hover: none), (pointer: coarse)").matches) {
+    // Always register component context menus. Windows hybrid / touch laptops often
+    // match `(pointer: coarse)` even with a mouse — the old exclusive branch then
+    // skipped catalog/plan right-clicks entirely (only the app-menu button worked).
+    {
       // Catalog view popup menu
       let furnitureCatalogView = this.controller.getFurnitureCatalogController().getView();
       if (furnitureCatalogView != null) {
@@ -1136,6 +1139,12 @@ export class HomePane {
             homePane.addActionToMenu(ActionType.ADD_FURNITURE_TO_GROUP, builder);
             builder.addSeparator();
             homePane.addActionToMenu(ActionType.IMPORT_FURNITURE_LIBRARY, builder);
+            if (typeof homePane.addStaircaseGeneratorMenu === "function") {
+              homePane.addStaircaseGeneratorMenu(builder);
+            }
+            if (typeof homePane.addTerrainGeneratorMenu === "function") {
+              homePane.addTerrainGeneratorMenu(builder, { noSeparator: true });
+            }
           }));
       }
 
@@ -1210,6 +1219,12 @@ export class HomePane {
             homePane.addActionToMenu(ActionType.ADD_LEVEL_AT_SAME_ELEVATION, builder);
             homePane.addActionToMenu(ActionType.MODIFY_LEVEL, builder);
             homePane.addActionToMenu(ActionType.DELETE_LEVEL, builder);
+            if (typeof homePane.addStaircaseGeneratorMenu === "function") {
+              homePane.addStaircaseGeneratorMenu(builder);
+            }
+            if (typeof homePane.addTerrainGeneratorMenu === "function") {
+              homePane.addTerrainGeneratorMenu(builder, { noSeparator: true });
+            }
           }));
       }
 
@@ -1249,8 +1264,10 @@ export class HomePane {
             homePane.addScratchomisedMenu(builder);
           }));
       }
-    } else {
-      // Menu button popup menu
+    }
+
+    // App-menu button (touch / compact toolbar) — in addition to context menus above.
+    if (this.showApplicationMenuButton != null) {
       new JSPopupMenu(preferences, this.showApplicationMenuButton,
         function (builder) {
           let toolBar = document.getElementById("home-pane-toolbar");
@@ -1288,6 +1305,12 @@ export class HomePane {
           homePane.addActionToMenu(ActionType.ADD_HOME_FURNITURE, builder);
           homePane.addActionToMenu(ActionType.ADD_FURNITURE_TO_GROUP, builder);
           homePane.addActionToMenu(ActionType.IMPORT_FURNITURE_LIBRARY, builder);
+          if (typeof homePane.addStaircaseGeneratorMenu === "function") {
+            homePane.addStaircaseGeneratorMenu(builder);
+          }
+          if (typeof homePane.addTerrainGeneratorMenu === "function") {
+            homePane.addTerrainGeneratorMenu(builder, { noSeparator: true });
+          }
           builder.addSeparator();
           homePane.addActionToMenu(ActionType.MODIFY_FURNITURE, builder);
           homePane.addActionToMenu(ActionType.GROUP_FURNITURE, builder);

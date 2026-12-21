@@ -54,7 +54,7 @@ class ParseException {
  * Adapted from java.lang.NullPointerException
  * @constructor
  */
-class NullPointerException {
+export class NullPointerException {
   constructor(message) {
     this.message = message;
   }

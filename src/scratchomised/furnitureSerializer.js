@@ -5,7 +5,7 @@
  * electroBlockly dropdowns stay compatible (id|name(description), kinds, …).
  */
 
-import { HomeLight } from "../SweetHome3D";
+import { HomeDoorOrWindow, HomeLight } from "../SweetHome3D";
 
 /**
  * Virtual power (0…1) for decorative lamps that have no HomeLight.setPower.
@@ -51,11 +51,19 @@ export function detectFurnitureKinds(piece) {
     typeof piece.getPower === "function" ||
     /lampe|lamp|light|luminaire|spot/.test(hay);
   const isSwitch = /switch|interrupteur|bouton.?poussoir/.test(hay);
+  const isDoor =
+    piece instanceof HomeDoorOrWindow ||
+    (typeof piece.isDoorOrWindow === "function" && piece.isDoorOrWindow()) ||
+    /door|porte|hinge|charni[eè]re|fen[eê]tre|window/.test(hay) ||
+    /hingedProgrammableDoor/.test(catalogId);
   if (isLight) {
     kinds.push("light");
   }
   if (isSwitch) {
     kinds.push("switch");
+  }
+  if (isDoor) {
+    kinds.push("door");
   }
   return kinds;
 }

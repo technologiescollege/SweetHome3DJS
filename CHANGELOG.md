@@ -17,10 +17,24 @@ Après la **1.1.0**, le fil conducteur est : pouvoir **ouvrir la maison dans ele
 
 ### Added
 
+- Boutons barre d’outils (après les outils de dessin) et menus contextuels : **Générer un escalier** et **Générer un terrain 3D**, avec les mêmes icônes dans la barre et les menus.
+- Générateur de terrain repris du plug-in Java 1.2.2 : aperçu, déplacement des points, rayon d’influence, points multiples, modification linéaire, réinitialisation et mémorisation des élévations sur les pièces.
 - Embarquement dans **electroBlockly** (plugin + blocs Blockly) : on relie plan 3D et programmation par blocs. Les bibliothèques de meubles officielles sont préparées côté eBlockly (scripts webpack).
 - Meilleure synchro des clics meubles / pont Scratchomised quand l’éditeur tourne dans une iframe du studio.
 - Pont eBlockly : position caméra visiteur vue 3D (`getObserverPosition` / `eb-sh3d-observer`, X/Y en cm).
 - Pont eBlockly : pièces (`getRooms` / `isObserverInRoom`) pour le reporter « observateur dans la pièce ».
+
+### Fixed
+
+- Dialogues caméra visiteur, attributs 3D et matériaux : `this.controller` est assigné **après** `super()` (sinon `ReferenceError` en classes ES).
+- Redimensionnement des séparateurs catalogue / liste / plan : les largeurs et hauteurs par défaut ne sont plus en `!important`, pour que le glisser-déposer des splitters s’applique dans les deux sens.
+- Vues 3D du terrain : faces orientées vers le haut, parois seulement sur le contour, et même triangulation dans l’aperçu du plugin et dans le meuble généré.
+- Aperçu du terrain : le glisser horizontal tourne la vue dans le sens de la souris.
+- Terrain 3D : une semelle d’1 cm place les points non élevés au-dessus du sol de la pièce, pour que la surface et sa texture restent visibles.
+- Meubles générés (terrain, escalier) : le ZIP du modèle est un `BlobURLContent`, la récupération est enregistrée tout de suite, et un terrain dont le blob a disparu est reconstruit depuis les élévations des pièces.
+- Barre d’outils : escalier, terrain et Scratchomised sont dans un bloc à part, séparé des outils traditionnels.
+- Texture du terrain : elle est réenregistrée dès la modification, pour rester après un rafraîchissement comme les textures des murs et du sol.
+- Modification d’un meuble : la validation n’échoue plus sur la TVA absente ni sur la puissance d’une lampe, ce qui bloquait l’application d’une texture au terrain.
 
 ### Changed
 

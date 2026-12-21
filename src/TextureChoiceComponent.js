@@ -92,10 +92,40 @@ export class TextureChoiceComponent extends JSComponent {
   }
 
   /**
+   * Reloads built-in textures if the catalog is still empty (IndexedDB race / failed first load).
+   * @param {UserPreferences} preferences
+   * @private
+   */
+  ensureTexturesCatalog(preferences) {
+    try {
+      const catalog = preferences && preferences.getTexturesCatalog
+        ? preferences.getTexturesCatalog()
+        : null;
+      let count = 0;
+      if (catalog && typeof catalog.getCategories === "function") {
+        const categories = catalog.getCategories() || [];
+        for (let i = 0; i < categories.length; i++) {
+          const textures = categories[i] && categories[i].getTextures
+            ? categories[i].getTextures()
+            : [];
+          count += textures.length;
+        }
+      }
+      if (count === 0 && preferences && typeof preferences.updateDefaultCatalogs === "function") {
+        preferences.updateDefaultCatalogs();
+      }
+    } catch (err) {
+      console.warn("[TextureChoice] ensureTexturesCatalog failed", err);
+    }
+  }
+
+  /**
    * @private
    */
   openTextureDialog() {
-    let dialog = new JSTextureDialog(this.getUserPreferences(), this.controller);
+    const preferences = this.getUserPreferences();
+    this.ensureTexturesCatalog(preferences);
+    let dialog = new JSTextureDialog(preferences, this.controller);
     if (this.controller.getTexture() != null) {
       dialog.setSelectedTexture(this.controller.getTexture());
     }
@@ -123,17 +153,8 @@ export class TextureChoiceComponent extends JSComponent {
  */
 class JSTextureDialog extends JSDialog {
   constructor(preferences, controller) {
-    this.controller = controller;
-    this.selectedTextureModel = {
-      texture: null,
-      xOffset: 0,
-      yOffset: 0,
-      angleInRadians: 0,
-      scale: 1
-    };
-
     /**
-     * @param {CatalogTexture} catalogTexture 
+     * @param {CatalogTexture} catalogTexture
      * @return {HTMLElement}
      */
     let createTextureListItem = catalogTexture => {
@@ -184,10 +205,11 @@ class JSTextureDialog extends JSDialog {
       '  </div>' +
       '</div>';
 
+    // ES6: must call super before touching `this`.
     super(preferences, controller.getDialogTitle(), html, {
       applier: function (dialog) {
-        // Force refresh model from inputs, even if "change" event was not raised 
-        this.updateTextureTransform();
+        // Force refresh model from inputs, even if "change" event was not raised
+        dialog.updateTextureTransform();
         let selectedTexture = dialog.getSelectedTexture();
         controller.setTexture(selectedTexture);
         if (selectedTexture != null) {
@@ -198,6 +220,15 @@ class JSTextureDialog extends JSDialog {
         preferences.getTexturesCatalog().removeTexturesListener(dialog.texturesCatalogListener);
       }
     });
+
+    this.controller = controller;
+    this.selectedTextureModel = {
+      texture: null,
+      xOffset: 0,
+      yOffset: 0,
+      angleInRadians: 0,
+      scale: 1
+    };
 
     this.getHTMLElement().classList.add("texture-chooser-dialog");
 

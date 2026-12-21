@@ -516,7 +516,6 @@ export class Wall3D extends Object3DBranch {
    * @private
    */
   static getRotatedModelFrontArea(piece) {
-    let rotatedModelFrontArea = null;
     for (let j = 0; j < Wall3D.rotatedModelsFrontAreas.length; j++) {
       if (Wall3D.rotatedModelsFrontAreas[j].model.equals(piece.getModel())
         && Object3DBranch.areModelRotationsEqual(Wall3D.rotatedModelsFrontAreas[j].modelRotation, piece.getModelRotation())
@@ -1455,8 +1454,10 @@ export class Wall3D extends Object3DBranch {
     wallSideColor,
     shininess
   ) {
+    // Coerce undefined paint (uninitialized JSweet Integer) to null → default white like Java.
+    const sideColor = wallSideColor != null ? wallSideColor : null;
     if (wallSideTexture == null) {
-      this.updateAppearanceMaterial(wallSideAppearance, wallSideColor, wallSideColor, shininess);
+      this.updateAppearanceMaterial(wallSideAppearance, sideColor, sideColor, shininess);
       wallSideAppearance.setTextureImage(null);
     } else {
       this.updateAppearanceMaterial(wallSideAppearance, Object3DBranch.DEFAULT_COLOR, Object3DBranch.DEFAULT_AMBIENT_COLOR, shininess);

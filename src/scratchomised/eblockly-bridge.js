@@ -442,9 +442,13 @@ export function installEblocklyMessageBridge() {
           message: ok
             ? data.property === "power"
               ? `power=${typeof readBack === "number" ? Math.round(readBack * 100) + "%" : readBack}`
-              : undefined
+              : data.property === "hingeOpen" || data.property === "doorOpen"
+                ? data.value
+                  ? "porte ouverte"
+                  : "porte fermée"
+                : undefined
             : plugin
-              ? "objet introuvable ou pas une lampe"
+              ? "objet introuvable ou propriété non applicable"
               : "Scratchomised host not ready",
         });
         break;

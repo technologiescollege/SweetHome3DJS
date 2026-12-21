@@ -17,7 +17,7 @@
  * along with this program; if not, write to the Free Software
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
-import { vec2, vec3, vec4, mat3, mat4 } from 'gl-matrix';
+import { vec3, vec4, mat3, mat4 } from 'gl-matrix';
 
 import {
   Appearance3D, Group3D, Link3D, Shape3D,
@@ -820,7 +820,6 @@ export class HTMLCanvas3D {
    * @private  
    */
   updateChildrenTransformation(node, geometries, parentLinks, lights, parentTransforms) {
-    const canvas3D = this;
     if (node instanceof Group3D) {
       if (node instanceof TransformGroup3D) {
         const nodeTransform = mat4.create();

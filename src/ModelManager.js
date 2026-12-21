@@ -18,7 +18,7 @@
  * Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
  */
 
-import { vec2, vec3, vec4, mat4 } from 'gl-matrix';
+import { vec3, mat4 } from 'gl-matrix';
 
 import {
   CatalogTexture,
@@ -524,7 +524,6 @@ export class ModelManager {
     } else {
       let clonedNode = node.clone();
       if (node instanceof Shape3D) {
-        let clonedAppearance;
         if (node.getAppearance()) {
           clonedNode.setAppearance(node.getAppearance().clone());
         }
