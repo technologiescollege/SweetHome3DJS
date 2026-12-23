@@ -38,6 +38,7 @@ import { ZIPTools } from './URLContent';
 import { TextureManager } from './TextureManager';
 import { ensureBaseLevel } from './roof/RoofAdd.js';
 import {
+  decorateAboutMessage,
   installHomePaneFork,
   showImportFurnitureLibraryDialogFork,
 } from './HomePaneFork.js';
@@ -2633,7 +2634,10 @@ export class HomePane {
    * Displays an about dialog.
    */
   showAboutDialog() {
-    let message = this.preferences.getLocalizedString("HomePane", "about.message", this.controller.getVersion());
+    let message = decorateAboutMessage(
+      this.preferences,
+      this.preferences.getLocalizedString("HomePane", "about.message", this.controller.getVersion())
+    );
     let template = "<table><tr><td><img src='" + ZIPTools.getScriptFolder() + this.preferences.getLocalizedString("HomePane", "about.icon") + "'></td>"
       + "<td>" + message + "</td></tr></table>";
     let aboutDialog = new JSDialog(this.preferences,

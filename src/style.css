@@ -928,10 +928,31 @@ html[data-theme="dark"] .about-dialog a {
     color: var(--sh3d-accent) !important;
 }
 
+.about-fork-notice,
+.about-fork-credits {
+    margin: 0.75rem 0 0.5rem;
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--sh3d-border);
+    border-radius: 0.5rem;
+    background-color: var(--sh3d-surface-2);
+    color: var(--sh3d-text);
+    font-size: 0.8rem;
+    line-height: 1.35;
+    text-align: left;
+}
+
+.about-fork-credits + .about-fork-credits {
+    margin-top: 0.4rem;
+}
+
 html[data-theme="light"] .about-app,
 html[data-theme="light"] .about-version,
 html[data-theme="light"] .about-support,
-html[data-theme="light"] .about-license {
+html[data-theme="light"] .about-license,
+html[data-theme="light"] .about-fork-notice,
+html[data-theme="dark"] .about-fork-notice,
+html[data-theme="light"] .about-fork-credits,
+html[data-theme="dark"] .about-fork-credits {
     color: var(--sh3d-text) !important;
 }
 
