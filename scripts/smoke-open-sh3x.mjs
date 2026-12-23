@@ -249,30 +249,32 @@ assert(
   "i18n FR : GENERATE_TERRAIN"
 );
 {
-  const { generateTerrainMesh, TERRAIN_PATTERNS } = await import(
-    pathToFileURL(join(root, "src", "terrain", "TerrainMesh.js")).href
+  const { createTerrainModel, exportModelMesh, setElevationAt } = await import(
+    pathToFileURL(join(root, "src", "terrain", "TerrainModel.js")).href
   );
-  const room = [
-    [0, 0],
-    [400, 0],
-    [400, 300],
-    [0, 300],
-  ];
-  const mesh = generateTerrainMesh({
-    rooms: [room],
-    pattern: TERRAIN_PATTERNS.HILL,
-    gridSize: 50,
-    peakElevation: 80,
-    influenceRadius: 150,
-  });
-  assert(mesh.objText.includes("usemtl Terrain"), "mesh terrain : OBJ");
-  assert(mesh.mtlText && mesh.mtlText.includes("newmtl Terrain"), "mesh terrain : MTL");
+  const room = {
+    getPoints() {
+      return [
+        [0, 0],
+        [400, 0],
+        [400, 300],
+        [0, 300],
+      ];
+    },
+    getFloorColor() {
+      return null;
+    },
+    getProperty() {
+      return null;
+    },
+  };
+  const model = createTerrainModel([room]);
+  assert(setElevationAt(model, 200, 150, 80), "mesh terrain : élévation d'un sommet");
+  const mesh = exportModelMesh(model);
+  assert(mesh.objText.includes("usemtl Terrain0"), "mesh terrain : OBJ");
+  assert(mesh.mtlText && mesh.mtlText.includes("newmtl Terrain0"), "mesh terrain : MTL");
   assert(mesh.bounds.height > 0 && mesh.bounds.width > 0, "mesh terrain : bounds");
-  assert(
-    generateTerrainMesh({ rooms: [room], pattern: TERRAIN_PATTERNS.PLATEAU, peakElevation: 40 })
-      .objText.length > 100,
-    "mesh terrain : plateau"
-  );
+  assert(mesh.objText.length > 100, "mesh terrain : géométrie");
 }
 
 assert(existsSync(join(root, "src", "scratchomised", "ScratchomisedHost.js")), "ScratchomisedHost.js présent");
@@ -287,10 +289,11 @@ assert(
   "HomePane branche Scratchomised"
 );
 assert(
-  homePane.includes("createScratchomisedToggleButton") &&
-    homePaneFork.includes("createScratchomisedToggleButton"),
+  homePaneFork.includes("createScratchomisedToggleButton") &&
+    homePaneFork.includes("addButtonToToolBar(toolBar, scratchomisedButton)"),
   "toolbar Scratchomised start/stop"
-);assert(
+);
+assert(
   readFileSync(join(root, "src", "scratchomised", "ScratchomisedHomePane.js"), "utf8").includes("installScratchomisedPlugin"),
   "plugin exposé pour electroBlockly"
 );
