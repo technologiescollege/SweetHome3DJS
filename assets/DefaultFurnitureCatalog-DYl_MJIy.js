@@ -1,0 +1,1 @@
+export{t as DefaultFurnitureCatalog}from"./DefaultFurnitureCatalog-DYEG0_l6.js";
