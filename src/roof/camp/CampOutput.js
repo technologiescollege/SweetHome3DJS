@@ -2,9 +2,8 @@
  * Face graph built while the CAMP skeleton rises.
  * Ported from org.twak.camp.Output (GenerateRoof 5.3.1, Apache 2.0).
  */
-import { clonePt, ptKey, ptsEqual, vAngle, vCross, vLen, vNorm, vSub } from "./CampGeom.js";
+import { clonePt, ptKey, ptsEqual, vAngle, vCross, vLen, vSub } from "./CampGeom.js";
 import { CampLoop } from "./CampLoop.js";
-import { Corner, Edge } from "./CampModel.js";
 
 function undirectedKey(a, b) {
   const ka = ptKey(a);

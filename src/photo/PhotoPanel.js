@@ -20,15 +20,6 @@ const ASPECT = {
   SQUARE_RATIO: 7,
 };
 
-const ASPECT_VALUE = {
-  2: 4 / 3,
-  3: 1.5,
-  4: 16 / 9,
-  5: 2,
-  6: 2.4,
-  7: 1,
-};
-
 let currentPanel = null;
 
 /**

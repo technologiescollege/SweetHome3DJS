@@ -3,7 +3,6 @@
  * Ported from org.twak.camp (GenerateRoof 5.3.1, Apache 2.0).
  */
 import {
-  collidePlaneLine,
   collidePlanes,
   collideRay,
   dist,
@@ -18,7 +17,6 @@ import {
   vEquals,
   vNeg,
   vNorm,
-  vSub,
 } from "./CampGeom.js";
 import { CampLoop } from "./CampLoop.js";
 import {
